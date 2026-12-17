@@ -293,7 +293,7 @@ def main():
     # UI sounds add-on shell (the wav files come from build_sounds.py)
     u = os.path.join(KODI, 'resource.uisounds.afterglow')
     open(os.path.join(u, 'addon.xml'), 'w').write(addon_xml(
-        'resource.uisounds.afterglow', 'Afterglow · Late Show sounds', '1.0.0', '<extension point="kodi.resource.uisounds"/>',
+        'resource.uisounds.afterglow', 'Afterglow · Late Show sounds', '1.1.0', '<extension point="kodi.resource.uisounds"/>',
         'Cinema and vinyl UI sounds for Kodi, made for the Afterglow skin',
         'Projector ticks when you move, a needle drop when you select, a velvet swish on back, an intermission chime for notifications and a projector spin-up when Kodi starts. Every sound is synthesized from scratch.'))
     pack_icon(os.path.join(u, 'icon.png'), g_music)

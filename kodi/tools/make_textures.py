@@ -224,8 +224,9 @@ print('textures done:', sum(len(fs) for _, _, fs in os.walk(MEDIA)), 'files')
 def toggle(on):
     W, H, ss = 96, 52, 4
     img = Image.new('RGBA', (W * ss, H * ss), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    d.rounded_rectangle([8, 8, W * ss - 9, H * ss - 9], radius=H * ss // 2 - 8, fill=(255, 106, 61, 255) if on else (36, 35, 33, 255))
-    if on: d.ellipse([W * ss - H * ss + 22, 22, W * ss - 22, H * ss - 22], fill=(10, 10, 10, 255))
+    # "on" is a white pill with the knob punched out, so colordiffuse="accent" follows the colour theme
+    d.rounded_rectangle([8, 8, W * ss - 9, H * ss - 9], radius=H * ss // 2 - 8, fill=(255, 255, 255, 255) if on else (36, 35, 33, 255))
+    if on: d.ellipse([W * ss - H * ss + 22, 22, W * ss - 22, H * ss - 22], fill=(0, 0, 0, 0))
     else: d.ellipse([22, 22, H * ss - 22, H * ss - 22], fill=(166, 162, 155, 255))
     return img.resize((W, H), Image.LANCZOS)
 save(toggle(True), 'common/toggle-on.png'); save(toggle(False), 'common/toggle-off.png')

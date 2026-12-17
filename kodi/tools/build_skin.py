@@ -3,7 +3,7 @@ import os, sys, textwrap
 from xml.dom import minidom
 
 GUI = sys.argv[sys.argv.index('--gui') + 1] if '--gui' in sys.argv else '5.17.0'
-VERSION = '1.3.0'
+VERSION = '1.3.1'
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'skin.afterglow')
 XML = os.path.join(ROOT, 'xml')
 os.makedirs(XML, exist_ok=True)
@@ -93,7 +93,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -162,7 +162,7 @@ put('Defaults.xml', '''<?xml version="1.0" encoding="UTF-8"?>
     <alttexturefocus border="16" colordiffuse="accent">common/rr16.png</alttexturefocus><alttexturenofocus border="16" colordiffuse="glass">common/rr16.png</alttexturenofocus></default>
   <default type="radiobutton"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>white</focusedcolor><disabledcolor>dim</disabledcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
     <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/>
-    <textureradioonfocus>common/toggle-on.png</textureradioonfocus><textureradioonnofocus>common/toggle-on.png</textureradioonnofocus>
+    <textureradioonfocus colordiffuse="accent">common/toggle-on.png</textureradioonfocus><textureradioonnofocus colordiffuse="accent">common/toggle-on.png</textureradioonnofocus>
     <textureradioofffocus>common/toggle-off.png</textureradioofffocus><textureradiooffnofocus>common/toggle-off.png</textureradiooffnofocus>
     <textureradioondisabled colordiffuse="66FFFFFF">common/toggle-on.png</textureradioondisabled><textureradiooffdisabled colordiffuse="66FFFFFF">common/toggle-off.png</textureradiooffdisabled>
     <radiowidth>72</radiowidth><radioheight>39</radioheight></default>

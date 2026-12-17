@@ -1,10 +1,15 @@
 """Synthesizes the Late Show UI sounds (cinema + vinyl) into resource.uisounds.afterglow.
 
-Everything is generated from noise and sine waves, so the sounds are original and live
-under the same licence as the rest of Afterglow. Run: python3 kodi/tools/build_sounds.py
+Physical-modelling style: mechanical clicks are struck resonant modes (how plastic, wood and
+metal actually ring), the chime is a vibraphone bar with its real overtone ratios, surfaces are
+pink noise, and everything passes through a small synthesized room. All sounds are generated
+here from noise and sine waves, so they are original and share Afterglow's licence.
+
+Run: python3 kodi/tools/build_sounds.py
 """
 import os, wave
 import numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 48000
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'resource.uisounds.afterglow')
@@ -12,191 +17,214 @@ OUT = os.path.join(ROOT, 'resources')
 rng = np.random.default_rng(1979)
 
 
+# ---------------------------------------------------------------- building blocks
 def t(sec):
     return np.arange(int(SR * sec)) / SR
 
 
-def env(n, attack=0.002, decay=0.05, curve=1.0):
+def n_(sec):
+    return int(SR * sec)
+
+
+def filt(x, kind, f):
+    sos = butter(2, f, btype=kind, fs=SR, output='sos')
+    return sosfilt(sos, x)
+
+
+def band(x, lo, hi):
+    return filt(filt(x, 'highpass', lo), 'lowpass', hi)
+
+
+def white(sec):
+    return rng.standard_normal(max(1, n_(sec)))
+
+
+def pink(sec):
+    n = n_(sec); spec = np.fft.rfft(rng.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / SR); f[0] = f[1]
+    x = np.fft.irfft(spec / np.sqrt(f), n)
+    return x / (np.abs(x).max() or 1)
+
+
+def env(n, attack=.001, decay=.05):
     x = np.arange(n) / SR
-    a = np.clip(x / max(attack, 1e-6), 0, 1)
-    d = np.exp(-np.maximum(x - attack, 0) / decay) ** curve
-    return a * d
+    return np.clip(x / max(attack, 1e-6), 0, 1) * np.exp(-np.maximum(x - attack, 0) / decay)
 
 
-def lowpass(x, cutoff):
-    a = np.exp(-2 * np.pi * cutoff / SR)
-    y = np.empty_like(x); acc = 0.0
-    for i, v in enumerate(x):
-        acc = (1 - a) * v + a * acc; y[i] = acc
-    return y
-
-
-def highpass(x, cutoff):
-    return x - lowpass(x, cutoff)
-
-
-def bandpass(x, lo, hi):
-    return lowpass(highpass(x, lo), hi)
-
-
-def noise(sec):
-    return rng.standard_normal(int(SR * sec))
-
-
-def pad(x, sec):
-    return np.concatenate([x, np.zeros(int(SR * sec))])
+def place(x, at_sec, total):
+    out = np.zeros(n_(total)); s = n_(at_sec)
+    e = min(len(out), s + len(x)); out[s:e] += x[:e - s]
+    return out
 
 
 def mix(*parts):
-    n = max(len(p) for p in parts)
-    out = np.zeros(n)
-    for p in parts:
-        out[:len(p)] += p
+    n = max(len(p) for p in parts); out = np.zeros(n)
+    for p in parts: out[:len(p)] += p
     return out
 
 
-def at(x, sec, total):
-    out = np.zeros(int(SR * total)); s = int(SR * sec)
-    out[s:s + len(x)] = x[:len(out) - s]
-    return out
+def modes(freqs, decays, amps, sec, exciter_ms=1.2, brightness=9000):
+    """struck object: a short noise burst through a bank of decaying resonances"""
+    x = t(sec); body = np.zeros_like(x)
+    for f, d, a in zip(freqs, decays, amps):
+        f = f * (1 + rng.uniform(-.004, .004))
+        body += a * np.sin(2 * np.pi * f * x + rng.uniform(0, 6.28)) * np.exp(-x / d)
+    k = max(8, n_(exciter_ms / 1000))
+    exc = filt(rng.standard_normal(k), 'lowpass', brightness) * np.hanning(k)
+    return fftconvolve(exc, body)[:len(x)]
 
 
-def crackle(sec, density=60, level=0.25):
-    """vinyl surface noise: sparse clicks over soft hiss"""
-    n = int(SR * sec); out = lowpass(noise(sec), 3500) * 0.035
-    for _ in range(int(density * sec)):
-        i = rng.integers(0, n - 200); w = rng.integers(8, 60)
-        out[i:i + w] += rng.choice([-1, 1]) * rng.uniform(.2, 1) * np.exp(-np.arange(w) / (w / 4))
-    return highpass(out, 300) * level
+def room(x, size=.22, wet=.16, damp=5500, width=.0006):
+    """small room: decaying stereo noise IR, darker as it decays; returns (left, right)"""
+    ir_t = t(size * 3)
+    def ir():
+        r = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / size)
+        dark = filt(r, 'lowpass', damp * .4)
+        blend = np.exp(-ir_t / (size * .5))
+        r = filt(r, 'lowpass', damp) * blend + dark * (1 - blend)
+        r[:n_(.004)] = 0  # pre-delay
+        return r / np.sqrt((r ** 2).sum())
+    l = fftconvolve(x, ir()); r = fftconvolve(x, ir())
+    dry = np.concatenate([x, np.zeros(len(l) - len(x))])
+    d = n_(width)
+    dry_r = np.concatenate([np.zeros(d), dry[:-d]]) if d else dry
+    return dry + wet * l, dry_r + wet * r
 
 
-def tone(freq, sec, partials=((1, 1.0), (2, .35), (3, .12), (4.2, .06)), decay=.6):
-    x = t(sec); out = np.zeros_like(x)
-    for mult, amp in partials:
-        out += amp * np.sin(2 * np.pi * freq * mult * x) * np.exp(-x / (decay / mult ** .6))
-    return out * np.clip(x / .004, 0, 1)  # 4 ms attack, like a felt hammer
+def trim(l, r, floor_db=-54):
+    a = np.maximum(np.abs(l), np.abs(r)); lim = a.max() * 10 ** (floor_db / 20)
+    idx = np.nonzero(a > lim)[0]; end = (idx[-1] + n_(.02)) if len(idx) else len(l)
+    return l[:end].copy(), r[:end].copy()
 
 
-def normalize(x, peak_db):
-    p = np.max(np.abs(x)) or 1
-    return x / p * 10 ** (peak_db / 20)
+# ---------------------------------------------------------------- sound design
+def gate_click(level=1.0, pitch=1.0):
+    """film gate / projector claw: small hard-plastic + steel click"""
+    c = modes([1720 * pitch, 3180 * pitch, 4930 * pitch, 7400 * pitch], [.010, .006, .004, .0025], [1, .55, .35, .25], .06, .6, 12000)
+    thock = modes([310 * pitch, 640 * pitch], [.012, .006], [.6, .25], .06, 2, 3000)
+    return (c + thock) * level
 
 
-def fade(x, ms_in=.5, ms_out=6):
-    i, o = max(2, int(SR * ms_in / 1000)), int(SR * ms_out / 1000); x = x.copy()
-    x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)
-    return x
-
-
-def save(name, x, peak_db=-12, stereo_width=0.0):
-    x = fade(normalize(x, peak_db))
-    l = x; r = x
-    if stereo_width:
-        d = int(SR * 0.0004 * stereo_width)
-        r = np.concatenate([np.zeros(d), x[:-d]]) if d else x
-    data = (np.stack([l, r], 1) * 32767).astype('<i2')
-    with wave.open(os.path.join(OUT, name), 'wb') as w:
-        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(data.tobytes())
-
-
-# ---------------------------------------------------------------------------------------------
-def projector_tick():
-    """film gate tick: a tiny bright click on a short wooden body"""
-    n = noise(.04); click = highpass(n, 2500) * env(len(n), .0003, .004)
-    body = np.sin(2 * np.pi * 1850 * t(.04)) * env(len(n), .0005, .012) * .5
-    low = np.sin(2 * np.pi * 420 * t(.04)) * env(len(n), .001, .018) * .35
-    return mix(click, body, low)
+def cursor():
+    return gate_click(1.0)
 
 
 def needle_drop():
-    """select: the needle lands: soft thump, a click and a breath of crackle"""
-    x = t(.32)
-    thump = np.sin(2 * np.pi * (95 - 40 * x) * x) * env(len(x), .002, .07)
-    n = noise(.32); click = bandpass(n, 900, 6000) * env(len(x), .0004, .006) * .8
-    surf = crackle(.32, 90, .6) * env(len(x), .02, .12)
-    return mix(thump * 1.0, click, surf)
+    """select: tonearm lands (low wooden thump), stylus click, a breath of groove noise"""
+    sec = .45; x = t(sec)
+    thump = modes([58, 96, 171], [.08, .045, .02], [1, .5, .25], sec, 4, 900) * 1.4
+    stylus = filt(white(.003) * np.hanning(n_(.003)), 'highpass', 1800)
+    stylus = place(stylus * .9, .006, sec)
+    surface = band(pink(sec), 300, 7000) * .08 * env(len(x), .01, .18)
+    pops = np.zeros(len(x))
+    for at in rng.uniform(.02, .3, 5):
+        w = n_(rng.uniform(.0004, .0012)); s = n_(at)
+        pops[s:s + w] += rng.choice([-1, 1]) * rng.uniform(.15, .45) * np.hanning(w)
+    pops = filt(pops, 'highpass', 900)
+    return mix(thump, stylus, surface, pops)
 
 
 def curtain():
-    """back: a soft velvet swish, falling in pitch"""
-    sec = .26; n = noise(sec); x = t(sec)
-    lo = lowpass(n, 2200) - lowpass(n, 500)
-    shape = np.sin(np.pi * np.clip(x / sec, 0, 1)) ** 1.6
-    sweep = lowpass(lo * shape, 1600)
-    return sweep
+    """back: velvet curtain swish, a resonant band sweeping down, soft attack and tail"""
+    sec = .34; x = t(sec); src = pink(sec)
+    out = np.zeros_like(x); hop = n_(.01); win = np.hanning(hop * 2)
+    for s in range(0, len(x) - hop * 2, hop):
+        p = s / len(x); fc = 3200 * (1 - p) + 700 * p
+        out[s:s + hop * 2] += band(src[s:s + hop * 2], fc * .55, fc * 1.6) * win
+    return out * np.sin(np.pi * np.clip(x / sec, 0, 1)) ** 1.4
 
 
-def reel():
-    """page up / down: two quick reel clicks"""
-    a = projector_tick(); total = .12
-    return mix(at(a, 0, total), at(a * .7, .055, total))
+def page():
+    """page up/down: two claw clicks, the second slightly lower"""
+    return mix(place(gate_click(1), 0, .14), place(gate_click(.75, .92), .062, .14))
 
 
 def chime():
-    """notification: three-note intermission chime"""
-    total = 1.6
-    notes = [(1046.5, 0), (880.0, .16), (698.5, .32)]
-    return mix(*[at(tone(f, 1.25, decay=.55) * (1 - i * .12), s, total) for i, (f, s) in enumerate(notes)])
+    """notification: three-note intermission chime on vibraphone bars (soft mallet, motor tremolo)"""
+    total = 2.7; out = np.zeros(n_(total))
+    for k, (f, at) in enumerate([(1046.5, 0), (880.0, .2), (698.46, .4)]):
+        x = t(2.3)
+        bar = (np.sin(2 * np.pi * f * x) * np.exp(-x / .6)
+               + .35 * np.sin(2 * np.pi * f * 4.0 * x) * np.exp(-x / .25)    # tuned vibraphone overtone
+               + .12 * np.sin(2 * np.pi * f * 10.0 * x) * np.exp(-x / .06))
+        mallet = filt(white(.004) * np.hanning(n_(.004)), 'bandpass', [f * .8, min(f * 6, 20000)]) * .5
+        trem = 1 - .18 * (1 - np.cos(2 * np.pi * 5.2 * x)) / 2
+        note = bar * trem * np.clip(x / .002, 0, 1) * np.clip((x[-1] - x) / .4, 0, 1) * (1 - k * .1)  # ring out, no cut
+        note[:len(mallet)] += mallet
+        out += place(note, at, total)
+    return out
 
 
 def soft_out():
-    """notification gone: a single muted tick"""
-    return lowpass(projector_tick(), 2400) * .7
+    return filt(gate_click(.7, .85), 'lowpass', 3500)
 
 
 def error():
-    """error: two low muted thunks"""
-    def thunk():
-        x = t(.16); return np.sin(2 * np.pi * (140 - 60 * x) * x) * env(len(x), .002, .04) + lowpass(noise(.16), 600) * env(len(x), .001, .02) * .3
-    return mix(at(thunk(), 0, .34), at(thunk() * .85, .14, .34))
+    """error: two dull knocks on a wooden panel"""
+    def knock():
+        return modes([180, 410, 690, 1150], [.03, .018, .01, .006], [1, .5, .3, .15], .2, 3, 2500)
+    return mix(place(knock(), 0, .38), place(knock() * .8, .15, .38))
 
 
-def whirr(sec=.5, rise=True):
-    """projector motor + 24 fps shutter flutter"""
-    x = t(sec); n = noise(sec)
-    speed = np.clip(x / (sec * .6), 0, 1) if rise else np.ones_like(x)
-    hum = np.sin(2 * np.pi * (60 + 40 * speed) * x) * .35 + np.sin(2 * np.pi * (120 + 80 * speed) * x) * .15
-    flutter = (np.sin(2 * np.pi * 24 * speed * x) > .2) * .6 + .4
-    air = bandpass(n, 400, 3000) * flutter * .35
-    return (hum + air) * np.sin(np.pi * np.clip(x / sec, 0, 1)) ** .7
+def projector(sec, spin_up=True):
+    """motor hum + gear whine + a 24 fps shutter clatter that comes up to speed"""
+    x = t(sec)
+    speed = np.clip(x / (sec * .55), 0, 1) ** .7 if spin_up else np.ones_like(x)
+    phase = 2 * np.pi * np.cumsum(55 + 45 * speed) / SR
+    hum = .25 * np.sin(phase) + .12 * np.sin(2 * phase) + .05 * np.sin(3 * phase)
+    whine = .03 * np.sin(2 * np.pi * np.cumsum(700 + 900 * speed) / SR)
+    fan = band(pink(sec), 250, 2500) * .25 * speed
+    clatter = np.zeros_like(x); pos = 0.0
+    while pos < sec - .03:
+        rate = 6 + 18 * ((np.clip(pos / (sec * .55), 0, 1) ** .7) if spin_up else 1)
+        clatter += place(gate_click(.55 + .25 * rng.random(), 1 + rng.uniform(-.03, .03)), pos, sec)[:len(x)]
+        pos += 1 / rate
+    fade = np.clip((sec - x) / .08, 0, 1)
+    return (hum + whine + fan + clatter * .5) * fade * np.clip(x / .03, 0, 1)
 
 
 def window_open():
-    return mix(whirr(.28) * .6, at(projector_tick(), .02, .28))
+    return mix(projector(.26) * .45, place(gate_click(.9), 0, .26))
 
 
 def window_close():
-    return lowpass(whirr(.22, rise=False)[::-1] * .5, 2500)
+    return filt(mix(place(gate_click(.6, .8), 0, .2), projector(.2, spin_up=False)[::-1] * .25), 'lowpass', 4000)
 
 
 def startup():
     """Kodi starts: projector spins up, needle drops, intermission chime"""
-    total = 2.6
-    return mix(at(whirr(1.3) * .9, 0, total), at(needle_drop() * .9, 1.05, total), at(chime() * .55, 1.25, total), at(crackle(1.3, 50, .5), 1.1, total))
+    total = 4.0
+    return mix(place(projector(1.3) * .8, 0, total), place(needle_drop() * .85, 1.2, total), place(chime() * .5, 1.45, total))
 
 
 def shutter():
-    a = projector_tick(); return mix(at(a, 0, .1), at(highpass(noise(.03), 3000) * env(int(SR * .03), .001, .008) * .6, .035, .1))
+    return mix(place(gate_click(1.1, 1.15), 0, .12), place(gate_click(.8, .9), .045, .12))
 
 
 def screensaver():
-    """screensaver in: a record starts, surface crackle fading in"""
-    sec = 1.4; x = t(sec)
-    return mix(crackle(sec, 70, 1) * np.clip(x / .9, 0, 1), np.sin(2 * np.pi * 55 * x) * .25 * np.clip(x / .6, 0, 1) * np.exp(-x / 1.2))
+    """screensaver in: the record starts, surface noise and dust pops fade up"""
+    sec = 1.8; x = t(sec)
+    surf = band(pink(sec), 200, 6000) * .35
+    pops = np.zeros(len(x))
+    for at in rng.uniform(0, sec, 70):
+        w = n_(rng.uniform(.0003, .0015)); s = n_(at)
+        if s + w < len(x): pops[s:s + w] += rng.choice([-1, 1]) * rng.uniform(.2, 1) * np.hanning(w)
+    rumble = filt(white(sec), 'lowpass', 70) * .9
+    return (surf + filt(pops, 'highpass', 700) * .8 + rumble) * np.clip(x / 1.1, 0, 1) * np.clip((sec - x) / .25, 0, 1)
 
 
 def play():
     """fullscreen video opens: short projector spin-up"""
-    return mix(whirr(.6) * .8, at(projector_tick(), .5, .6))
+    return projector(.7) * .9
 
 
-SOUNDS = {  # file: (builder, peak dB, stereo width)
-    'cursor.wav': (projector_tick, -17, 0), 'select.wav': (needle_drop, -11, .6), 'back.wav': (curtain, -15, 1),
-    'page.wav': (reel, -16, 0), 'notify.wav': (chime, -11, 1.2), 'out.wav': (soft_out, -19, 0), 'error.wav': (error, -11, 0),
-    'open.wav': (window_open, -17, .8), 'close.wav': (window_close, -19, .8), 'startup.wav': (startup, -9, 1.2),
-    'shutter.wav': (shutter, -12, 0), 'screensaver.wav': (screensaver, -16, 1.5), 'play.wav': (play, -14, .8),
+SOUNDS = {  # file: (builder, peak dB, room size, reverb mix)
+    'cursor.wav': (cursor, -18, .05, .07), 'select.wav': (needle_drop, -11, .12, .12), 'back.wav': (curtain, -15, .12, .12),
+    'page.wav': (page, -17, .05, .07), 'notify.wav': (chime, -11, .4, .2), 'out.wav': (soft_out, -21, .05, .07),
+    'error.wav': (error, -11, .1, .1), 'open.wav': (window_open, -17, .1, .12), 'close.wav': (window_close, -20, .1, .12),
+    'startup.wav': (startup, -9, .5, .2), 'shutter.wav': (shutter, -13, .06, .08), 'screensaver.wav': (screensaver, -16, .3, .15),
+    'play.wav': (play, -14, .25, .14),
 }
-
 ACTIONS = {'left': 'cursor', 'right': 'cursor', 'up': 'cursor', 'down': 'cursor', 'select': 'select', 'parentdir': 'back',
            'previousmenu': 'back', 'back': 'back', 'pageup': 'page', 'pagedown': 'page', 'screenshot': 'shutter', 'error': 'error'}
 WINDOWS = {'notification': ('notify', 'out'), 'contextmenu': ('open', 'close'), 'movieinformation': ('open', 'close'),
@@ -204,10 +232,24 @@ WINDOWS = {'notification': ('notify', 'out'), 'contextmenu': ('open', 'close'), 
            'screensaver': ('screensaver', ''), 'fullscreenvideo': ('play', ''), 'yesnodialog': ('open', 'close'), 'selectdialog': ('open', 'close')}
 
 
+def write(name, l, r, peak_db):
+    l, r = trim(l, r)
+    p = max(np.abs(l).max(), np.abs(r).max()) or 1
+    g = 10 ** (peak_db / 20) / p; l, r = l * g, r * g
+    i = n_(.0005); o = min(n_(.04), len(l) // 4)
+    for ch in (l, r):
+        ch[:i] *= np.linspace(0, 1, i); ch[-o:] *= np.linspace(1, 0, o)
+    data = (np.stack([l, r], 1) * 32767).astype('<i2')
+    with wave.open(os.path.join(OUT, name), 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(data.tobytes())
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for f, (fn, db, width) in SOUNDS.items():
-        save(f, fn(), db, width)
+    for f, (fn, db, size, wet) in SOUNDS.items():
+        x = filt(fn(), 'highpass', 35)
+        l, r = room(x, size, wet)
+        write(f, l, r, db)
     acts = ''.join(f'\n    <action><name>{a}</name><file>{s}.wav</file></action>' for a, s in ACTIONS.items())
     wins = ''.join(f'\n    <window><name>{w}</name><activate>{a + ".wav" if a else ""}</activate><deactivate>{d + ".wav" if d else ""}</deactivate></window>' for w, (a, d) in WINDOWS.items())
     open(os.path.join(OUT, 'sounds.xml'), 'w').write(

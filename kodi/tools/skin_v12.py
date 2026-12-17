@@ -137,11 +137,50 @@ CATS = [  # id, label, blurb, icon, controls
      + sbtn(9190, 'Check for updates', 'UpdateAddonRepos')
      + sbtn(9192, 'Reset all skin settings', 'Skin.ResetSettings')),
 ]
+
+import re as _re12
+SWATCH_IDS = {str(9210 + k) for k in range(5)}
+def _wire(body):
+    """Grouplists hand up/down to the next item, and a heading label there dead-ends the keys.
+    Link every focusable control to its neighbours explicitly, skipping headings and hidden ones."""
+    units = []
+    for m in _re12.finditer(r'<control type="(?:radiobutton|button)" id="(\d+)">', body):
+        cid = m.group(1)
+        uid = '9209' if cid in SWATCH_IDS else cid
+        if not units or units[-1] != uid:
+            units.append(uid)
+    def links(tag, cands):
+        out = ''
+        for j, c in enumerate(cands[:4]):
+            cond = ' + '.join([f'Control.IsVisible({c})'] + [f'!Control.IsVisible({p})' for p in cands[:j]])
+            out += f'<{tag} condition="{cond}">{c}</{tag}>'
+        return out
+    def nav_for(uid):
+        i = units.index(uid)
+        return links('ondown', units[i + 1:]) + links('onup', list(reversed(units[:i])))
+    def add(m):
+        cid = m.group(1); uid = '9209' if cid in SWATCH_IDS else cid
+        return m.group(0) + nav_for(uid)
+    body = _re12.sub(r'<control type="(?:radiobutton|button)" id="(\d+)">', add, body)
+    # wrap each top-level control in its own group: the grouplist rewrites its direct children's
+    # up/down, so the explicit links only survive one level down (like the swatches in 9209)
+    def wrap(m):
+        ctl, cid = m.group(0), m.group(1)
+        if cid in SWATCH_IDS:
+            return ctl
+        vis = _re12.search(r'<visible>(.*?)</visible>', ctl)
+        v = f'<visible>{vis.group(1)}</visible>' if vis else ''
+        return f'<control type="group"><width>1100</width><height>76</height>{v}{ctl}</control>'
+    return _re12.sub(r'<control type="(?:radiobutton|button)" id="(\d+)">.*?</control>', wrap, body)
+CATS = [(c, l, b, ic, g, _wire(body)) for c, l, b, ic, g, body in CATS]
+
 _catitems = ''.join(f'<item><label>{l}</label><label2>{b}</label2><icon>icons/{ic}.png</icon><property name="cat">{c}</property><onclick>SetFocus({g})</onclick></item>' for c, l, b, ic, g, _ in CATS)
 _catright = ''.join(f'<onright condition="String.IsEqual(Container(9000).ListItem.Property(cat),{c})">{g}</onright>' for c, _l, _b, _ic, g, _ in CATS)
-_groups = ''.join(f'''<control type="grouplist" id="{g}"><left>640</left><top>360</top><width>1180</width><height>700</height><itemgap>10</itemgap><onleft>9000</onleft>
+_groups = ''.join(f'''<control type="grouplist" id="{g}"><left>640</left><top>360</top><width>1180</width><height>690</height><itemgap>10</itemgap><onleft>9000</onleft><onright>{g + 50}</onright><pagecontrol>{g + 50}</pagecontrol>
  <visible>String.IsEqual(Container(9000).ListItem.Property(cat),{c})</visible><animation effect="fade" time="250">VisibleChange</animation>
- {body.replace('<width>1100</width>', '<width>1100</width>')}</control>''' for c, _l, _b, _ic, g, body in CATS)
+ {body}</control>
+<control type="scrollbar" id="{g + 50}"><left>1836</left><top>360</top><width>8</width><height>690</height><onleft>{g}</onleft><showonepage>false</showonepage>
+ <visible>String.IsEqual(Container(9000).ListItem.Property(cat),{c})</visible></control>''' for c, _l, _b, _ic, g, body in CATS)
 
 put('SkinSettings.xml', window(f'''
 <include content="Backdrop"><param name="art" value=""/></include>

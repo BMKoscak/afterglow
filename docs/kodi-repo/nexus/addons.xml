@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.afterglow" version="1.3.0" name="Afterglow" provider-name="Benjamin Koščak">
+<addon id="skin.afterglow" version="1.3.1" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="5.16.0"/>
     <import addon="screensaver.afterglow" version="1.1.0"/>
@@ -18,7 +18,7 @@
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -47,7 +47,7 @@
     </assets>
   </extension>
 </addon>
-<addon id="resource.uisounds.afterglow" name="Afterglow · Late Show sounds" version="1.0.0" provider-name="Benjamin Koščak">
+<addon id="resource.uisounds.afterglow" name="Afterglow · Late Show sounds" version="1.1.0" provider-name="Benjamin Koščak">
   <requires>
     <import addon="kodi.resource" version="1.0.0"/>
   </requires>

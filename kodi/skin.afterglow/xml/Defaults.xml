@@ -7,7 +7,7 @@
     <alttexturefocus border="16" colordiffuse="accent">common/rr16.png</alttexturefocus><alttexturenofocus border="16" colordiffuse="glass">common/rr16.png</alttexturenofocus></default>
   <default type="radiobutton"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>white</focusedcolor><disabledcolor>dim</disabledcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
     <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/>
-    <textureradioonfocus>common/toggle-on.png</textureradioonfocus><textureradioonnofocus>common/toggle-on.png</textureradioonnofocus>
+    <textureradioonfocus colordiffuse="accent">common/toggle-on.png</textureradioonfocus><textureradioonnofocus colordiffuse="accent">common/toggle-on.png</textureradioonnofocus>
     <textureradioofffocus>common/toggle-off.png</textureradioofffocus><textureradiooffnofocus>common/toggle-off.png</textureradiooffnofocus>
     <textureradioondisabled colordiffuse="66FFFFFF">common/toggle-on.png</textureradioondisabled><textureradiooffdisabled colordiffuse="66FFFFFF">common/toggle-off.png</textureradiooffdisabled>
     <radiowidth>72</radiowidth><radioheight>39</radioheight></default>
