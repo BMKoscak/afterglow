@@ -98,7 +98,8 @@ def swatches():
 ROW_NAMES = {i: t for i, (t, *_r) in HOME_LISTS.items()}
 CATS = [  # id, label, blurb, icon, controls
     ('home', 'Home', 'Choose what the menu shows, what the spotlight features and which rows appear.', 'home', 9101,
-     head('Menu') + ''.join(radio(9120 + k, lab, f'!Skin.HasSetting(hidemenu_{hid})', f'Skin.ToggleSetting(hidemenu_{hid})') for k, (lab, _oc, hid) in enumerate(MENU))
+     head('Menu') + radio(9119, '● Playing (while something plays)', '!Skin.HasSetting(hidemenu_nowplaying)', 'Skin.ToggleSetting(hidemenu_nowplaying)')
+     + ''.join(radio(9120 + k, lab, f'!Skin.HasSetting(hidemenu_{hid})', f'Skin.ToggleSetting(hidemenu_{hid})') for k, (lab, _oc, hid) in enumerate(MENU))
      + head('Spotlight') + sbtn(9130, 'Spotlight features', 'Skin.SelectBool(Spotlight features,' + ','.join(f'{l}|{b or "spot_random"}' for b, l, _ in SPOT_SOURCES) + ')', '$VAR[SpotlightName]')
      + head('Rows on Home') + ''.join(radio(9140 + k, ROW_NAMES[i], f'!Skin.HasSetting(hiderow_{i})', f'Skin.ToggleSetting(hiderow_{i})') for k, i in enumerate(HOME_LISTS))),
     ('look', 'Look &amp; feel', 'Accent colour, how artwork is framed, film grain, motion and your greeting.', 'eye', 9102,
@@ -131,7 +132,18 @@ CATS = [  # id, label, blurb, icon, controls
      + head('Info pages') + toggle(9320, 'Genre icons', 'nogenreicons', invert=True) + toggle(9321, 'Studio stamp', 'nostudiostamp', invert=True)
      + head('Weather') + toggle(9330, 'Weather in the top bar', 'noweather', invert=True)
      + sbtn(9331, 'Choose a weather provider (Kodi service settings)…', 'ActivateWindow(ServiceSettings)')),
-    ('about', 'About', 'Afterglow 1.3 · Late Show · by Benjamin Koščak', 'info', 9105,
+    ('remote', 'Remote', 'Shortcuts for TV remotes (HDMI-CEC), small remotes, keyboards and phone apps.', 'grid', 9107,
+     head('Shortcuts')
+     + radio(9400, 'Remote shortcuts (installs a small keymap)', 'Skin.HasSetting(remote_keys)',
+             f'RunScript({HELPER},remote=toggle)')
+     + head('What the buttons do')
+     + tbox('[COLOR accent]Hold OK[/COLOR] or [COLOR accent]Menu / Options[/COLOR] — options for what is selected[CR]'
+            '[COLOR FFFF5A5A]Red[/COLOR] Movies   [COLOR FF3DDC97]Green[/COLOR] TV shows   [COLOR FFFFD23D]Yellow[/COLOR] Music   [COLOR FF5B8CFF]Blue[/COLOR] back to what is playing[CR]'
+            '[COLOR accent]While watching[/COLOR] — up: player controls · down: info · OK: player controls[CR]'
+            '[COLOR accent]Anywhere[/COLOR] — Back closes menus and steps out · Left opens Options in Movies, TV shows and Music[CR]'
+            '[COLOR accent]Keyboard[/COLOR] — F1 Movies · F2 TV shows · F3 Music · F4 back to what is playing[CR]'
+            '[COLOR accent]Phone (Kore, Yatse)[/COLOR] — works as is; use their OSD and Context buttons', 0, 0, 1100, 300, font='f_body', color='FFCFCBC4')),
+    ('about', 'About', 'Late Show · by Benjamin Koščak', 'info', 9105,
      head('Afterglow')
      + tbox('A quiet, cinematic skin and the Kodi companion to the Afterglow desktop app. Installed from the Afterglow repository, it updates itself and brings the Late Show screensaver along.[CR][CR]Free and open source (GPL-3.0) · github.com/BMKoscak/afterglow', 0, 0, 1100, 250, font='f_body', idattr='', extra='')
      + sbtn(9190, 'Check for updates', 'UpdateAddonRepos')
@@ -184,7 +196,7 @@ _groups = ''.join(f'''<control type="grouplist" id="{g}"><left>640</left><top>36
 
 put('SkinSettings.xml', window(f'''
 <include content="Backdrop"><param name="art" value=""/></include>
-<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings  ·  v1.3"/></include>
+<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings  ·  v$INFO[System.AddonVersion(skin.afterglow)]"/></include>
 <control type="list" id="9000"><left>80</left><top>190</top><width>460</width><height>760</height>{_catright}{RISE(100)}
  <itemlayout width="460" height="96">{img('$INFO[ListItem.Icon]', l=36, t=30, w=36, h=36, color='muted')}{lbl('$INFO[ListItem.Label]', l=96, t=0, w=340, h=96, font='f_title', color='muted')}</itemlayout>
  <focusedlayout width="460" height="96">
@@ -224,14 +236,17 @@ VARS.append('<variable name="HubKind">' + ''.join(f'<value condition="Control.Ha
 EXPS['HubEmpty'] = ' + '.join(f'!Integer.IsGreater(Container({i}).NumItems,0)' for i, *_ in HUB_ROWS)
 EXPS['HubRowFocus'] = ' | '.join(f'Control.HasFocus({i})' for i, *_ in HUB_ROWS)
 
+_HUB_ORDER = [r[0] for r in HUB_ROWS]
 def _hubrow(i, title, path, target):
     vis = f'Integer.IsGreater(Container({i}).NumItems,0) | Container({i}).IsUpdating'
-    return row_label(f'{title}$INFO[Container({i}).NumItems,  ·  ,]', vis) + f'''
-<control type="list" id="{i}"><left>82</left><width>1838</width><height>{220 + 68 + 80}</height><orientation>horizontal</orientation>
- <onback>SetFocus(9000)</onback><visible>{vis}</visible>
+    nav = row_nav(i, _HUB_ORDER, '9000')
+    return f'''<control type="group"><width>1920</width><height>{66 + 220 + 68 + 80}</height><visible>{vis}</visible>
+<control type="label"><left>96</left><top>0</top><width>1700</width><height>66</height><font>f_row</font><textcolor>text</textcolor><aligny>center</aligny><label>{title}$INFO[Container({i}).NumItems,  ·  ,]</label></control>
+<control type="list" id="{i}"><left>82</left><top>66</top><width>1838</width><height>{220 + 68 + 80}</height><orientation>horizontal</orientation>
+ <onback>SetFocus(9000)</onback>{nav}<visible>{vis}</visible>
  {square_layout(i, w=220)}
  <content target="{target}">{path}</content>
-</control>'''
+</control></control>'''
 HUB_ACTIONS = [  # id, label, icon, onclick
     (9001, 'Get more add-ons', 'plus', 'ActivateWindow(AddonBrowser,addons://repos/,return)'),
     (9002, 'Search', 'search', 'ActivateWindow(AddonBrowser,addons://search/,return)'),

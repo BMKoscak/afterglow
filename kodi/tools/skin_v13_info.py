@@ -43,13 +43,13 @@ _vi = _vi.replace(_old_studio, STUDIO_LINE, 1)
 FILES['DialogVideoInfo.xml'] = _vi
 
 # ------------------------------------------------------------------ weather chip in the home top bar
-WEATHER_ON = 'Weather.IsFetched + !String.IsEmpty(Weather.Plugin) + !Skin.HasSetting(noweather)'
-_chipw = ('<control type="button" id="9104"><left>-176</left><top>0</top><width>158</width><height>64</height><label>$INFO[Weather.Temperature]</label>'
-          '<font>f_bodyM</font><textoffsetx>66</textoffsetx><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>'
+WEATHER_ON = 'Weather.IsFetched + !String.IsEmpty(Weather.Plugin) + !Skin.HasSetting(noweather) + !Player.HasMedia'
+_chipw = ('<control type="button" id="9104"><left>-142</left><top>0</top><width>134</width><height>64</height><label>$INFO[Weather.Temperature]</label>'
+          '<font>f_bodyM</font><textoffsetx>58</textoffsetx><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor>'
           '<texturefocus border="30" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus/>'
           f'<onleft>9000</onleft><onright>9101</onright><onclick>ActivateWindow(Weather)</onclick><visible>{WEATHER_ON}</visible></control>'
-          f'<control type="image"><left>-160</left><top>12</top><width>40</width><height>40</height><texture colordiffuse="text">{WEATHER_PACK}$INFO[Weather.FanartCode].png</texture><visible>{WEATHER_ON} + !Control.HasFocus(9104)</visible></control>'
-          f'<control type="image"><left>-160</left><top>12</top><width>40</width><height>40</height><texture colordiffuse="onfocus">{WEATHER_PACK}$INFO[Weather.FanartCode].png</texture><visible>{WEATHER_ON} + Control.HasFocus(9104)</visible></control>')
+          f'<control type="image"><left>-130</left><top>14</top><width>36</width><height>40</height><texture colordiffuse="text">{WEATHER_PACK}$INFO[Weather.FanartCode].png</texture><visible>{WEATHER_ON} + !Control.HasFocus(9104)</visible></control>'
+          f'<control type="image"><left>-130</left><top>14</top><width>36</width><height>40</height><texture colordiffuse="onfocus">{WEATHER_PACK}$INFO[Weather.FanartCode].png</texture><visible>{WEATHER_ON} + Control.HasFocus(9104)</visible></control>')
 _h = FILES['Home.xml']
 _b = _h.index('<control type="button" id="9101">')
 _e = _h.index('</control>', _b)

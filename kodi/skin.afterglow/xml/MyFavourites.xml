@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-<defaultcontrol always="true">50</defaultcontrol><views>50</views><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<defaultcontrol always="true">50</defaultcontrol><onload>AlarmClock(ag_focus50,SetFocus(50),00:01,silent)</onload><views>50</views><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
 <controls>
 
 <include content="Backdrop"><param name="art" value=""/></include>

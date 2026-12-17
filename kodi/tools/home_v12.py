@@ -31,7 +31,7 @@ EXPS['EmptyLibrary'] = '!Library.HasContent(movies) + !Library.HasContent(tvshow
 
 HELPER = 'screensaver.afterglow'
 # one helper run per new version of the setup (1.2: screensaver, 1.3: sounds + splash)
-FIRSTRUN = f'<onload condition="[!Skin.HasSetting(firstrun_ss) | !Skin.HasSetting(firstrun_13)] + System.HasAddon(screensaver.afterglow)">RunScript({HELPER},firstrun)</onload>'
+FIRSTRUN = f'<onload condition="[!Skin.HasSetting(firstrun_ss) | !Skin.HasSetting(firstrun_13) | !Skin.HasSetting(firstrun_14)] + System.HasAddon(screensaver.afterglow)">RunScript({HELPER},firstrun)</onload>'
 
 # ------------------------------------------------------------------ setup screen (empty library)
 def _bulbs(y, n=23, x0=96, step=44, delay0=0):

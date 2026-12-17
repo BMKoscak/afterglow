@@ -3,7 +3,7 @@ import os, sys, textwrap
 from xml.dom import minidom
 
 GUI = sys.argv[sys.argv.index('--gui') + 1] if '--gui' in sys.argv else '5.17.0'
-VERSION = '1.3.1'
+VERSION = '1.4.0'
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'skin.afterglow')
 XML = os.path.join(ROOT, 'xml')
 os.makedirs(XML, exist_ok=True)
@@ -17,6 +17,8 @@ def window(body, extra='', type_=None):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<window{t}>\n{extra}\n<controls>\n{body}\n</controls>\n</window>\n'
 
 ACC = 'accent'
+# back to whatever is playing: the video player, or the record screen for music
+RESUME_PLAYER = '<onclick condition="Player.HasVideo">ActivateWindow(FullscreenVideo)</onclick><onclick condition="!Player.HasVideo">ActivateWindow(Visualisation)</onclick>'
 def LOGO(l=70, t=38, h=46):
     w = round(331 * h / 83)
     return (f'<control type="image"><left>{l}</left><top>{t}</top><width>{w}</width><height>{h}</height><texture>home/logo.png</texture></control>'
@@ -78,7 +80,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
 <addon id="skin.afterglow" version="{VERSION}" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="{GUI}"/>
-    <import addon="screensaver.afterglow" version="1.1.0"/>
+    <import addon="screensaver.afterglow" version="1.2.0"/>
     <import addon="resource.uisounds.afterglow" version="1.0.0"/>
     <import addon="resource.images.moviegenreicons.afterglow" version="1.0.0"/>
     <import addon="resource.images.weathericons.afterglow" version="1.0.0"/>
@@ -93,7 +95,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.4.0: remote shortcuts (CEC colour buttons, hold OK for options, up/down in the player), Now playing in the menus, focus ready the moment a screen opens, rows on Home and Add-ons work with up/down. 1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -374,21 +376,44 @@ def square_layout(cid, w=236, pad_l=14, pad_t=34, circle=False):
 # --------------------------------------------------------------------------------------------
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home_v12.py')).read())
 # HOME
+import re as _re_home
+def row_nav(i, order, first_up):
+    """explicit up/down between rows, skipping rows that are hidden (empty or switched off)"""
+    k = order.index(i)
+    def chain(tag, cands, fallback=None):
+        out = ''
+        for j, c in enumerate(cands):
+            cond = ' + '.join([f'Control.IsVisible({c})'] + [f'!Control.IsVisible({p})' for p in cands[:j]])
+            out += f'<{tag} condition="{cond}">{c}</{tag}>'
+        if fallback:
+            cond = ' + '.join(f'!Control.IsVisible({p})' for p in cands) or 'true'
+            out += f'<{tag} condition="{cond}">{fallback}</{tag}>'
+        return out
+    return chain('ondown', order[k + 1:]) + chain('onup', list(reversed(order[:k])), first_up)
+
+
 def home_row(i):
     title, path, style, target = HOME_LISTS[i]
     vis = f'[Integer.IsGreater(Container({i}).NumItems,0) | Container({i}).IsUpdating] + !Skin.HasSetting(hiderow_{i})'
     if style == 'poster': lay, h = poster_layout(i), 354 + 68 + 30
     elif style == 'wide': lay, h = wide_layout(i), 225 + 68 + 40
     else: lay, h = square_layout(i), 236 + 68 + 80
-    sort = ''
-    return row_label(title, vis) + f'''
-<control type="list" id="{i}"><left>82</left><width>1838</width><height>{h}</height><orientation>horizontal</orientation>
+    nav = row_nav(i, list(HOME_LISTS), 'TOP')
+    # top of the rows: the spotlight if it has films, otherwise the menu
+    nav = _re_home.sub(r'<onup condition="([^"]*)">TOP</onup>',
+                       lambda m: f'<onup condition="{m.group(1)} + Integer.IsGreater(Container({SPOT}).NumItems,0)">{SPOT}</onup>'
+                                 f'<onup condition="{m.group(1)} + !Integer.IsGreater(Container({SPOT}).NumItems,0)">9000</onup>', nav)
+    # rows are wrapped in their own group: the grouplist rewrites up/down of its direct children,
+    # and the title label between two lists would otherwise dead-end the remote
+    return f'''<control type="group"><width>1920</width><height>{66 + h}</height><visible>{vis}</visible>
+<control type="label"><left>96</left><top>0</top><width>1700</width><height>66</height><font>f_row</font><textcolor>text</textcolor><aligny>center</aligny><label>{title}</label></control>
+<control type="list" id="{i}"><left>82</left><top>66</top><width>1838</width><height>{h}</height><orientation>horizontal</orientation>
  <onclick condition="String.IsEqual(Container({i}).ListItem.DBType,album)">ActivateWindow(Music,$INFO[Container({i}).ListItem.FolderPath],return)</onclick>
- <onback>SetFocus(9000)</onback>
+ <onback>SetFocus(9000)</onback>{nav}
  <visible>{vis}</visible><preloaditems>2</preloaditems>
  {lay}
  <content target="{target}" limit="25">{path}</content>
-</control>'''
+</control></control>'''
 
 home_rows = ''.join(home_row(i) for i in HOME_LISTS)
 first_row = list(HOME_LISTS)[0]
@@ -400,7 +425,7 @@ MENU = [  # label, onclick, hide-setting
     ('$LOCALIZE[1036]', 'ActivateWindow(favourites)', 'favourites'),
     ('$LOCALIZE[24001]', 'ActivateWindow(1120)', 'addons'),
 ]
-menu_btns = ''.join(f'''<control type="button" id="{9001 + k}"><width>auto</width><height>70</height><font>f_menu</font><label>{lab}</label><textoffsetx>18</textoffsetx><textcolor>muted</textcolor><focusedcolor>white</focusedcolor>
+menu_btns = ''.join(f'''<control type="button" id="{9001 + k}"><width>auto</width><height>70</height><font>f_menu</font><label>{lab}</label><textoffsetx>14</textoffsetx><textcolor>muted</textcolor><focusedcolor>white</focusedcolor>
 <texturefocus border="8,0,8,10" colordiffuse="accent">common/underline.png</texturefocus><texturenofocus/><onclick>{oc}</onclick><visible>!Skin.HasSetting(hidemenu_{hid})</visible></control>''' for k, (lab, oc, hid) in enumerate(MENU))
 icon_btn = lambda cid, ic, oc, tip: f'''<control type="button" id="{cid}"><width>64</width><height>64</height><label>{tip}</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
 <texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onclick>{oc}</onclick></control>
@@ -466,6 +491,8 @@ put('Home.xml', window(f'''
  {LOGO(70, 37)}
  <control type="grouplist" id="9000"><left>290</left><top>26</top><width>1100</width><height>70</height><orientation>horizontal</orientation><itemgap>8</itemgap>
   <onright>9100</onright><ondown condition="$EXP[EmptyLibrary]">7001</ondown><ondown condition="!$EXP[EmptyLibrary] + Integer.IsGreater(Container({SPOT}).NumItems,0)">{SPOT}</ondown><ondown condition="!$EXP[EmptyLibrary] + !Integer.IsGreater(Container({SPOT}).NumItems,0)">5900</ondown>
+  <control type="button" id="9008"><width>auto</width><height>70</height><font>f_menu</font><label>● Playing</label><textoffsetx>14</textoffsetx><textcolor>accent</textcolor><focusedcolor>white</focusedcolor>
+   <texturefocus border="8,0,8,10" colordiffuse="accent">common/underline.png</texturefocus><texturenofocus/>{RESUME_PLAYER}<visible>Player.HasMedia + !Skin.HasSetting(hidemenu_nowplaying)</visible></control>
   {menu_btns}
  </control>
  <control type="group" id="9100"><left>1468</left><top>30</top><width>212</width><height>64</height><defaultcontrol always="true">9101</defaultcontrol>
@@ -569,7 +596,25 @@ def view_list(cid=52, music=False):
  {tbox('$VAR[ListPlot]', 0, 680, 560, 170, font='f_small', color='dim')}
 </control>'''
 
+def _now_card():
+    f = 'Control.HasFocus(9049)'
+    def txt(focused):
+        v = f if focused else '!' + f
+        return (lbl('Now playing', l=112, t=14, w=310, h=30, font='f_tag', color='onfocus' if focused else 'accent', vis=v)
+                + lbl('$INFO[Player.Title]', l=112, t=42, w=310, h=40, font='f_bodyB', color='onfocus' if focused else 'white', scroll=focused, vis=v)
+                + lbl('$INFO[Player.Time] / $INFO[Player.Duration]', l=112, t=80, w=310, h=26, font='f_tiny', color='onfocus' if focused else 'muted', vis=v))
+    return (f'''<control type="group"><width>440</width><height>124</height><visible>Player.HasMedia</visible>
+ <control type="button" id="9049"><left>0</left><top>0</top><width>440</width><height>116</height><label/>
+  <texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>{RESUME_PLAYER}</control>
+ <control type="image"><left>16</left><top>18</top><width>80</width><height>80</height><texture diffuse="masks/thumb.png">$INFO[Player.Art(thumb)]</texture><aspectratio>scale</aspectratio></control>
+ {txt(True)}{txt(False)}
+ <control type="progress"><left>16</left><top>106</top><width>408</width><height>4</height><info>Player.Progress</info></control>
+</control>''')
+NOW_CARD = None
+
 def side_menu(video=True):
+    global NOW_CARD
+    NOW_CARD = NOW_CARD or _now_card()
     btn = lambda cid, label, oc='', ic='settings': f'''<control type="button" id="{cid}"><width>440</width><height>72</height><label>{label}</label><textoffsetx>34</textoffsetx>{f'<onclick>{oc}</onclick>' if oc else ''}</control>'''
     items = [
         btn(9051, 'View: $INFO[Container.Viewmode]', 'Container.NextViewMode'),
@@ -581,12 +626,14 @@ def side_menu(video=True):
     items.append(f'<control type="button" id="9059"><width>440</width><height>72</height><label>Update library</label><textoffsetx>34</textoffsetx><onclick>UpdateLibrary({"video" if video else "music"})</onclick></control>')
     icons = ['grid', 'sort', 'sort', 'eye', 'filter', 'search'] if video else ['grid', 'sort', 'sort', 'filter', 'search', 'party']
     return f'''<control type="group"><left>-520</left><top>0</top>
- <animation effect="slide" start="0,0" end="520,0" time="420" tween="cubic" easing="out" condition="ControlGroup(9050).HasFocus">Conditional</animation>
+ <animation effect="slide" start="0,0" end="520,0" time="420" tween="cubic" easing="out" condition="[ControlGroup(9050).HasFocus | Control.HasFocus(9049)]">Conditional</animation>
  <control type="image"><left>0</left><top>0</top><width>520</width><height>1080</height><texture colordiffuse="panel">common/white.png</texture></control>
- {img('common/grad-right.png', l=520, w=120, color='99000000', vis='ControlGroup(9050).HasFocus')}
+ {img('common/grad-right.png', l=520, w=120, color='99000000', vis='[ControlGroup(9050).HasFocus | Control.HasFocus(9049)]')}
  {lbl('Options', l=60, t=50, w=400, h=60, font='f_h2', color='white')}
  {lbl('$INFO[Container.NumItems] items', l=62, t=110, w=400, h=34, font='f_small', color='muted')}
- <control type="grouplist" id="9050"><left>40</left><top>170</top><width>440</width><height>860</height><itemgap>8</itemgap><onright condition="Control.IsVisible(50)">50</onright><onright condition="Control.IsVisible(51)">51</onright><onright condition="Control.IsVisible(52)">52</onright><onright condition="Control.IsVisible(53)">53</onright><onright condition="Control.IsVisible(54)">54</onright>
+ <control type="group"><left>40</left><top>170</top>{NOW_CARD}</control>
+ <control type="grouplist" id="9050"><left>40</left><top>170</top><width>440</width><height>860</height><itemgap>8</itemgap><onup condition="Player.HasMedia">9049</onup>
+  <animation effect="slide" start="0,0" end="0,132" time="0" condition="Player.HasMedia">Conditional</animation><onright condition="Control.IsVisible(50)">50</onright><onright condition="Control.IsVisible(51)">51</onright><onright condition="Control.IsVisible(52)">52</onright><onright condition="Control.IsVisible(53)">53</onright><onright condition="Control.IsVisible(54)">54</onright>
   {''.join(items)}
  </control>
 </control>'''
@@ -1370,6 +1417,38 @@ for k in list(FILES): FILES[k] = _fix(FILES[k])
 FILES['Includes.xml'] = FILES['Includes.xml'].replace('</includes>', ''.join(f'<expression name="{k}">{v}</expression>' for k, v in EXPS.items()) + '</includes>')
 missing = set(_re.findall(r'\$EXP\[(\w+)\]', ''.join(FILES.values()))) - set(EXPS)
 if missing: print('MISSING EXPRESSIONS', missing)
+# Kodi marks the default control focused but swallows the first key press unless the window
+# focuses it itself, so every window/dialog explicitly focuses its default (or visible view) on load
+def _focus_on_load(body):
+    """Lists and panels fill in a moment after the window opens, so Kodi's initial focus lands on an
+    empty container and the first remote press is swallowed. Focus the default (or every view;
+    hidden ones refuse) again once it has items."""
+    head = body.split('<controls>', 1)[0]
+    m = _re.search(r'<defaultcontrol[^>]*>(\d+)</defaultcontrol>', head)
+    if not m or 'ag_focus' in head:
+        return body
+    v = _re.search(r'<views>([\d,]+)</views>', head)
+    ids = v.group(1).split(',') if v else [m.group(1)]
+    containers = [i for i in ids if _re.search(rf'<control type="(?:list|panel|fixedlist|wraplist)" id="{i}"', body)]
+    if not containers:
+        return body
+    acts = ''.join(f'<onload>AlarmClock(ag_focus{i},SetFocus({i}),00:01,silent)</onload>' for i in containers)
+    return body.replace(m.group(0), m.group(0) + acts, 1)
+for k in list(FILES):
+    if k not in ('Includes.xml', 'Font.xml', 'Defaults.xml', 'Home.xml'):
+        FILES[k] = _focus_on_load(FILES[k])
+# Now playing card: Left from a view lands on the card while something plays,
+# Down from the card enters the menu, Up from the top of the menu returns to it.
+def _wire_now_card(body):
+    if 'id="9049"' not in body:
+        return body
+    body = body.replace('<onleft>9050</onleft>', '<onleft condition="Player.HasMedia">9049</onleft><onleft condition="!Player.HasMedia">9050</onleft>')
+    m = _re.search(r'(<control type="grouplist" id="9050">.*?)(<onright.*?)(<animation|<control)', body, _re.S)
+    rights = _re.findall(r'<onright condition="[^"]*">\d+</onright>', m.group(2))
+    body = body.replace('<control type="button" id="9049"><left>0</left>', '<control type="button" id="9049"><ondown>9050</ondown>' + ''.join(rights) + '<left>0</left>', 1)
+    return body
+for k in list(FILES):
+    FILES[k] = _wire_now_card(FILES[k])
 # write + validate
 bad = 0
 for name, body in FILES.items():

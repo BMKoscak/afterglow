@@ -11,6 +11,7 @@ open(os.path.join(ROOT, '..', 'screensaver.afterglow', 'helper.py'), 'w').write(
   preview         start the screensaver now
   sounds=on|kodi|off   Late Show interface sounds, Kodi's defaults, or none
   splash=on|off   show or remove the Afterglow splash while Kodi loads
+  remote=on|off|toggle  install or remove the Afterglow remote keymap
   theme=<Name>    switch accent colour: Ember, Signal, Sodium, Mint, Rose
 """
 import hashlib, json, os, shutil, sys
@@ -20,6 +21,42 @@ ICON = 'special://home/addons/screensaver.afterglow/resources/icon.png'
 SPLASH_SRC = 'special://home/addons/screensaver.afterglow/resources/splash.jpg'
 SPLASH_DST = 'special://home/media/splash.jpg'
 SOUNDS = {'on': 'resource.uisounds.afterglow', 'kodi': 'resource.uisounds.kodi', 'off': ''}
+KEYMAP = 'special://profile/keymaps/afterglow-remote.xml'
+_SHORTCUTS = """
+      <red>ActivateWindow(Videos,videodb://movies/titles/,return)</red>
+      <green>ActivateWindow(Videos,videodb://tvshows/titles/,return)</green>
+      <yellow>ActivateWindow(Music,musicdb://,return)</yellow>
+      <blue>FullScreen</blue>
+      <title>ContextMenu</title>
+      <contentsmenu>ContextMenu</contentsmenu>
+      <menu>ContextMenu</menu>
+      <select mod="longpress">ContextMenu</select>"""
+KEYMAP_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Afterglow remote shortcuts. Installed and removed from Skin settings -> Remote. -->
+<keymap>
+  <global>
+    <remote>%s
+    </remote>
+    <keyboard>
+      <menu>ContextMenu</menu>
+      <return mod="longpress">ContextMenu</return>
+      <enter mod="longpress">ContextMenu</enter>
+      <f1>ActivateWindow(Videos,videodb://movies/titles/,return)</f1>
+      <f2>ActivateWindow(Videos,videodb://tvshows/titles/,return)</f2>
+      <f3>ActivateWindow(Music,musicdb://,return)</f3>
+      <f4>FullScreen</f4>
+    </keyboard>
+  </global>
+  <FullscreenVideo>
+    <remote><up>OSD</up><down>Info</down><select>OSD</select><title>ContextMenu</title><menu>OSD</menu></remote>
+    <keyboard><up>OSD</up><down>Info</down></keyboard>
+  </FullscreenVideo>
+  <Visualisation>
+    <remote><up>OSD</up><down>Info</down><select>OSD</select></remote>
+    <keyboard><up>OSD</up><down>Info</down></keyboard>
+  </Visualisation>
+</keymap>
+""" % _SHORTCUTS
 
 
 def rpc(method, **params):
@@ -48,6 +85,20 @@ def use_sounds(which):
         return False
     rpc('Settings.SetSettingValue', setting='lookandfeel.soundskin', value=addon)
     return True
+
+
+def use_remote(on, quiet=False):
+    path = xbmcvfs.translatePath(KEYMAP)
+    if on:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w') as f:
+            f.write(KEYMAP_XML)
+    elif os.path.exists(path):
+        os.remove(path)
+    xbmc.executebuiltin('Action(reloadkeymaps)')
+    xbmc.executebuiltin('Skin.%s(remote_keys)' % ('SetBool' if on else 'Reset'))
+    if not quiet:
+        note('Remote shortcuts on' if on else 'Remote shortcuts off')
 
 
 def md5(path):
@@ -91,6 +142,12 @@ if cmd == 'firstrun':
                 done.append('splash')
         except Exception as exc:
             xbmc.log('[afterglow] splash: %r' % exc, xbmc.LOGWARNING)
+    if not has('Skin.HasSetting(firstrun_14)'):
+        xbmc.executebuiltin('Skin.SetBool(firstrun_14)')
+        try:
+            use_remote(True, quiet=True); done.append('remote shortcuts')
+        except Exception as exc:
+            xbmc.log('[afterglow] keymap: %r' % exc, xbmc.LOGWARNING)
     if done:
         note('Late Show ' + ', '.join(done) + ' on', 5000)
 elif cmd == 'screensaver':
@@ -104,6 +161,9 @@ elif cmd.startswith('sounds='):
     which = cmd.split('=', 1)[1]
     if use_sounds(which):
         note({'on': 'Late Show sounds on', 'kodi': "Kodi's default sounds", 'off': 'Interface sounds off'}.get(which, 'Sounds changed'))
+elif cmd.startswith('remote='):
+    arg = cmd.split('=', 1)[1]
+    use_remote(not has('Skin.HasSetting(remote_keys)') if arg == 'toggle' else arg == 'on')
 elif cmd.startswith('splash='):
     use_splash(cmd.split('=', 1)[1] == 'on')
 elif cmd.startswith('theme='):

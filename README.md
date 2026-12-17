@@ -82,6 +82,21 @@ The look is called *Late Show*: near-black, huge tight type, mono timecodes, a s
 <a id="new-in-12"></a>
 <img src="docs/h-new.svg" alt="02 — What's new in the Afterglow Kodi skin" width="100%">
 
+### 1.4 · Made for the remote
+
+Afterglow now plays nicely with whatever is in your hand: a TV remote over HDMI-CEC, a small Bluetooth or IR remote, a keyboard, a gamepad, or Kore and Yatse on your phone.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screens/kodi-now-card.jpg" alt="Afterglow Kodi library Options menu with a Now playing card that returns to full screen"><br>
+<b>Now playing, one press away</b><br><sub>While something plays, the Options menu in Movies, TV shows and Music opens on a Now playing card with the poster, time and progress. Press OK and you are back in full screen. Home gets a <b>● Playing</b> shortcut in the menu that does the same.</sub></td>
+<td width="50%" valign="top"><img src="docs/screens/kodi-remote.jpg" alt="Afterglow Kodi skin Remote settings page with the remote shortcuts"><br>
+<b>Remote shortcuts</b><br><sub>A small keymap, installed with one switch in <b>Skin settings → Remote</b>: hold OK for options, colour buttons jump to Movies, TV shows and Music (blue goes back to what is playing), and while watching, up opens the player controls and down shows info. Keyboards get the same on F1 to F4.</sub></td>
+</tr>
+</table>
+
+Under the hood, every screen now has its focus ready the moment it opens, so the first press is never lost, and up and down move row by row through Home, the Add-ons hub and every settings page.
+
 ### 1.3 · Sound, intro and icon packs
 
 Everything that can be custom in Kodi now is. Install the skin from the repository and these come along on their own:
@@ -393,6 +408,14 @@ Add `https://thebenn.me/afterglow/kodi-repo/` as a source in **Settings → File
 <br>
 
 **Settings → Skin settings → Screensaver**. Pick Now Showing, Night Clock, Turntable or Surprise me, set how long each title stays up, the clock and the Night Clock brightness. The screensaver follows the skin's accent colour.
+
+</details>
+
+<details>
+<summary><b>Does it work with my TV remote?</b></summary>
+<br>
+
+Yes. Afterglow only needs arrows, OK and Back, so any remote Kodi understands works: HDMI-CEC TV remotes, small Bluetooth or IR remotes, keyboards, gamepads and phone apps like Kore and Yatse. For extra shortcuts (hold OK for options, colour buttons, up and down in the player), turn on **Skin settings → Remote → Remote shortcuts**. It installs a small keymap, `afterglow-remote.xml`, in your Kodi keymaps folder and removes it again when you switch it off.
 
 </details>
 
