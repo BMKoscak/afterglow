@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<depth>DepthOSD</depth><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<control type="image"><left>0</left><top>0</top><width>100%</width><height>420</height><texture colordiffuse="F2000000">common/grad-up.png</texture></control>
+<control type="image"><left>0</left><top>700</top><width>100%</width><height>380</height><texture colordiffuse="F2000000">common/grad-down.png</texture></control>
+<control type="group"><left>100</left><top>60</top><animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="500" delay="0"/><effect type="slide" start="0,40" end="0,0" time="700" delay="0" tween="cubic" easing="out"/></animation>
+ <control type="image"><left>0</left><top>0</top><width>180</width><height>270</height><texture diffuse="masks/poster.png">$INFO[Player.Art(poster)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(Player.Art(poster))</visible></control>
+ <control type="group"><left>220</left><top>20</top>
+  <control type="label"><left>0</left><top>0</top><width>1100</width><height>70</height><font>f_h2</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoTitle]</label></control>
+  <control type="label"><left>0</left><top>70</top><width>1100</width><height>40</height><font>f_bodyM</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoSub]</label></control>
+  <control type="textbox"><left>0</left><top>124</top><width>1100</width><height>130</height><font>f_small</font><textcolor>muted</textcolor><label>$INFO[VideoPlayer.Plot]</label></control>
+ </control>
+</control>
+<include>Clock</include>
+<control type="group"><left>100</left><top>1000</top>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.ProgressCache</info><texturebg border="3" colordiffuse="26FFFFFF">common/rr8.png</texturebg><midtexture border="3" colordiffuse="40FFFFFF">common/rr8.png</midtexture></control>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.Progress</info><texturebg>common/clear.png</texturebg><midtexture border="3" colordiffuse="accent">common/rr8.png</midtexture></control>
+</control><control type="label"><left>100</left><top>1018</top><width>400</width><height>40</height><font>f_mono</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Player.Time]</label></control>
+<control type="label"><left>1020</left><top>1018</top><width>800</width><height>40</height><font>f_mono</font><textcolor>muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Player.TimeRemaining,-,]   ·   Ends $INFO[Player.FinishTime]</label></control>
+
+</controls>
+</window>

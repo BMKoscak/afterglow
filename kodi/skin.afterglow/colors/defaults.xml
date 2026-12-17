@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+  <color name="accent">FFFF6A3D</color>
+  <color name="accent2">FFE5542A</color>
+  <color name="accent3">FFA6A29B</color>
+  <color name="accentdim">40FF6A3D</color>
+  <color name="accentsoft">26FF6A3D</color>
+  <color name="bg">FF0A0A0A</color>
+  <color name="panel">FA141413</color>
+  <color name="panel2">FF1A1918</color>
+  <color name="glass">FF1C1B1A</color>
+  <color name="glass2">FF242321</color>
+  <color name="text">FFF2F0EC</color>
+  <color name="white">FFF2F0EC</color>
+  <color name="black">FF000000</color>
+  <color name="muted">FFA6A29B</color>
+  <color name="dim">FF7F7B74</color>
+  <color name="line">1FFFFFFF</color>
+  <color name="gold">FFFF6A3D</color>
+  <color name="green">FFF2F0EC</color>
+  <color name="shade">E60A0A0A</color>
+  <color name="focus">FFF2F0EC</color>
+  <color name="onfocus">FF0A0A0A</color>
+  <color name="invisible">00FFFFFF</color>
+</colors>

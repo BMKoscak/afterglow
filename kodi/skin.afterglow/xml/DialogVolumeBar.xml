@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<depth>DepthOSD</depth>
+<controls>
+
+<control type="group"><centerleft>50%</centerleft><top>50</top><width>560</width><height>90</height><animation effect="fade" start="0" end="100" time="200" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+ <control type="image"><width>560</width><height>90</height><texture border="32" colordiffuse="panel">common/pill.png</texture></control>
+ <control type="image"><left>34</left><top>27</top><width>36</width><height>36</height><texture>icons/vol.png</texture><visible>!Player.Muted</visible></control><control type="image"><left>34</left><top>27</top><width>36</width><height>36</height><texture colordiffuse="accent">icons/mute.png</texture><visible>Player.Muted</visible></control>
+ <control type="progress" id="29999"><left>96</left><top>40</top><width>340</width><height>10</height><info>Player.Volume</info></control>
+ <control type="label"><left>440</left><top>0</top><width>96</width><height>90</height><font>f_mono</font><textcolor>text</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Player.Volume]</label></control>
+</control>
+</controls>
+</window>

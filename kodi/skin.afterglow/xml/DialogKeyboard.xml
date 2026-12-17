@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<defaultcontrol always="true">300</defaultcontrol><depth>DepthDialog+</depth>
+<controls>
+
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="B3000000">common/white.png</texture></control>
+<control type="group"><left>0</left><top>340</top><animation effect="slide" start="0,800" end="0,0" time="450" tween="cubic" easing="out">WindowOpen</animation><animation effect="slide" start="0,0" end="0,800" time="300" tween="cubic" easing="in">WindowClose</animation>
+ <control type="image"><left>0</left><top>0</top><width>1920</width><height>760</height><texture colordiffuse="panel">common/white.png</texture></control>
+ <control type="image"><left>0</left><top>0</top><width>1920</width><height>3</height><texture colordiffuse="accent">common/white.png</texture></control>
+ <control type="label" id="311"><left>160</left><top>30</top><width>1600</width><height>50</height><font>f_title</font><textcolor>muted</textcolor><align>center</align></control>
+ <control type="edit" id="312"><left>260</left><top>92</top><width>1400</width><height>96</height><font>f_h2</font><align>center</align><textoffsetx>30</textoffsetx>
+  <texturefocus border="32" colordiffuse="accentdim">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus><ondown>100</ondown></control>
+ <control type="group"><left>0</left><top>220</top>
+  <control type="group"><left>-60</left><control type="grouplist"><left>0</left><top>0</top><width>1600</width><height>92</height><orientation>horizontal</orientation><itemgap>10</itemgap><align>center</align><onright>300</onright><control type="button" id="100"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>120</ondown></control><control type="button" id="101"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>121</ondown></control><control type="button" id="102"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>122</ondown></control><control type="button" id="103"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>123</ondown></control><control type="button" id="104"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>124</ondown></control><control type="button" id="105"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>125</ondown></control><control type="button" id="106"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>126</ondown></control><control type="button" id="107"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>127</ondown></control><control type="button" id="108"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>128</ondown></control><control type="button" id="109"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>129</ondown></control><control type="button" id="110"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>130</ondown></control><control type="button" id="111"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>131</ondown></control><control type="button" id="112"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>312</onup><ondown>132</ondown></control></control><control type="grouplist"><left>0</left><top>102</top><width>1600</width><height>92</height><orientation>horizontal</orientation><itemgap>10</itemgap><align>center</align><onright>300</onright><control type="button" id="120"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>100</onup><ondown>140</ondown></control><control type="button" id="121"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>101</onup><ondown>141</ondown></control><control type="button" id="122"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>102</onup><ondown>142</ondown></control><control type="button" id="123"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>103</onup><ondown>143</ondown></control><control type="button" id="124"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>104</onup><ondown>144</ondown></control><control type="button" id="125"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>105</onup><ondown>145</ondown></control><control type="button" id="126"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>106</onup><ondown>146</ondown></control><control type="button" id="127"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>107</onup><ondown>147</ondown></control><control type="button" id="128"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>108</onup><ondown>148</ondown></control><control type="button" id="129"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>109</onup><ondown>149</ondown></control><control type="button" id="130"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>110</onup><ondown>150</ondown></control><control type="button" id="131"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>111</onup><ondown>151</ondown></control><control type="button" id="132"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>112</onup><ondown>152</ondown></control></control><control type="grouplist"><left>0</left><top>204</top><width>1600</width><height>92</height><orientation>horizontal</orientation><itemgap>10</itemgap><align>center</align><onright>300</onright><control type="button" id="140"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>120</onup><ondown>160</ondown></control><control type="button" id="141"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>121</onup><ondown>161</ondown></control><control type="button" id="142"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>122</onup><ondown>162</ondown></control><control type="button" id="143"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>123</onup><ondown>163</ondown></control><control type="button" id="144"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>124</onup><ondown>164</ondown></control><control type="button" id="145"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>125</onup><ondown>165</ondown></control><control type="button" id="146"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>126</onup><ondown>166</ondown></control><control type="button" id="147"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>127</onup><ondown>167</ondown></control><control type="button" id="148"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>128</onup><ondown>168</ondown></control><control type="button" id="149"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>129</onup><ondown>169</ondown></control><control type="button" id="150"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>130</onup><ondown>170</ondown></control><control type="button" id="151"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>131</onup><ondown>171</ondown></control><control type="button" id="152"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>132</onup><ondown>172</ondown></control></control><control type="grouplist"><left>0</left><top>306</top><width>1600</width><height>92</height><orientation>horizontal</orientation><itemgap>10</itemgap><align>center</align><onright>300</onright><control type="button" id="160"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>140</onup><ondown>302</ondown></control><control type="button" id="161"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>141</onup><ondown>302</ondown></control><control type="button" id="162"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>142</onup><ondown>302</ondown></control><control type="button" id="163"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>143</onup><ondown>302</ondown></control><control type="button" id="164"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>144</onup><ondown>302</ondown></control><control type="button" id="165"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>145</onup><ondown>302</ondown></control><control type="button" id="166"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>146</onup><ondown>302</ondown></control><control type="button" id="167"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>147</onup><ondown>302</ondown></control><control type="button" id="168"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>148</onup><ondown>302</ondown></control><control type="button" id="169"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>149</onup><ondown>302</ondown></control><control type="button" id="170"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>150</onup><ondown>302</ondown></control><control type="button" id="171"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>151</onup><ondown>302</ondown></control><control type="button" id="172"><width>104</width><height>92</height><font>f_key</font><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+<onup>152</onup><ondown>302</ondown></control></control></control>
+  <control type="grouplist"><left>260</left><top>412</top><width>1400</width><height>84</height><orientation>horizontal</orientation><itemgap>12</itemgap><align>center</align>
+   <control type="radiobutton" id="302"><width>150</width><height>84</height><label>Shift</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="303"><width>150</width><height>84</height><label>Caps</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="304"><width>150</width><height>84</height><label>#@!</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="32"><width>380</width><height>84</height><label>Space</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="305"><width>100</width><height>84</height><label>&lt;</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="306"><width>100</width><height>84</height><label>&gt;</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control><control type="radiobutton" id="8"><width>150</width><height>84</height><label>Delete</label><align>center</align><textoffsetx>0</textoffsetx><font>f_bodyB</font>
+<texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass2">common/rr16.png</texturenofocus>
+<textureradioonfocus/><textureradioonnofocus/><textureradioofffocus/><textureradiooffnofocus/><onup>160</onup><ondown>100</ondown></control>
+  </control>
+  <control type="grouplist" id="9010"><right>40</right><top>0</top><width>230</width><height>400</height><itemgap>14</itemgap><onleft>112</onleft>
+   <control type="button" id="300"><width>230</width><height>76</height><label>$LOCALIZE[186]</label><align>center</align><textoffsetx>16</textoffsetx><font>f_bodyB</font>
+<texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control><control type="button" id="301"><width>230</width><height>76</height><label>$LOCALIZE[222]</label><align>center</align><textoffsetx>16</textoffsetx><font>f_bodyB</font>
+<texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control>
+  </control>
+ </control>
+ <control type="label" id="313"><left>260</left><top>190</top><width>600</width><height>30</height><font>f_small</font><textcolor>accent3</textcolor></control>
+ <control type="label" id="314"><left>860</left><top>190</top><width>800</width><height>30</height><font>f_small</font></control>
+</control>
+</controls>
+</window>

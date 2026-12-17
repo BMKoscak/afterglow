@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<animation effect="fade" start="0" end="100" time="600" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+<controls>
+
+<control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="bg">common/white.png</texture></control>
+<control type="visualisation" id="2"><left>0</left><top>0</top><width>1920</width><height>1080</height><visible>!Skin.HasSetting(hideviz)</visible></control>
+<!-- giant record, cropped off the right edge -->
+<control type="group"><left>1060</left><top>-70</top><width>1220</width><height>1220</height>
+ <animation type="WindowOpen"><effect type="fade" start="0" end="100" time="600"/><effect type="slide" start="360,0" end="0,0" time="1100" tween="cubic" easing="out"/></animation>
+ <control type="group"><animation effect="rotate" end="-360" center="610,610" time="2600" loop="true" condition="Player.Playing">Conditional</animation>
+  <control type="image"><left>0</left><top>0</top><width>1220</width><height>1220</height><texture>osd/record.png</texture></control>
+  <control type="image"><left>366</left><top>366</top><width>488</width><height>488</height><texture colordiffuse="panel2">common/circle.png</texture></control>
+  <control type="image"><left>366</left><top>366</top><width>488</width><height>488</height><texture diffuse="masks/circle.png" background="true">$INFO[Player.Art(thumb)]</texture><aspectratio>scale</aspectratio></control>
+  <control type="image"><left>600</left><top>600</top><width>20</width><height>20</height><texture colordiffuse="bg">common/circle.png</texture></control>
+ </control>
+</control>
+<!-- tonearm: rests on the grooves while playing, lifts away when paused -->
+<control type="image"><left>1300</left><top>40</top><width>580</width><height>435</height><texture>osd/arm.png</texture>
+ <animation effect="rotate" start="0" end="-18" center="1822,98" time="900" tween="cubic" easing="out" condition="!Player.Playing" reversible="true">Conditional</animation>
+ <animation type="WindowOpen"><effect type="rotate" start="-22" end="0" center="1822,98" time="1300" delay="300" tween="cubic" easing="out"/></animation></control>
+
+<!-- track info, left column -->
+<control type="group"><left>96</left><top>200</top><animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="500" delay="150"/><effect type="slide" start="0,40" end="0,0" time="700" delay="150" tween="cubic" easing="out"/></animation>
+ <control type="image"><left>0</left><top>0</top><width>84</width><height>84</height><texture diffuse="masks/thumb.png" background="true">$INFO[Player.Art(thumb)]</texture><aspectratio>scale</aspectratio></control>
+ <control type="label"><left>104</left><top>8</top><width>760</width><height>38</height><font>f_bodyB</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Album]</label></control>
+ <control type="label"><left>104</left><top>46</top><width>760</width><height>30</height><font>f_tiny</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Year]$INFO[MusicPlayer.TrackNumber,  ·  Track ,]</label></control>
+ <control type="label"><left>-4</left><top>110</top><width>900</width><height>290</height><font>f_hero</font><textcolor>white</textcolor><wrapmultiline>true</wrapmultiline><aligny>center</aligny><label>$INFO[MusicPlayer.Title]</label></control>
+ <control type="label"><left>0</left><top>410</top><width>880</width><height>50</height><font>f_title</font><textcolor>FFCFCBC4</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Artist]</label></control>
+ <control type="label"><left>0</left><top>500</top><width>330</width><height>80</height><font>f_time</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Time]</label></control>
+ <control type="label"><left>250</left><top>522</top><width>300</width><height>50</height><font>f_tag</font><textcolor>dim</textcolor><align>left</align><aligny>center</aligny><label>/ $INFO[MusicPlayer.Duration]</label><visible>String.IsEmpty(MusicPlayer.Time) | !Integer.IsGreater(Player.TimeRemaining(hh),0)</visible></control>
+ <control type="group"><left>720</left><top>526</top><visible>!String.IsEmpty(MusicPlayer.Codec)</visible>
+  <control type="image"><width>140</width><height>34</height><texture border="14,0,14,0" colordiffuse="accent">common/tag.png</texture></control>
+  <control type="label"><left>0</left><top>0</top><width>140</width><height>34</height><font>f_tag</font><textcolor>onfocus</textcolor><align>center</align><aligny>center</aligny><label>$INFO[MusicPlayer.Codec]</label></control>
+ </control>
+ <control type="group"><top>596</top>
+  <control type="progress"><left>0</left><top>0</top><width>860</width><height>4</height><info>Player.Progress</info></control>
+ </control>
+ <control type="group"><top>640</top><visible>!String.IsEmpty(MusicPlayer.offset(1).Title)</visible>
+  <control type="label"><left>0</left><top>0</top><width>90</width><height>40</height><font>f_tag</font><textcolor>accent</textcolor><align>left</align><aligny>center</aligny><label>NEXT</label></control>
+  <control type="label"><left>90</left><top>0</top><width>780</width><height>40</height><font>f_bodyM</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.offset(1).Title][COLOR muted]$INFO[MusicPlayer.offset(1).Artist,  —  ][/COLOR]</label></control>
+ </control>
+ <control type="grouplist"><top>700</top><width>860</width><height>40</height><orientation>horizontal</orientation><itemgap>12</itemgap><usecontrolcoords>true</usecontrolcoords>
+  <control type="group"><width>150</width><height>36</height><visible>Playlist.IsRandom</visible><control type="image"><width>150</width><height>36</height><texture border="14,0,14,0" colordiffuse="glass2">common/tag.png</texture></control><control type="label"><left>0</left><top>0</top><width>150</width><height>36</height><font>f_tag</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny><label>Shuffle</label></control></control>
+  <control type="group"><width>150</width><height>36</height><visible>Playlist.IsRepeat | Playlist.IsRepeatOne</visible><control type="image"><width>150</width><height>36</height><texture border="14,0,14,0" colordiffuse="glass2">common/tag.png</texture></control><control type="label"><left>0</left><top>0</top><width>150</width><height>36</height><font>f_tag</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny><label>Repeat</label></control></control>
+ </control>
+</control>
+<control type="image"><left>96</left><top>46</top><width>183</width><height>46</height><texture>home/logo.png</texture></control><control type="image"><left>96</left><top>46</top><width>183</width><height>46</height><texture colordiffuse="accent">home/logo-dot.png</texture></control>
+<control type="label"><left>300</left><top>50</top><width>400</width><height>40</height><font>f_tag</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>Now playing</label></control>
+<control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="4DFFFFFF">common/grain.png</texture></control>
+
+</controls>
+</window>

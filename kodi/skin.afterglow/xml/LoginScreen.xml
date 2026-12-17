@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">52</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><animation effect="fade" start="0" end="100" time="600" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value=""/></include>
+<control type="image"><left>460</left><top>90</top><width>1000</width><height>150</height><texture>home/logo-big.png</texture><aspectratio>keep</aspectratio></control><control type="image"><left>460</left><top>90</top><width>1000</width><height>150</height><texture colordiffuse="accent">home/logo-big-dot.png</texture><aspectratio>keep</aspectratio></control>
+<control type="label"><left>0</left><top>260</top><width>1920</width><height>90</height><font>f_h1</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>Who's watching?</label></control>
+<control type="fixedlist" id="52"><left>160</left><top>420</top><width>1600</width><height>420</height><orientation>horizontal</orientation><focusposition>2</focusposition><movement>2</movement><ondown>20</ondown>
+ <itemlayout width="320" height="420"><control type="image"><left>45</left><top>40</top><width>230</width><height>230</height><texture border="32" colordiffuse="panel2">common/rr32.png</texture></control>
+  <control type="image"><left>45</left><top>40</top><width>230</width><height>230</height><texture diffuse="masks/square.png">$INFO[ListItem.Icon]</texture><aspectratio>scale</aspectratio></control>
+  <control type="label"><left>0</left><top>296</top><width>320</width><height>50</height><font>f_title</font><textcolor>muted</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control></itemlayout>
+ <focusedlayout width="320" height="420"><control type="group"><animation effect="zoom" start="100" end="110" center="160,155" time="350" tween="back" easing="out">Focus</animation>
+  <control type="image"><left>-3</left><top>-8</top><width>326</width><height>326</height><texture border="70" colordiffuse="focus">frames/glow.png</texture></control>
+  <control type="image"><left>45</left><top>40</top><width>230</width><height>230</height><texture border="32" colordiffuse="accent">common/rr32.png</texture></control>
+  <control type="image"><left>45</left><top>40</top><width>230</width><height>230</height><texture diffuse="masks/square.png">$INFO[ListItem.Icon]</texture><aspectratio>scale</aspectratio></control></control>
+  <control type="label"><left>0</left><top>306</top><width>320</width><height>50</height><font>f_title</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
+  <control type="label"><left>0</left><top>354</top><width>320</width><height>34</height><font>f_tiny</font><textcolor>dim</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control></focusedlayout>
+</control>
+<control type="button" id="20"><centerleft>50%</centerleft><top>920</top><width>300</width><height>76</height><label>$LOCALIZE[13016]</label><align>center</align><textoffsetx>0</textoffsetx><onup>52</onup><onclick>ActivateWindow(ShutdownMenu)</onclick>
+ <texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control>
+
+</controls>
+</window>

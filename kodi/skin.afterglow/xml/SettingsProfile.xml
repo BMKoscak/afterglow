@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">2</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value=""/></include>
+<include content="TopBar"><param name="title" value="$LOCALIZE[13200]"/></include>
+<control type="panel" id="2"><left>80</left><top>180</top><width>1760</width><height>560</height><orientation>vertical</orientation><ondown>4</ondown>
+ <itemlayout width="290" height="330"><control type="image"><left>30</left><top>20</top><width>230</width><height>230</height><texture colordiffuse="glass">common/rr24.png</texture></control><control type="image"><left>50</left><top>40</top><width>190</width><height>190</height><texture diffuse="masks/square.png">$INFO[ListItem.Icon]</texture><aspectratio>scale</aspectratio></control><control type="label"><left>0</left><top>264</top><width>290</width><height>44</height><font>f_bodyM</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control></itemlayout>
+ <focusedlayout width="290" height="330"><control type="group"><animation effect="zoom" start="100" end="106" center="145,135" time="300" tween="back" easing="out">Focus</animation>
+  <control type="image"><left>-18</left><top>-28</top><width>326</width><height>326</height><texture border="70" colordiffuse="focus">frames/glow.png</texture><visible>Control.HasFocus(2)</visible></control>
+  <control type="image"><left>30</left><top>20</top><width>230</width><height>230</height><texture colordiffuse="accentsoft">common/rr24.png</texture></control><control type="image"><left>50</left><top>40</top><width>190</width><height>190</height><texture diffuse="masks/square.png">$INFO[ListItem.Icon]</texture><aspectratio>scale</aspectratio></control></control><control type="label"><left>0</left><top>264</top><width>290</width><height>44</height><font>f_bodyB</font><textcolor>white</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control></focusedlayout>
+</control>
+<control type="grouplist" id="9001"><left>80</left><top>780</top><width>900</width><height>200</height><itemgap>10</itemgap><onup>2</onup>
+ <control type="radiobutton" id="4"><width>900</width><height>80</height><label>$LOCALIZE[20096]</label></control>
+ <control type="button" id="5"><width>900</width><height>80</height><label>$LOCALIZE[37014]</label></control>
+</control>
+</controls>
+</window>

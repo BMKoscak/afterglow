@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">20</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value=""/></include>
+<include content="TopBar"><param name="title" value="$LOCALIZE[10003]"/></include>
+<control type="label" id="101"><left>80</left><top>150</top><width>860</width><height>40</height><font>f_mono</font><textcolor>accent3</textcolor></control>
+<control type="label" id="102"><left>980</left><top>150</top><width>860</width><height>40</height><font>f_mono</font><textcolor>accent3</textcolor></control>
+<control type="list" id="20"><left>70</left><top>200</top><width>860</width><height>840</height><onright>21</onright><pagecontrol>60</pagecontrol>
+ <itemlayout width="860" height="76"><control type="image"><left>20</left><top>16</top><width>44</width><height>44</height><texture colordiffuse="muted">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>84</left><top>0</top><width>560</width><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control><control type="label"><left>640</left><top>0</top><width>200</width><height>76</height><font>f_small</font><textcolor>dim</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control></itemlayout>
+ <focusedlayout width="860" height="76"><control type="image"><width>860</width><height>76</height><texture border="16" colordiffuse="accent">common/rr16.png</texture><visible>Control.HasFocus(20)</visible></control>
+  <control type="image"><left>20</left><top>16</top><width>44</width><height>44</height><texture colordiffuse="white">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>84</left><top>0</top><width>560</width><height>76</height><font>f_bodyB</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control><control type="label"><left>640</left><top>0</top><width>200</width><height>76</height><font>f_small</font><textcolor>white</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control></focusedlayout>
+</control>
+<control type="list" id="21"><left>980</left><top>200</top><width>860</width><height>840</height><onright>61</onright><onleft>20</onleft><pagecontrol>61</pagecontrol>
+ <itemlayout width="860" height="76"><control type="image"><left>20</left><top>16</top><width>44</width><height>44</height><texture colordiffuse="muted">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>84</left><top>0</top><width>560</width><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control><control type="label"><left>640</left><top>0</top><width>200</width><height>76</height><font>f_small</font><textcolor>dim</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control></itemlayout>
+ <focusedlayout width="860" height="76"><control type="image"><width>860</width><height>76</height><texture border="16" colordiffuse="accent">common/rr16.png</texture><visible>Control.HasFocus(21)</visible></control>
+  <control type="image"><left>20</left><top>16</top><width>44</width><height>44</height><texture colordiffuse="white">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio></control><control type="label"><left>84</left><top>0</top><width>560</width><height>76</height><font>f_bodyB</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control><control type="label"><left>640</left><top>0</top><width>200</width><height>76</height><font>f_small</font><textcolor>white</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control></focusedlayout>
+</control>
+<control type="scrollbar" id="60"><left>940</left><top>200</top><height>840</height></control>
+<control type="scrollbar" id="61"><left>1850</left><top>200</top><height>840</height></control>
+</controls>
+</window>

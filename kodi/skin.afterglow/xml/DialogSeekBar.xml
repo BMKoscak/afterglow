@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<depth>DepthOSD</depth>
+<controls>
+
+<control type="group"><visible>![Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | Window.IsVisible(fullscreeninfo)] + [Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding | Player.Caching] + !Window.IsVisible(visualisation)</visible>
+ <animation effect="fade" time="250">VisibleChange</animation>
+ <control type="image"><left>0</left><top>700</top><width>100%</width><height>380</height><texture colordiffuse="F2000000">common/grad-down.png</texture></control>
+ <control type="label"><left>100</left><top>890</top><width>1300</width><height>60</height><font>f_h2</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoTitle]</label></control>
+ <control type="label"><left>100</left><top>946</top><width>1300</width><height>36</height><font>f_bodyM</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoSub]</label></control>
+ <control type="label"><left>1420</left><top>900</top><width>400</width><height>50</height><font>f_osd</font><textcolor>accent3</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Player.SeekStepSize]</label><visible>Player.Seeking | Player.HasPerformedSeek(3)</visible></control>
+ <control type="label"><left>1420</left><top>900</top><width>400</width><height>50</height><font>f_osd</font><textcolor>white</textcolor><align>right</align><aligny>center</aligny><label>Paused</label><visible>Player.Paused + !Player.Seeking</visible></control>
+ <control type="label"><left>1420</left><top>900</top><width>400</width><height>50</height><font>f_bodyM</font><textcolor>accent3</textcolor><align>right</align><aligny>center</aligny><label>Buffering $INFO[Player.CacheLevel]%</label><visible>Player.Caching</visible></control>
+ <control type="group"><left>100</left><top>1000</top>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.ProgressCache</info><texturebg border="3" colordiffuse="26FFFFFF">common/rr8.png</texturebg><midtexture border="3" colordiffuse="40FFFFFF">common/rr8.png</midtexture></control>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.Progress</info><texturebg>common/clear.png</texturebg><midtexture border="3" colordiffuse="accent">common/rr8.png</midtexture></control>
+</control><control type="label"><left>100</left><top>1018</top><width>400</width><height>40</height><font>f_mono</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Player.Time]</label></control>
+<control type="label"><left>1020</left><top>1018</top><width>800</width><height>40</height><font>f_mono</font><textcolor>muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Player.TimeRemaining,-,]   ·   Ends $INFO[Player.FinishTime]</label></control>
+</control>
+</controls>
+</window>

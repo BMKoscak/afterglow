@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<defaultcontrol always="true">5</defaultcontrol><depth>DepthDialog</depth>
+<controls>
+<control type="image"><left>-2000</left><top>-2000</top><width>6000</width><height>6000</height><texture colordiffuse="B3000000">common/white.png</texture></control><control type="group"><centerleft>50%</centerleft><centertop>50%</centertop><width>1600</width><height>900</height><animation type="WindowOpen"><effect type="fade" start="0" end="100" time="260"/><effect type="zoom" start="92" end="100" center="auto" time="360" tween="back" easing="out"/></animation><animation type="WindowClose"><effect type="fade" start="100" end="0" time="180"/><effect type="zoom" start="100" end="95" center="auto" time="180"/></animation>
+ <control type="image"><left>-60</left><top>-40</top><width>1720</width><height>1020</height><texture border="70" colordiffuse="E6000000">frames/shadow.png</texture></control>
+ <control type="image"><left>0</left><top>0</top><width>1600</width><height>900</height><texture border="32" colordiffuse="panel">common/rr32.png</texture></control>
+ <control type="image"><left>-48</left><top>-48</top><width>1696</width><height>996</height><texture border="70" colordiffuse="26FFFFFF">frames/glow.png</texture></control>
+ <control type="image"><left>50</left><top>0</top><width>120</width><height>4</height><texture colordiffuse="accent">common/white.png</texture></control>
+ 
+ <control type="label" id="2"><left>50</left><top>34</top><width>1400</width><height>50</height><font>f_h2</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><label></label></control>
+ 
+ <control type="grouplist" id="5"><left>40</left><top>110</top><width>1180</width><height>700</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol><onright>9000</onright><onleft>9000</onleft></control>
+ <control type="scrollbar" id="60"><left>1228</left><top>110</top><height>700</height><onleft>5</onleft><onright>9000</onright></control>
+ 
+ <control type="button" id="7"><width>1180</width><height>78</height><font>f_bodyM</font><textoffsetx>30</textoffsetx><label2/></control>
+ <control type="radiobutton" id="8"><width>1180</width><height>78</height><font>f_bodyM</font></control>
+ <control type="spincontrolex" id="9"><width>1180</width><height>78</height><font>f_bodyM</font></control>
+ <control type="image" id="11"><width>1180</width><height>2</height><texture colordiffuse="line">common/white.png</texture></control>
+ <control type="edit" id="12"><width>1180</width><height>78</height><font>f_bodyM</font></control>
+ <control type="sliderex" id="13"><width>1180</width><height>78</height><font>f_bodyM</font></control>
+ <control type="label" id="14"><width>1180</width><height>64</height><font>f_tag</font><textcolor>accent3</textcolor><textoffsetx>30</textoffsetx><aligny>bottom</aligny></control>
+ <control type="colorbutton" id="15"><width>1180</width><height>78</height><font>f_bodyM</font><textoffsetx>30</textoffsetx><texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/><colorwidth>40</colorwidth><colorheight>40</colorheight><colorposx>-30</colorposx></control>
+ 
+ <control type="grouplist" id="9000"><left>1260</left><top>110</top><width>300</width><height>400</height><itemgap>14</itemgap><onleft>5</onleft>
+  <control type="button" id="28"><width>300</width><height>76</height><label></label><align>center</align><textoffsetx>16</textoffsetx><font>f_bodyB</font>
+<texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control><control type="button" id="29"><width>300</width><height>76</height><label></label><align>center</align><textoffsetx>16</textoffsetx><font>f_bodyB</font>
+<texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control><control type="button" id="30"><width>300</width><height>76</height><label></label><align>center</align><textoffsetx>16</textoffsetx><font>f_bodyB</font>
+<texturefocus border="32" colordiffuse="accent">common/pill.png</texturefocus><texturenofocus border="32" colordiffuse="glass2">common/pill.png</texturenofocus></control>
+ </control></control>
+</controls>
+</window>

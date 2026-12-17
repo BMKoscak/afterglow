@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">95</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value=""/></include>
+<include content="TopBar"><param name="title" value="$LOCALIZE[130]"/><param name="sub" value="$INFO[System.FriendlyName]"/></include>
+<control type="grouplist" id="9000"><left>70</left><top>170</top><width>380</width><height>800</height><itemgap>8</itemgap><onright>30</onright>
+ <control type="button" id="95"><width>380</width><height>76</height><label>$LOCALIZE[20037]</label></control><control type="button" id="94"><width>380</width><height>76</height><label>$LOCALIZE[13277]</label></control><control type="button" id="96"><width>380</width><height>76</height><label>$LOCALIZE[13279]</label></control><control type="button" id="97"><width>380</width><height>76</height><label>$LOCALIZE[13280]</label></control><control type="button" id="98"><width>380</width><height>76</height><label>$LOCALIZE[13281]</label></control><control type="button" id="99"><width>380</width><height>76</height><label>$LOCALIZE[19191]</label></control><control type="button" id="100"><width>380</width><height>76</height><label>$LOCALIZE[12389]</label></control>
+</control>
+<control type="image"><left>500</left><top>160</top><width>1340</width><height>860</height><texture border="32" colordiffuse="99140F20">common/rr32.png</texture></control>
+<control type="grouplist"><left>540</left><top>190</top><width>1260</width><height>600</height><itemgap>0</itemgap>
+ <control type="label" id="2"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="3"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="4"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="5"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="6"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="7"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="8"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="9"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="10"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="11"><width>1260</width><height>52</height><font>f_bodyM</font></control><control type="label" id="12"><width>1260</width><height>52</height><font>f_bodyM</font></control>
+</control>
+<control type="textbox" id="30"><left>540</left><top>190</top><width>1240</width><height>800</height><font>f_small</font><pagecontrol>60</pagecontrol></control>
+<control type="scrollbar" id="60"><left>1810</left><top>190</top><height>800</height><onleft>9000</onleft></control>
+<control type="label"><left>540</left><top>930</top><width>1260</width><height>50</height><font>f_mono</font><textcolor>accent3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[System.CPUUsage]   ·   Memory $INFO[System.Memory(used.percent)]   ·   CPU $INFO[System.CPUTemperature]</label></control>
+<control type="label" id="53"><left>540</left><top>970</top><width>1260</width><height>40</height><font>f_small</font><textcolor>dim</textcolor></control>
+
+</controls>
+</window>

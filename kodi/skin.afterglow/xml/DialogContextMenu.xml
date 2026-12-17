@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<defaultcontrol>996</defaultcontrol><coordinates><left>0</left><top>0</top></coordinates><depth>DepthDialog+</depth>
+<controls>
+
+<control type="image"><left>-1920</left><top>-1080</top><width>5760</width><height>3240</height><texture colordiffuse="99000000">common/white.png</texture><animation effect="fade" start="0" end="100" time="250" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="150">WindowClose</animation></control>
+<control type="button"><left>-1920</left><top>-1080</top><width>5760</width><height>3240</height><texturefocus/><texturenofocus/><onclick>Action(close)</onclick></control>
+<control type="group"><animation type="WindowOpen"><effect type="fade" start="0" end="100" time="260"/><effect type="zoom" start="92" end="100" center="auto" time="360" tween="back" easing="out"/></animation><animation type="WindowClose"><effect type="fade" start="100" end="0" time="180"/><effect type="zoom" start="100" end="95" center="auto" time="180"/></animation>
+ <control type="image" id="999"><left>0</left><top>0</top><width>500</width><height>760</height><texture border="24" colordiffuse="panel">common/rr24.png</texture></control>
+ <control type="grouplist" id="996"><left>0</left><top>0</top><width>500</width><height max="760">auto</height><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords></control>
+</control>
+<control type="button" id="1000"><width>500</width><height>76</height><font>f_bodyM</font><textoffsetx>28</textoffsetx>
+ <texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus/></control>
+</controls>
+</window>

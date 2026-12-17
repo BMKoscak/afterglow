@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<depth>DepthMax</depth>
+<controls>
+
+<control type="group"><centerleft>50%</centerleft><centertop>50%</centertop><width>140</width><height>140</height><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+ <control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="CC0A0A0A">common/circle.png</texture></control>
+ <control type="image"><left>20</left><top>20</top><width>100</width><height>100</height><texture colordiffuse="accent">common/spinner.png</texture><animation effect="rotate" end="-360" center="70,70" time="900" loop="true" condition="true">Conditional</animation></control>
+ <control type="image"><left>38</left><top>38</top><width>64</width><height>64</height><texture colordiffuse="accent3">common/spinner.png</texture><animation effect="rotate" end="360" center="70,70" time="1400" loop="true" condition="true">Conditional</animation></control>
+</control>
+</controls>
+</window>

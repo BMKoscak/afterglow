@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<defaultcontrol always="true">603</defaultcontrol><depth>DepthOSD</depth><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<control type="button"><left>0</left><top>0</top><width>1920</width><height>1080</height><texturefocus/><texturenofocus/><onclick>Close</onclick></control>
+<control type="image"><left>0</left><top>0</top><width>100%</width><height>360</height><texture colordiffuse="F2000000">common/grad-up.png</texture></control>
+<control type="image"><left>0</left><top>560</top><width>100%</width><height>520</height><texture colordiffuse="FA000000">common/grad-down.png</texture></control>
+<control type="group"><left>100</left><top>56</top><animation effect="slide" start="0,-60" end="0,0" time="400" tween="cubic" easing="out">WindowOpen</animation>
+ <control type="label"><left>0</left><top>0</top><width>1300</width><height>60</height><font>f_h2</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoTitle]</label></control>
+ <control type="label"><left>0</left><top>58</top><width>1300</width><height>38</height><font>f_bodyM</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>$VAR[VideoSub]</label></control>
+</control>
+<include>Clock</include>
+<control type="group"><top>0</top><animation effect="slide" start="0,120" end="0,0" time="450" tween="cubic" easing="out">WindowOpen</animation><animation effect="slide" start="0,0" end="0,120" time="250">WindowClose</animation>
+ <control type="button" id="87"><left>100</left><top>842</top><width>1720</width><height>40</height><texturefocus/><texturenofocus/><label/>
+  <onleft>StepBack</onleft><onright>StepForward</onright><ondown>200</ondown><onup>200</onup><onclick>Close</onclick></control>
+ <control type="group"><left>100</left><top>858</top>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.ProgressCache</info><texturebg border="3" colordiffuse="26FFFFFF">common/rr8.png</texturebg><midtexture border="3" colordiffuse="40FFFFFF">common/rr8.png</midtexture></control>
+ <control type="progress"><left>0</left><top>0</top><width>1720</width><height>8</height><info>Player.Progress</info><texturebg>common/clear.png</texturebg><midtexture border="3" colordiffuse="accent">common/rr8.png</midtexture></control>
+</control>
+ <control type="label"><left>100</left><top>880</top><width>400</width><height>40</height><font>f_mono</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Player.Time]</label></control>
+<control type="label"><left>1020</left><top>880</top><width>800</width><height>40</height><font>f_mono</font><textcolor>muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Player.TimeRemaining,-,]   ·   Ends $INFO[Player.FinishTime]</label></control>
+ <control type="group"><left>0</left><top>940</top>
+  <control type="group" id="200">
+   <control type="grouplist" id="201"><onright>202</onright><left>560</left><top>0</top><width>800</width><height>100</height><orientation>horizontal</orientation><itemgap>18</itemgap><align>center</align><onup>87</onup><ondown>87</ondown><control type="button" id="601"><width>76</width><height>76</height><label>Previous</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>PlayerControl(Previous)</onclick></control><control type="button" id="602"><width>76</width><height>76</height><label>Back 10 s</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>Seek(-10)</onclick></control><control type="button" id="603"><width>96</width><height>96</height><label>Pause</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="E6FFFFFF">common/circle.png</texturenofocus>
+<onclick>PlayerControl(Play)</onclick><visible>!Player.Paused</visible></control><control type="button" id="604"><width>96</width><height>96</height><label>Play</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="E6FFFFFF">common/circle.png</texturenofocus>
+<onclick>PlayerControl(Play)</onclick><visible>Player.Paused</visible></control><control type="button" id="605"><width>76</width><height>76</height><label>Forward 10 s</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>Seek(10)</onclick></control><control type="button" id="606"><width>76</width><height>76</height><label>Next</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>PlayerControl(Next)</onclick></control><control type="button" id="607"><width>76</width><height>76</height><label>Stop</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>PlayerControl(Stop)</onclick></control></control>
+<control type="grouplist"><left>560</left><top>0</top><width>800</width><height>100</height><orientation>horizontal</orientation><itemgap>18</itemgap><align>center</align><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/prev.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/rew.png</texture></control></control><control type="group"><width>96</width><height>96</height><visible>!Player.Paused</visible><control type="image"><left>26</left><top>26</top><width>44</width><height>44</height><texture colordiffuse="FF0A0A0A">icons/pause.png</texture></control><control type="image"><left>26</left><top>26</top><width>44</width><height>44</height><texture colordiffuse="white">icons/pause.png</texture><visible>Control.HasFocus(603)</visible></control></control><control type="group"><width>96</width><height>96</height><visible>Player.Paused</visible><control type="image"><left>26</left><top>26</top><width>44</width><height>44</height><texture colordiffuse="FF0A0A0A">icons/play.png</texture></control><control type="image"><left>26</left><top>26</top><width>44</width><height>44</height><texture colordiffuse="white">icons/play.png</texture><visible>Control.HasFocus(604)</visible></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/fwd.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/next.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/stop.png</texture></control></control></control>
+   <control type="grouplist" id="202"><onleft>201</onleft><left>1340</left><top>0</top><width>480</width><height>100</height><orientation>horizontal</orientation><itemgap>18</itemgap><align>right</align><onup>87</onup><ondown>87</ondown><control type="button" id="611"><width>76</width><height>76</height><label>Subtitles</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>ActivateWindow(osdsubtitlesettings)</onclick></control><control type="button" id="612"><width>76</width><height>76</height><label>Audio</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>ActivateWindow(osdaudiosettings)</onclick></control><control type="button" id="613"><width>76</width><height>76</height><label>Video settings</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>ActivateWindow(osdvideosettings)</onclick></control><control type="button" id="614"><width>76</width><height>76</height><label>Bookmarks</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>ActivateWindow(videobookmarks)</onclick></control><control type="button" id="615"><width>76</width><height>76</height><label>Codec info</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
+<texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus colordiffuse="1AFFFFFF">common/circle.png</texturenofocus>
+<onclick>ActivateWindow(playerprocessinfo)</onclick></control></control>
+<control type="grouplist"><left>1340</left><top>0</top><width>480</width><height>100</height><orientation>horizontal</orientation><itemgap>18</itemgap><align>right</align><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/subs.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/audio.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/video.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/bookmark.png</texture></control></control><control type="group"><width>76</width><height>76</height><control type="image"><left>21</left><top>21</top><width>34</width><height>34</height><texture colordiffuse="white">icons/info.png</texture></control></control></control>
+  </control>
+  <control type="label"><left>100</left><top>26</top><width>450</width><height>46</height><font>f_bodyM</font><textcolor>accent3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[System.CurrentControl]</label></control>
+ </control>
+</control>
+</controls>
+</window>

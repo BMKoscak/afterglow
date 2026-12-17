@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">50</defaultcontrol><views>50</views><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value="$VAR[ListFanart]"/><param name="ph" value="318"/><param name="show" value="$EXP[HasListFanart]"/></include>
+<include content="TopBar"><param name="title" value="Playlist"/><param name="sub" value="$INFO[Container.NumItems,, items]"/></include>
+<control type="list" id="50"><left>96</left><top>190</top><width>1060</width><height>790</height><orientation>vertical</orientation>
+ <ondown>9000</ondown><onright>60</onright><pagecontrol>60</pagecontrol>
+ <viewtype label="List">list</viewtype><animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="500" delay="150"/><effect type="slide" start="0,40" end="0,0" time="700" delay="150" tween="cubic" easing="out"/></animation>
+ <itemlayout width="1060" height="84">
+ <control type="label"><left>10</left><top>4</top><width>50</width><height>76</height><font>f_mono</font><textcolor>dim</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.TrackNumber]</label><visible>Container.Content(songs)</visible></control>
+ <control type="image"><left>20</left><top>14</top><width>56</width><height>56</height><texture diffuse="masks/thumb.png" background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio><visible>!Container.Content(songs)</visible></control>
+ <control type="label"><left>96</left><top>4</top><width>730</width><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
+ <control type="label"><left>820</left><top>4</top><width>220</width><height>76</height><font>f_small</font><textcolor>dim</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control>
+ <control type="image"><left>780</left><top>28</top><width>26</width><height>26</height><texture colordiffuse="green">icons/check.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0) + !Container.Content(songs)</visible></control></itemlayout><focusedlayout width="1060" height="84"><control type="image"><left>0</left><top>4</top><width>1060</width><height>76</height><texture border="16" colordiffuse="accent">common/rr16.png</texture><visible>Control.HasFocus(50)</visible></control>
+ <control type="image"><left>0</left><top>4</top><width>1060</width><height>76</height><texture border="16" colordiffuse="accentsoft">common/rr16.png</texture><visible>!Control.HasFocus(50)</visible></control>
+ <control type="label"><left>10</left><top>4</top><width>50</width><height>76</height><font>f_mono</font><textcolor>dim</textcolor><align>center</align><aligny>center</aligny><label>$INFO[ListItem.TrackNumber]</label><visible>Container.Content(songs)</visible></control>
+ <control type="image"><left>20</left><top>14</top><width>56</width><height>56</height><texture diffuse="masks/thumb.png" background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio><visible>!Container.Content(songs)</visible></control>
+ <control type="label"><left>96</left><top>4</top><width>730</width><height>76</height><font>f_bodyM</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+ <control type="label"><left>820</left><top>4</top><width>220</width><height>76</height><font>f_small</font><textcolor>FFEDEAF5</textcolor><align>right</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label></control>
+ <control type="image"><left>780</left><top>28</top><width>26</width><height>26</height><texture colordiffuse="green">icons/check.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0) + !Container.Content(songs)</visible></control></focusedlayout>
+</control>
+<control type="group"><left>1250</left><top>190</top><visible>Control.IsVisible(50)</visible><animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="500" delay="300"/><effect type="slide" start="0,40" end="0,0" time="700" delay="300" tween="cubic" easing="out"/></animation>
+ <control type="image"><left>0</left><top>0</top><width>560</width><height>560</height><texture border="24" colordiffuse="glass">common/rr24.png</texture></control>
+ <control type="image"><left>20</left><top>20</top><width>520</width><height>520</height><texture background="true">$VAR[PosterArt]</texture><aspectratio>keep</aspectratio><fadetime>250</fadetime></control>
+ <control type="label"><left>0</left><top>584</top><width>560</width><height>50</height><font>f_title</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+ <control type="label"><left>0</left><top>634</top><width>560</width><height>36</height><font>f_small</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>$INFO[ListItem.Artist]$INFO[ListItem.Album, · ]$INFO[ListItem.Year, · ]</label></control>
+ <control type="textbox"><left>0</left><top>680</top><width>560</width><height>170</height><font>f_small</font><textcolor>dim</textcolor><label>$VAR[ListPlot]</label></control>
+</control>
+<control type="grouplist" id="9000"><left>96</left><top>1000</top><width>1100</width><height>64</height><orientation>horizontal</orientation><itemgap>12</itemgap><onup>50</onup>
+ <control type="radiobutton" id="20"><width>auto</width><height>60</height><label>$LOCALIZE[191]</label></control>
+ <control type="button" id="26"><width>auto</width><height>60</height><label/></control>
+ <control type="button" id="21"><width>auto</width><height>60</height><label>$LOCALIZE[190]</label></control>
+ <control type="button" id="22"><width>auto</width><height>60</height><label>$LOCALIZE[192]</label></control>
+</control>
+</controls>
+</window>

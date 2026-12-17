@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+<defaultcontrol always="true">9000</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><animation effect="fade" start="0" end="100" time="300" delay="0">WindowOpen</animation><animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+<controls>
+
+<include content="Backdrop"><param name="art" value=""/></include>
+<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings"/></include>
+<control type="group"><left>110</left><top>180</top><animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="500" delay="100"/><effect type="slide" start="0,40" end="0,0" time="700" delay="100" tween="cubic" easing="out"/></animation>
+ <control type="image"><left>0</left><top>0</top><width>760</width><height>120</height><texture>home/logo-big.png</texture><aspectratio>keep</aspectratio></control><control type="image"><left>0</left><top>0</top><width>760</width><height>120</height><texture colordiffuse="accent">home/logo-big-dot.png</texture><aspectratio>keep</aspectratio></control>
+ <control type="textbox"><left>0</left><top>150</top><width>1000</width><height>200</height><font>f_body</font><textcolor>muted</textcolor><label>Accent colour: Settings → Interface → Skin → Colours (Ember, Signal, Sodium, Mint, Rose).[CR]Home rows fill themselves from your library — add your disk under Movies / TV Shows / Music, set the content type, and scan.</label></control>
+</control>
+<control type="grouplist" id="9000"><left>110</left><top>580</top><width>1100</width><height>420</height><itemgap>12</itemgap>
+ <control type="radiobutton" id="901"><width>1100</width><height>80</height><label>Hide music visualiser behind Now Playing</label><selected>Skin.HasSetting(hideviz)</selected><onclick>Skin.ToggleSetting(hideviz)</onclick></control>
+ <control type="button" id="902"><width>1100</width><height>80</height><label>Change colour theme…</label><onclick>ActivateWindow(InterfaceSettings)</onclick></control>
+ <control type="button" id="903"><width>1100</width><height>80</height><label>Reset skin settings</label><onclick>Skin.ResetSettings</onclick></control>
+</control>
+</controls>
+</window>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+<depth>DepthOSD+</depth>
+<controls>
+
+<control type="group"><right>70</right><top>60</top><width>640</width><height>140</height>
+ <animation effect="slide" start="720,0" end="0,0" time="500" tween="back" easing="out">WindowOpen</animation><animation effect="slide" start="0,0" end="720,0" time="300" tween="cubic" easing="in">WindowClose</animation>
+ <control type="image"><left>-40</left><top>-30</top><width>720</width><height>210</height><texture border="70" colordiffuse="CC000000">frames/shadow.png</texture></control>
+ <control type="image"><width>640</width><height>140</height><texture border="24" colordiffuse="panel">common/rr24.png</texture></control>
+ <control type="image"><left>0</left><top>30</top><width>5</width><height>80</height><texture colordiffuse="accent">common/white.png</texture></control>
+ <control type="image" id="400"><left>30</left><top>30</top><width>80</width><height>80</height><aspectratio>keep</aspectratio></control>
+ <control type="fadelabel" id="401"><left>132</left><top>24</top><width>480</width><height>44</height><font>f_bodyB</font><textcolor>white</textcolor></control>
+ <control type="fadelabel" id="402"><left>132</left><top>70</top><width>480</width><height>44</height><font>f_small</font><textcolor>muted</textcolor></control>
+</control>
+</controls>
+</window>

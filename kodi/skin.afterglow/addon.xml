@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.afterglow" version="1.1.0" name="Afterglow" provider-name="The Benn">
+  <requires>
+    <import addon="xbmc.gui" version="5.17.0"/>
+  </requires>
+  <extension point="xbmc.gui.skin" debugging="false">
+    <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Late Show — a quiet, cinematic skin and the Kodi companion to the Afterglow desktop app</summary>
+    <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right, poster walls with crisp focus rings, ticket-stub rating tags, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD. Five accent themes.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
+    <source>https://github.com/BMKoscak</source>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>

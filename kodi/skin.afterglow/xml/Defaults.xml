@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <default type="button"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor><disabledcolor>dim</disabledcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
+    <texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus><pulseonselect>false</pulseonselect></default>
+  <default type="togglebutton"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>onfocus</focusedcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
+    <texturefocus border="16" colordiffuse="accent">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus>
+    <alttexturefocus border="16" colordiffuse="accent">common/rr16.png</alttexturefocus><alttexturenofocus border="16" colordiffuse="glass">common/rr16.png</alttexturenofocus></default>
+  <default type="radiobutton"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>white</focusedcolor><disabledcolor>dim</disabledcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
+    <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/>
+    <textureradioonfocus>common/toggle-on.png</textureradioonfocus><textureradioonnofocus>common/toggle-on.png</textureradioonnofocus>
+    <textureradioofffocus>common/toggle-off.png</textureradioofffocus><textureradiooffnofocus>common/toggle-off.png</textureradiooffnofocus>
+    <textureradioondisabled colordiffuse="66FFFFFF">common/toggle-on.png</textureradioondisabled><textureradiooffdisabled colordiffuse="66FFFFFF">common/toggle-off.png</textureradiooffdisabled>
+    <radiowidth>72</radiowidth><radioheight>39</radioheight></default>
+  <default type="label"><font>f_body</font><textcolor>text</textcolor><aligny>center</aligny></default>
+  <default type="fadelabel"><font>f_body</font><textcolor>text</textcolor><scrollspeed>40</scrollspeed></default>
+  <default type="textbox"><font>f_body</font><textcolor>muted</textcolor></default>
+  <default type="edit"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>white</focusedcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
+    <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus border="16" colordiffuse="glass">common/rr16.png</texturenofocus></default>
+  <default type="spincontrolex"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><focusedcolor>white</focusedcolor><textoffsetx>30</textoffsetx><aligny>center</aligny>
+    <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/>
+    <textureup colordiffuse="muted">icons/chev-r.png</textureup><textureupfocus colordiffuse="white">icons/chev-r.png</textureupfocus>
+    <texturedown colordiffuse="muted">icons/back.png</texturedown><texturedownfocus colordiffuse="white">icons/back.png</texturedownfocus>
+    <textureupdisabled colordiffuse="33FFFFFF">icons/chev-r.png</textureupdisabled><texturedowndisabled colordiffuse="33FFFFFF">icons/back.png</texturedowndisabled>
+    <spinwidth>34</spinwidth><spinheight>34</spinheight><spinposx>-24</spinposx></default>
+  <default type="sliderex"><height>76</height><font>f_bodyM</font><textcolor>text</textcolor><textoffsetx>30</textoffsetx>
+    <texturefocus border="16" colordiffuse="accentdim">common/rr16.png</texturefocus><texturenofocus/>
+    <texturesliderbar border="3" colordiffuse="33FFFFFF">common/rr8.png</texturesliderbar><textureslidernib>common/nib.png</textureslidernib><textureslidernibfocus colordiffuse="accent">common/nib.png</textureslidernibfocus>
+    <sliderwidth>300</sliderwidth><sliderheight>10</sliderheight></default>
+  <default type="slider"><texturesliderbar border="3" colordiffuse="33FFFFFF">common/rr8.png</texturesliderbar><textureslidernib>common/nib.png</textureslidernib><textureslidernibfocus colordiffuse="accent">common/nib.png</textureslidernibfocus></default>
+  <default type="scrollbar"><width>8</width><texturesliderbackground border="4" colordiffuse="0FFFFFFF">common/rr8.png</texturesliderbackground>
+    <texturesliderbar border="4" colordiffuse="33FFFFFF">common/rr8.png</texturesliderbar><texturesliderbarfocus border="4" colordiffuse="accent">common/rr8.png</texturesliderbarfocus><showonepage>false</showonepage><orientation>vertical</orientation></default>
+  <default type="list"><scrolltime tween="cubic" easing="out">320</scrolltime></default>
+  <default type="fixedlist"><scrolltime tween="cubic" easing="out">320</scrolltime></default>
+  <default type="panel"><scrolltime tween="cubic" easing="out">320</scrolltime></default>
+  <default type="grouplist"><scrolltime tween="cubic" easing="out">320</scrolltime></default>
+  <default type="image"><aspectratio>stretch</aspectratio></default>
+  <default type="progress"><texturebg colordiffuse="38FFFFFF">common/white.png</texturebg><midtexture colordiffuse="accent">common/white.png</midtexture></default>
+</includes>

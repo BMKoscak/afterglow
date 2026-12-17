@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>afterglow. — a quiet, cinematic media center</title>
+<meta name="description" content="Afterglow is a desktop media center (Windows, macOS) and a matching Kodi skin for the movies, TV shows and music on your own disk.">
+<meta property="og:title" content="afterglow.">
+<meta property="og:description" content="A quiet, cinematic media center for the movies, shows and music on your own disk. Desktop app + Kodi skin.">
+<meta property="og:image" content="https://bmkoscak.github.io/afterglow/screens/overview.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0A0A0A; --raise:#161615; --raise2:#1F1E1C; --line:rgba(255,255,255,.09); --text:#F2F0EC; --muted:#A6A29B; --dim:#7F7B74; --a1:#FF6A3D; --pad:clamp(20px,5vw,72px);
+  --notch: radial-gradient(circle 5px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat, radial-gradient(circle 5px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat; }
+* { box-sizing:border-box; margin:0; padding:0 }
+html { scroll-behavior:smooth }
+body { background:var(--bg); color:var(--text); font-family:'Inter Tight',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; transition:--a1 .4s }
+a { color:inherit }
+.mono { font-family:'JetBrains Mono',ui-monospace,monospace }
+.grain { position:fixed; inset:-50%; z-index:50; pointer-events:none; opacity:.05; mix-blend-mode:screen; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation:grain .9s steps(5) infinite }
+@keyframes grain { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(3%,3%)} }
+.tag { display:inline-flex; align-items:center; height:26px; padding:0 13px; font:500 11px 'JetBrains Mono',monospace; letter-spacing:.05em; text-transform:uppercase; background:var(--a1); color:var(--bg); -webkit-mask:var(--notch); mask:var(--notch) }
+.tag.dark { background:var(--raise2); color:var(--text) }
+nav { position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; gap:28px; padding:18px var(--pad); transition:background .3s, box-shadow .3s }
+nav.solid { background:rgba(10,10,10,.92); backdrop-filter:blur(8px); box-shadow:0 1px 0 var(--line) }
+.word { font-weight:800; letter-spacing:-.045em; font-size:24px; text-decoration:none }
+.word i { font-style:normal; color:var(--a1) }
+nav .links { display:flex; gap:22px; font-size:15px; color:var(--muted) }
+nav .links a { text-decoration:none; transition:color .2s } nav .links a:hover { color:var(--text) }
+nav .gh { margin-left:auto; display:flex; align-items:center; gap:8px; height:38px; padding:0 18px; border-radius:19px; border:1.5px solid #3A3835; text-decoration:none; font-weight:600; font-size:14px; transition:border-color .2s }
+nav .gh:hover { border-color:var(--text) }
+@media (max-width:760px){ nav .links{display:none} }
+
+/* hero */
+.hero { position:relative; min-height:100vh; display:flex; align-items:center; padding:110px var(--pad) 60px; overflow:hidden }
+.hero::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--a1); transform-origin:top; animation:draw 1.2s cubic-bezier(.2,.8,.2,1) both }
+@keyframes draw { from{transform:scaleY(0)} }
+.hero-copy { position:relative; z-index:3; max-width:640px }
+.hero-copy > * { animation:rise .9s cubic-bezier(.2,.8,.2,1) both } .hero-copy > *:nth-child(2){animation-delay:.08s} .hero-copy > *:nth-child(3){animation-delay:.16s} .hero-copy > *:nth-child(4){animation-delay:.24s} .hero-copy > *:nth-child(5){animation-delay:.32s}
+@keyframes rise { from{opacity:0;transform:translateY(24px)} }
+.kicker { display:flex; align-items:center; gap:12px; color:var(--muted); font:500 12px 'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase }
+.kicker::before { content:''; width:9px; height:9px; border-radius:50%; background:var(--a1); animation:blink 1.4s steps(2) infinite }
+@keyframes blink { 50%{opacity:.2} }
+h1 { font-size:clamp(68px,12vw,176px); font-weight:800; letter-spacing:-.065em; line-height:.86; margin:22px 0 26px }
+h1 i { font-style:normal; color:var(--a1) }
+.lead { font-size:clamp(18px,1.7vw,22px); line-height:1.5; color:#CFCBC4; max-width:540px }
+.ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px }
+.btn { display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 26px; border-radius:26px; font-weight:600; font-size:16px; text-decoration:none; transition:transform .3s cubic-bezier(.2,.8,.2,1), background .2s, border-color .2s }
+.btn.pri { background:var(--text); color:var(--bg) } .btn.pri:hover { background:#fff; transform:translateY(-2px) }
+.btn.sec { border:1.5px solid #3A3835 } .btn.sec:hover { border-color:var(--text) }
+.btn svg { width:18px; height:18px }
+.meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:30px }
+
+/* turntable */
+.deck { position:absolute; z-index:1; width:min(118vh,74vw); aspect-ratio:1; right:calc(min(118vh,74vw) * -.34); top:50%; transform:translateY(-50%); animation:deckIn 1.4s cubic-bezier(.2,.8,.2,1) both }
+@keyframes deckIn { from{transform:translateY(-50%) translateX(30%);opacity:0} }
+.record { position:absolute; inset:0; border-radius:50%; cursor:grab; touch-action:none; background:repeating-radial-gradient(circle at 50% 50%, #121212 0 2px, #181818 2px 3px, #121212 3px 6px); box-shadow:inset 0 0 0 1px #222, 0 40px 120px rgba(0,0,0,.6) }
+.record:active { cursor:grabbing }
+.record::before { content:''; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.07) 12%, transparent 18% 58%, rgba(255,255,255,.05) 62%, transparent 68%); pointer-events:none }
+.label { position:absolute; left:50%; top:50%; width:36%; height:36%; transform:translate(-50%,-50%); border-radius:50%; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr }
+.label b:nth-child(1){background:var(--a1)} .label b:nth-child(2){background:#205278} .label b:nth-child(3){background:#E8B84A} .label b:nth-child(4){background:#F0E8D6}
+.label::after { content:''; position:absolute; left:50%; top:50%; width:7%; height:7%; transform:translate(-50%,-50%); border-radius:50%; background:var(--bg) }
+.label i { position:absolute; left:-22%; top:28%; width:44%; height:44%; border-radius:50%; background:var(--bg) }
+.arm { position:absolute; z-index:2; right:3vw; top:7vh; width:min(54vh,30vw); aspect-ratio:4/3; transform-origin:90% 13%; transition:transform 1s cubic-bezier(.2,.8,.2,1); pointer-events:none }
+.arm.up { transform:rotate(16deg) }
+.hint { position:absolute; z-index:3; right:var(--pad); bottom:34px; color:var(--dim); font:500 11px 'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; text-align:right; line-height:1.7 }
+@media (max-width:900px){ .deck{opacity:.35} .arm{display:none} }
+
+section { padding:110px var(--pad); position:relative }
+.sh { display:flex; align-items:center; gap:18px; margin-bottom:44px }
+.sh h2 { font-size:clamp(40px,5.4vw,80px); font-weight:800; letter-spacing:-.055em; line-height:.92 }
+.sh .rule { flex:1; height:1px; background:var(--line); transform-origin:left; transform:scaleX(0); transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s }
+.in .sh .rule { transform:none }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1) }
+.reveal.in { opacity:1; transform:none }
+
+/* accent switcher */
+.accents { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.sw { width:44px; height:44px; border-radius:50%; border:0; cursor:pointer; outline:2px solid transparent; outline-offset:4px; transition:transform .3s cubic-bezier(.34,1.4,.64,1), outline-color .2s }
+.sw:hover { transform:scale(1.1) } .sw[aria-pressed=true] { outline-color:var(--text) }
+.accent-name { font:500 12px 'JetBrains Mono',monospace; color:var(--muted); text-transform:uppercase; margin-left:10px; min-width:90px }
+
+/* features */
+.feats { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); border-top:1px solid var(--line) }
+.feat { padding:30px 28px 34px 0; border-bottom:1px solid var(--line) }
+.feat:not(:first-child) { padding-left:28px }
+@media (min-width:860px){ .feat:not(:first-child){border-left:1px solid var(--line)} }
+.feat small { display:block; font:500 11px 'JetBrains Mono',monospace; color:var(--a1); margin-bottom:16px; letter-spacing:.06em }
+.feat h3 { font-size:24px; letter-spacing:-.035em; font-weight:800; margin-bottom:10px }
+.feat p { color:var(--muted); line-height:1.6; font-size:15px }
+
+/* gallery */
+.tabs { display:flex; gap:26px; border-bottom:1px solid var(--line); margin-bottom:28px }
+.tab { background:none; border:0; color:var(--dim); font:600 17px 'Inter Tight',sans-serif; padding:14px 0; cursor:pointer; position:relative }
+.tab[aria-selected=true] { color:var(--text) }
+.tab[aria-selected=true]::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--a1) }
+.stage { position:relative; border-radius:14px; overflow:hidden; background:var(--raise); aspect-ratio:16/9; outline:1px solid var(--line) }
+.stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.02); transition:opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1) }
+.stage img.on { opacity:1; transform:none }
+.thumbs { display:flex; gap:12px; margin-top:16px; overflow-x:auto; padding:6px 2px 10px; scrollbar-width:none }
+.thumb { flex:none; width:168px; background:none; border:0; cursor:pointer; text-align:left; color:var(--muted) }
+.thumb img { width:168px; aspect-ratio:16/9; object-fit:cover; border-radius:8px; outline:2px solid transparent; outline-offset:3px; transition:outline-color .2s, transform .35s cubic-bezier(.2,.8,.2,1); display:block }
+.thumb:hover img { transform:translateY(-3px) }
+.thumb[aria-pressed=true] img { outline-color:var(--text) }
+.thumb span { display:block; margin-top:9px; font:500 11px 'JetBrains Mono',monospace; text-transform:uppercase }
+.thumb[aria-pressed=true] span { color:var(--text) }
+.progress { height:2px; background:var(--line); margin-top:4px } .progress i { display:block; height:100%; width:0; background:var(--a1) }
+
+/* install */
+.cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:40px }
+.card { border-top:1px solid rgba(255,255,255,.18); padding-top:22px }
+.card h3 { font-size:28px; letter-spacing:-.04em; font-weight:800; margin:14px 0 18px }
+ol.steps { list-style:none; counter-reset:s }
+ol.steps li { counter-increment:s; display:flex; gap:16px; padding:13px 0; border-bottom:1px solid var(--line); color:#CFCBC4; line-height:1.5 }
+ol.steps li::before { content:counter(s,decimal-leading-zero); font:500 12px 'JetBrains Mono',monospace; color:var(--a1); padding-top:4px }
+code, .kbd { font:500 13px 'JetBrains Mono',monospace; background:var(--raise2); padding:2px 7px; border-radius:5px; color:var(--text) }
+pre { position:relative; background:var(--raise); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:18px; overflow-x:auto; font:400 14px/1.7 'JetBrains Mono',monospace; color:#D9D5CE }
+pre .c { color:var(--dim) }
+.copy { position:absolute; right:10px; top:10px; height:30px; padding:0 12px; border-radius:15px; border:0; background:var(--raise2); color:var(--muted); font:500 11px 'JetBrains Mono',monospace; cursor:pointer; text-transform:uppercase }
+.copy:hover { color:var(--text) }
+
+/* keyboard */
+.kb { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px }
+.key { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:12px; background:var(--raise); transition:background .2s, transform .2s }
+.key kbd { min-width:42px; height:38px; padding:0 10px; display:inline-grid; place-items:center; border-radius:8px; background:var(--raise2); box-shadow:inset 0 -3px 0 rgba(0,0,0,.4); font:500 13px 'JetBrains Mono',monospace; transition:all .15s }
+.key span { color:var(--muted); font-size:15px }
+.key.hit { background:var(--raise2); transform:translateY(-2px) }
+.key.hit kbd { background:var(--a1); color:var(--bg); box-shadow:none; transform:translateY(2px) }
+.kbhint { margin-top:16px; color:var(--dim); font:500 12px 'JetBrains Mono',monospace }
+
+footer { padding:60px var(--pad) 50px; border-top:1px solid var(--line); display:flex; gap:24px; align-items:center; flex-wrap:wrap; color:var(--dim); font:500 12px 'JetBrains Mono',monospace }
+footer .word { font-size:28px; color:var(--text); font-family:'Inter Tight',sans-serif }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="word" href="#top">afterglow<i>.</i></a>
+  <div class="links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#keys">Controls</a></div>
+  <a class="gh" href="https://github.com/BMKoscak/afterglow"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="kicker">Now showing · desktop app + Kodi skin</div>
+    <h1>afterglow<i>.</i></h1>
+    <p class="lead">A quiet, cinematic media center for the movies, TV shows and music on your own disk. Huge type, one accent colour, a giant spinning record — and nothing to sign up for.</p>
+    <div class="ctas">
+      <a class="btn pri" href="https://github.com/BMKoscak/afterglow/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download</a>
+      <a class="btn sec" href="#screens">See the screens</a>
+    </div>
+    <div class="meta"><span class="tag">MIT</span><span class="tag dark">Windows</span><span class="tag dark">macOS</span><span class="tag dark">Kodi 21 · LibreELEC 12</span></div>
+  </div>
+  <div class="deck" aria-hidden="true">
+    <div class="record" id="record"><div class="label"><b></b><b></b><b></b><b></b><i></i></div></div>
+  </div>
+  <svg class="arm" id="arm" viewBox="0 0 400 300" aria-hidden="true"><circle cx="360" cy="40" r="30" fill="#232220"/><circle cx="360" cy="40" r="10" fill="#3A3835"/><path d="M360 40 L176 222 L124 258" stroke="#CFCBC4" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="100" y="246" width="40" height="24" rx="4" fill="#F2F0EC" transform="rotate(-35 120 258)"/><rect x="368" y="74" width="10" height="44" rx="3" fill="#3A3835" transform="rotate(-45 373 96)"/></svg>
+  <div class="hint">Drag the record to scratch<br>Space lifts the tonearm</div>
+</header>
+
+<section id="features" class="reveal">
+  <div class="sh"><h2>What it does</h2><div class="rule"></div></div>
+  <div class="feats">
+    <div class="feat"><small>01 / LIBRARY</small><h3>Reads your disk</h3><p>Point it at Movies, TV Shows and Music folders. It works out titles, seasons and episodes from messy file names and pulls artwork, logos and trailers from TMDB.</p></div>
+    <div class="feat"><small>02 / PLAYBACK</small><h3>Plays anything</h3><p>MP4 plays directly; MKV is remuxed on the fly and AVI or HEVC is transcoded with the bundled ffmpeg. Subtitles, audio tracks, resume and up-next included.</p></div>
+    <div class="feat"><small>03 / MUSIC</small><h3>A real record</h3><p>Queue, shuffle, playlists, liked songs and a Now Playing screen with a giant record, a tonearm that lifts on pause and a live spectrum around the rim.</p></div>
+    <div class="feat"><small>04 / LIVING ROOM</small><h3>Same look on Kodi</h3><p>A matching skin for Kodi 21 and LibreELEC: spotlight home, poster walls, info pages, player OSD and the record screen, all driven by a remote.</p></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:22px;margin-top:56px;flex-wrap:wrap">
+    <span class="mono" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Try an accent →</span>
+    <div class="accents" id="accents" role="group" aria-label="Accent colour">
+      <button class="sw" style="background:#FF6A3D" data-c="#FF6A3D" data-n="Ember" aria-pressed="true" aria-label="Ember"></button>
+      <button class="sw" style="background:#5B8CFF" data-c="#5B8CFF" data-n="Signal" aria-pressed="false" aria-label="Signal"></button>
+      <button class="sw" style="background:#FFB23D" data-c="#FFB23D" data-n="Sodium" aria-pressed="false" aria-label="Sodium"></button>
+      <button class="sw" style="background:#3DDC97" data-c="#3DDC97" data-n="Mint" aria-pressed="false" aria-label="Mint"></button>
+      <button class="sw" style="background:#FF5A78" data-c="#FF5A78" data-n="Rose" aria-pressed="false" aria-label="Rose"></button>
+      <span class="accent-name" id="accent-name">Ember</span>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="reveal">
+  <div class="sh"><h2>Screens</h2><div class="rule"></div></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-set="desktop">Desktop app</button>
+    <button class="tab" role="tab" aria-selected="false" data-set="kodi">Kodi skin</button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section id="install" class="reveal">
+  <div class="sh"><h2>Install</h2><div class="rule"></div></div>
+  <div class="cols">
+    <div class="card">
+      <span class="tag">Desktop</span>
+      <h3>Windows &amp; macOS</h3>
+      <ol class="steps">
+        <li><span>Download the installer for your system from <a href="https://github.com/BMKoscak/afterglow/releases/latest">Releases</a>.</span></li>
+        <li><span>Pick your external disk. Folders named <code>Movies</code>, <code>TV Shows</code> and <code>Music</code> are found automatically.</span></li>
+        <li><span>Paste a free TMDB API key in Settings → Metadata for posters, logos and trailers.</span></li>
+      </ol>
+      <pre><button class="copy" data-copy>Copy</button><span class="c"># or run it from source (Node 18+)</span>
+git clone https://github.com/BMKoscak/afterglow.git
+cd afterglow/desktop
+npm install
+npm start</pre>
+    </div>
+    <div class="card">
+      <span class="tag">Kodi</span>
+      <h3>Kodi 21 / LibreELEC 12</h3>
+      <ol class="steps">
+        <li><span>Download <code>skin.afterglow-x.y.z.zip</code> from <a href="https://github.com/BMKoscak/afterglow/releases/latest">Releases</a> and copy it to the box.</span></li>
+        <li><span>Settings → System → Add-ons → turn on <b>Unknown sources</b>.</span></li>
+        <li><span>Add-ons → Install from zip file → pick the zip → say <b>Yes</b> to switch skin.</span></li>
+        <li><span>Add your folders as sources. For Movies turn on <i>“Movies are in separate folders that match the movie title”</i>.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="keys" class="reveal">
+  <div class="sh"><h2>Controls</h2><div class="rule"></div></div>
+  <div class="kb" id="kb">
+    <div class="key" data-k=" "><kbd>Space</kbd><span>Play / pause</span></div>
+    <div class="key" data-k="arrowleft"><kbd>←</kbd><span>Back 10 seconds</span></div>
+    <div class="key" data-k="arrowright"><kbd>→</kbd><span>Forward 10 seconds</span></div>
+    <div class="key" data-k="arrowup"><kbd>↑</kbd><span>Volume up</span></div>
+    <div class="key" data-k="f"><kbd>F</kbd><span>Fullscreen</span></div>
+    <div class="key" data-k="m"><kbd>M</kbd><span>Mute</span></div>
+    <div class="key" data-k="n"><kbd>N</kbd><span>Next episode</span></div>
+    <div class="key" data-k="s"><kbd>S</kbd><span>Cycle subtitles</span></div>
+    <div class="key" data-k="/"><kbd>/</kbd><span>Search</span></div>
+    <div class="key" data-k="escape"><kbd>Esc</kbd><span>Back</span></div>
+  </div>
+  <p class="kbhint">Press any of these keys — the record above listens too. A gamepad or TV remote works the same way.</p>
+</section>
+
+<footer>
+  <span class="word">afterglow<i>.</i></span>
+  <span>MIT licensed · Fonts: Inter Tight &amp; JetBrains Mono (OFL)</span>
+  <span style="margin-left:auto"><a href="https://github.com/BMKoscak/afterglow">github.com/BMKoscak/afterglow</a></span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+  // reveal sections
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // turntable: spins on its own, drag to scratch, space lifts the arm
+  const rec = document.getElementById('record'), arm = document.getElementById('arm');
+  let angle = 0, vel = 0, playing = true, drag = null, last = performance.now();
+  const target = () => (playing && !reduce.matches ? 0.14 : 0); // degrees per ms (33⅓ rpm ≈ 0.2)
+  const center = () => { const r = rec.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const ang = (e) => { const [cx, cy] = center(); return Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI; };
+  rec.addEventListener('pointerdown', (e) => { rec.setPointerCapture(e.pointerId); drag = { a: ang(e), t: performance.now() }; });
+  rec.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const a = ang(e), now = performance.now();
+    let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+    angle += d; vel = d / Math.max(1, now - drag.t); drag = { a, t: now };
+  });
+  rec.addEventListener('pointerup', () => { drag = null; });
+  const frame = (now) => {
+    const dt = Math.min(50, now - last); last = now;
+    if (!drag) { vel += (target() - vel) * Math.min(1, dt * 0.004); angle += vel * dt; }
+    rec.style.transform = `rotate(${angle}deg)`;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  const setPlaying = (p) => { playing = p; arm.classList.toggle('up', !p); };
+
+  // accent switcher
+  const swatches = [...document.querySelectorAll('.sw')];
+  swatches.forEach(b => b.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--a1', b.dataset.c);
+    swatches.forEach(s => s.setAttribute('aria-pressed', s === b));
+    document.getElementById('accent-name').textContent = b.dataset.n;
+  }));
+
+  // screenshot gallery
+  const SETS = {
+    desktop: [['desktop-home', 'Home'], ['desktop-rows', 'Rows'], ['desktop-movies', 'Movies'], ['desktop-show', 'Show page'], ['desktop-album', 'Album'], ['desktop-nowplaying', 'Now playing'], ['desktop-stats', 'Stats'], ['desktop-settings', 'Settings']],
+    kodi: [['kodi-home', 'Spotlight'], ['kodi-rows', 'Rows'], ['kodi-movies', 'Movies'], ['kodi-shows', 'TV shows'], ['kodi-info', 'Info page']],
+  };
+  const stage = document.getElementById('stage'), thumbs = document.getElementById('thumbs'), prog = document.getElementById('prog');
+  let set = 'desktop', idx = 0, timer = null, t0 = 0;
+  const DUR = 4500;
+  const show = (i) => {
+    idx = (i + SETS[set].length) % SETS[set].length;
+    stage.querySelectorAll('img').forEach((im, n) => im.classList.toggle('on', n === idx));
+    thumbs.querySelectorAll('.thumb').forEach((b, n) => b.setAttribute('aria-pressed', n === idx));
+    t0 = performance.now();
+  };
+  const build = () => {
+    stage.innerHTML = SETS[set].map(([f, l]) => `<img src="screens/${f}.jpg" alt="${l} screen of the ${set === 'kodi' ? 'Kodi skin' : 'desktop app'}" loading="lazy">`).join('');
+    thumbs.innerHTML = SETS[set].map(([f, l], n) => `<button class="thumb" aria-pressed="false" data-i="${n}"><img src="screens/${f}.jpg" alt="" loading="lazy"><span>${l}</span></button>`).join('');
+    thumbs.querySelectorAll('.thumb').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    show(0);
+  };
+  const tick = (now) => {
+    const p = Math.min(1, (now - t0) / DUR);
+    prog.style.width = (reduce.matches ? 0 : p * 100) + '%';
+    if (p >= 1 && !reduce.matches) show(idx + 1);
+    timer = requestAnimationFrame(tick);
+  };
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    set = t.dataset.set; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); build();
+  }));
+  stage.addEventListener('click', () => show(idx + 1));
+  build(); requestAnimationFrame(tick);
+
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const txt = [...b.parentElement.childNodes].filter(n => n !== b && !(n.classList && n.classList.contains('c'))).map(n => n.textContent).join('').trim();
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); } catch (e) {}
+  }));
+
+  // keyboard: light up keys, space lifts the arm
+  const keys = new Map([...document.querySelectorAll('.key')].map(k => [k.dataset.k, k]));
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(); const el = keys.get(k === 'arrowdown' ? 'arrowup' : k);
+    if (k === ' ' && e.target === document.body) { e.preventDefault(); setPlaying(!playing); }
+    if (el) { el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 220); }
+  });
+})();
+</script>
+</body>
+</html>
