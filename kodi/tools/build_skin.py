@@ -87,7 +87,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     <summary lang="en_GB">Late Show — a cinematic Kodi skin with a marquee setup screen, an add-ons hub and its own screensaver</summary>
     <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right (or full-bleed), poster walls with crisp focus rings, ticket-stub rating tags, a Now Showing ticket when a film starts, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD.[CR][CR]An empty library gets a marquee setup screen instead of a blank page. Home → Add-ons shows the add-ons you have installed. Skin settings let you pick the accent colour, the spotlight, the menu and every home row, the greeting, grain and motion. Comes with the Late Show screensaver: Now Showing, Night Clock and Turntable.</description>
     <platform>all</platform>
-    <license>MIT (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
+    <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
     <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>

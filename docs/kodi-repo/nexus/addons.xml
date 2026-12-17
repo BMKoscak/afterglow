@@ -12,7 +12,7 @@
     <summary lang="en_GB">Late Show — a cinematic Kodi skin with a marquee setup screen, an add-ons hub and its own screensaver</summary>
     <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right (or full-bleed), poster walls with crisp focus rings, ticket-stub rating tags, a Now Showing ticket when a film starts, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD.[CR][CR]An empty library gets a marquee setup screen instead of a blank page. Home → Add-ons shows the add-ons you have installed. Skin settings let you pick the accent colour, the spotlight, the menu and every home row, the greeting, grain and motion. Comes with the Late Show screensaver: Now Showing, Night Clock and Turntable.</description>
     <platform>all</platform>
-    <license>MIT (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
+    <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
     <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
@@ -34,7 +34,7 @@
     <summary lang="en_GB">The Late Show screensaver for Afterglow — Now Showing marquee, Night Clock or Turntable</summary>
     <description lang="en_GB">Three screensavers in one, made to match the Afterglow skin.[CR][CR]NOW SHOWING — your library's artwork drifts across the screen like a cinema marquee, with the title, a ticket-stub rating, chasing marquee lights and a huge mono clock.[CR]NIGHT CLOCK — almost black, a giant clock and date that slowly wander around the screen so nothing burns in.[CR]TURNTABLE — a spinning record with what's playing, or albums pulled from your shelf.[CR][CR]Pick a style (or "Surprise me") in the add-on settings. Follows the skin's accent colour.</description>
     <platform>all</platform>
-    <license>MIT</license>
+    <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
     <news>1.0.0: first release — Now Showing, Night Clock and Turntable.</news>
@@ -63,7 +63,7 @@
     <summary lang="en_GB">Afterglow for Kodi — the Late Show skin and screensaver, with automatic updates</summary>
     <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver comes along automatically, and both update themselves.</description>
     <platform>all</platform>
-    <license>MIT</license>
+    <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
     <assets>

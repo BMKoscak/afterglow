@@ -32,7 +32,7 @@ REPO_XML = f'''<?xml version="1.0" encoding="UTF-8"?>
     <summary lang="en_GB">Afterglow for Kodi — the Late Show skin and screensaver, with automatic updates</summary>
     <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver comes along automatically, and both update themselves.</description>
     <platform>all</platform>
-    <license>MIT</license>
+    <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
     <assets>

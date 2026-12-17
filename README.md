@@ -5,7 +5,7 @@
 <br>
 
 <a href="https://github.com/BMKoscak/afterglow/releases/latest"><img src="https://img.shields.io/github/v/release/BMKoscak/afterglow?style=for-the-badge&labelColor=0A0A0A&color=FF6A3D&label=release" alt="Latest release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F2F0EC?style=for-the-badge&labelColor=0A0A0A" alt="MIT license"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-F2F0EC?style=for-the-badge&labelColor=0A0A0A" alt="GPL-3.0 license"></a>
 <img src="https://img.shields.io/badge/windows%20·%20macos-desktop-F2F0EC?style=for-the-badge&labelColor=0A0A0A" alt="Windows and macOS">
 <img src="https://img.shields.io/badge/kodi%2020%20·%2021-libreelec-F2F0EC?style=for-the-badge&labelColor=0A0A0A" alt="Kodi skin for Kodi 20 Nexus, Kodi 21 Omega and LibreELEC">
 
@@ -398,7 +398,7 @@ For one screen with a disk plugged in, yes: there's no server to run, no account
 <a id="license"></a>
 <img src="docs/h-license.svg" alt="10 — License" width="100%">
 
-Released under the **[MIT License](LICENSE)**: use it, change it, ship it.
+Released under the **[GNU General Public License v3.0 or later](LICENSE)**: use it, study it, change it and share it. If you distribute a modified version, it has to stay open source under the same licence, with its source code available.
 
 The bundled fonts, [Inter Tight](https://github.com/googlefonts/inter-tight) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), are under the SIL Open Font License; their license files sit next to the fonts. Movie and show data come from [TMDB](https://www.themoviedb.org); this product uses the TMDB API but is not endorsed or certified by TMDB. ffmpeg is bundled through [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static).
 

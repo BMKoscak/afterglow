@@ -5,7 +5,7 @@
   "description": "A quiet, cinematic media center for the movies, TV shows and music on your external disk",
   "main": "src/main/main.js",
   "author": "Benjamin Koščak (BMKoscak)",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder",

@@ -121,7 +121,7 @@ CATS = [  # id, label, blurb, icon, controls
      + head('Music') + toggle(9183, 'Hide music visualiser behind Now Playing', 'hideviz')),
     ('about', 'About', 'Afterglow 1.2 · Late Show · by Benjamin Koščak', 'info', 9105,
      head('Afterglow')
-     + tbox('A quiet, cinematic skin and the Kodi companion to the Afterglow desktop app. Installed from the Afterglow repository, it updates itself and brings the Late Show screensaver along.[CR][CR]Free and open source (MIT) · github.com/BMKoscak/afterglow', 0, 0, 1100, 250, font='f_body', idattr='', extra='')
+     + tbox('A quiet, cinematic skin and the Kodi companion to the Afterglow desktop app. Installed from the Afterglow repository, it updates itself and brings the Late Show screensaver along.[CR][CR]Free and open source (GPL-3.0) · github.com/BMKoscak/afterglow', 0, 0, 1100, 250, font='f_body', idattr='', extra='')
      + sbtn(9190, 'Check for updates', 'UpdateAddonRepos')
      + sbtn(9192, 'Reset all skin settings', 'Skin.ResetSettings')),
 ]
