@@ -3,6 +3,7 @@ import os, sys, textwrap
 from xml.dom import minidom
 
 GUI = sys.argv[sys.argv.index('--gui') + 1] if '--gui' in sys.argv else '5.17.0'
+VERSION = '1.2.0'
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'skin.afterglow')
 XML = os.path.join(ROOT, 'xml')
 os.makedirs(XML, exist_ok=True)
@@ -74,19 +75,22 @@ def neonbar(l, t, w, h, info=None, vis=None, idattr=''):
 os.makedirs(os.path.join(ROOT, 'colors'), exist_ok=True)
 with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     f.write(f'''<?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.afterglow" version="1.1.0" name="Afterglow" provider-name="The Benn">
+<addon id="skin.afterglow" version="{VERSION}" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="{GUI}"/>
+    <import addon="screensaver.afterglow" version="1.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Late Show — a quiet, cinematic skin and the Kodi companion to the Afterglow desktop app</summary>
-    <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right, poster walls with crisp focus rings, ticket-stub rating tags, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD. Five accent themes.</description>
+    <summary lang="en_GB">Late Show — a cinematic Kodi skin with a marquee setup screen, an add-ons hub and its own screensaver</summary>
+    <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right (or full-bleed), poster walls with crisp focus rings, ticket-stub rating tags, a Now Showing ticket when a film starts, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD.[CR][CR]An empty library gets a marquee setup screen instead of a blank page. Home → Add-ons shows the add-ons you have installed. Skin settings let you pick the accent colour, the spotlight, the menu and every home row, the greeting, grain and motion. Comes with the Late Show screensaver: Now Showing, Night Clock and Turntable.</description>
     <platform>all</platform>
-    <license>GPL-2.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
-    <source>https://github.com/BMKoscak</source>
+    <license>MIT (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -130,6 +134,7 @@ for name, (a1, a2, a3) in THEMES.items():
   <color name="focus">FFF2F0EC</color>
   <color name="onfocus">FF0A0A0A</color>
   <color name="invisible">00FFFFFF</color>
+  <color name="bulb">FFFFCF8A</color>
 </colors>
 """)
 
@@ -137,7 +142,7 @@ FONTS = [  # name, file, size, style
     ('font10', 'InterTight-Regular', 20), ('font12', 'InterTight-Regular', 24), ('font13', 'InterTight-Regular', 28), ('font14', 'InterTight-Regular', 30),
     ('f_tiny', 'JetBrainsMono-Medium', 19, 'uppercase'), ('f_small', 'InterTight-Regular', 25), ('f_smallM', 'InterTight-Medium', 25), ('f_body', 'InterTight-Regular', 30), ('f_bodyM', 'InterTight-Medium', 30),
     ('f_bodyB', 'InterTight-SemiBold', 30), ('f_tag', 'JetBrainsMono-Medium', 21, 'uppercase'), ('f_menu', 'InterTight-Medium', 30), ('f_title', 'InterTight-Bold', 38), ('f_row', 'InterTight-SemiBold', 33),
-    ('f_h2', 'InterTight-ExtraBold', 52), ('f_h1', 'InterTight-ExtraBold', 84), ('f_h1s', 'InterTight-ExtraBold', 68), ('f_hero', 'InterTight-ExtraBold', 124), ('f_huge', 'InterTight-ExtraBold', 160), ('f_clock', 'JetBrainsMono-Medium', 28),
+    ('f_h2', 'InterTight-ExtraBold', 52), ('f_h1', 'InterTight-ExtraBold', 84), ('f_h1s', 'InterTight-ExtraBold', 68), ('f_hero', 'InterTight-ExtraBold', 124), ('f_huge', 'InterTight-ExtraBold', 160), ('f_clock', 'JetBrainsMono-Medium', 28), ('f_ssclock', 'JetBrainsMono-Medium', 300), ('f_ssdate', 'JetBrainsMono-Regular', 40), ('f_monoL', 'JetBrainsMono-Medium', 34), ('f_ticket', 'InterTight-ExtraBold', 46),
     ('f_key', 'InterTight-Medium', 42), ('f_mono', 'JetBrainsMono-Regular', 25), ('f_osd', 'InterTight-Bold', 44), ('f_sub', 'InterTight-SemiBold', 46), ('f_time', 'JetBrainsMono-Regular', 66),
 ]
 fx = ''.join(f'<font><name>{n}</name><filename>{w}.ttf</filename><size>{sz}</size>{f"<style>{r[0]}</style>" if r else ""}</font>' for (n, w, sz, *r) in FONTS)
@@ -255,15 +260,22 @@ INCLUDES = []
 # ambient + fanart backdrop
 INCLUDES.append(f'''<include name="Backdrop"><param name="art"/><param name="ph" default="560"/><param name="show" default="false"/><definition>
 {img('common/white.png', color='bg')}
-<control type="group"><left>760</left><top>112</top><width>1160</width><height>$PARAM[ph]</height><visible>$PARAM[show]</visible>
+<control type="group"><left>0</left><top>0</top><width>1920</width><height>1080</height><visible>[$PARAM[show]] + Skin.HasSetting(fullbleed)</visible>
+ <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture background="true">$PARAM[art]</texture><aspectratio>scale</aspectratio><fadetime>600</fadetime>
+  <animation effect="zoom" start="100" end="106" center="960,400" time="30000" tween="sine" easing="inout" pulse="true" condition="!Skin.HasSetting(nomotion)">Conditional</animation>
+  <animation effect="fade" start="0" end="100" time="800">WindowOpen</animation></control>
+ <control type="image"><left>0</left><top>0</top><width>1500</width><height>1080</height><texture colordiffuse="F00A0A0A">common/grad-left.png</texture></control>
+ <control type="image"><left>0</left><top>380</top><width>1920</width><height>700</height><texture colordiffuse="FF0A0A0A">common/grad-down.png</texture></control>
+</control>
+<control type="group"><left>760</left><top>112</top><width>1160</width><height>$PARAM[ph]</height><visible>[$PARAM[show]] + !Skin.HasSetting(fullbleed)</visible>
  <control type="image"><left>0</left><top>0</top><width>1160</width><height>$PARAM[ph]</height><texture colordiffuse="panel2">common/white.png</texture></control>
  <control type="image"><left>0</left><top>0</top><width>1160</width><height>$PARAM[ph]</height><texture background="true">$PARAM[art]</texture><aspectratio>scale</aspectratio><fadetime>600</fadetime>
-  <animation effect="zoom" start="100" end="108" center="580,240" time="30000" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+  <animation effect="zoom" start="100" end="108" center="580,240" time="30000" tween="sine" easing="inout" pulse="true" condition="!Skin.HasSetting(nomotion)">Conditional</animation>
   <animation effect="fade" start="0" end="100" time="800">WindowOpen</animation></control>
  <control type="image"><left>0</left><top>0</top><width>3</width><height>$PARAM[ph]</height><texture colordiffuse="accent">common/white.png</texture>
   <animation effect="zoom" start="100,0" end="100,100" center="0,0" time="900" tween="cubic" easing="out">WindowOpen</animation></control>
 </control>
-{img('common/grain.png', color='4DFFFFFF')}
+{img('common/grain.png', color='4DFFFFFF', vis='!Skin.HasSetting(nograin)')}
 </definition></include>''')
 
 INCLUDES.append(f'''<include name="Clock"><definition>
@@ -357,10 +369,11 @@ def square_layout(cid, w=236, pad_l=14, pad_t=34, circle=False):
 <focusedlayout width="{W}" height="{H}"><control type="group">{zoom}{glow}{art}</control>{capf}</focusedlayout>'''
 
 # --------------------------------------------------------------------------------------------
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'home_v12.py')).read())
 # HOME
 def home_row(i):
     title, path, style, target = HOME_LISTS[i]
-    vis = f'Integer.IsGreater(Container({i}).NumItems,0) | Container({i}).IsUpdating'
+    vis = f'[Integer.IsGreater(Container({i}).NumItems,0) | Container({i}).IsUpdating] + !Skin.HasSetting(hiderow_{i})'
     if style == 'poster': lay, h = poster_layout(i), 354 + 68 + 30
     elif style == 'wide': lay, h = wide_layout(i), 225 + 68 + 40
     else: lay, h = square_layout(i), 236 + 68 + 80
@@ -376,16 +389,16 @@ def home_row(i):
 
 home_rows = ''.join(home_row(i) for i in HOME_LISTS)
 first_row = list(HOME_LISTS)[0]
-MENU = [  # label, onclick, icon
-    ('$LOCALIZE[342]', 'ActivateWindow(Videos,videodb://movies/titles/,return)'),
-    ('$LOCALIZE[20343]', 'ActivateWindow(Videos,videodb://tvshows/titles/,return)'),
-    ('$LOCALIZE[2]', 'ActivateWindow(Music,musicdb://,return)'),
-    ('$LOCALIZE[20389]', 'ActivateWindow(Videos,videodb://musicvideos/titles/,return)'),
-    ('$LOCALIZE[1036]', 'ActivateWindow(favourites)'),
-    ('$LOCALIZE[24001]', 'ActivateWindow(addonbrowser)'),
+MENU = [  # label, onclick, hide-setting
+    ('$LOCALIZE[342]', 'ActivateWindow(Videos,videodb://movies/titles/,return)', 'movies'),
+    ('$LOCALIZE[20343]', 'ActivateWindow(Videos,videodb://tvshows/titles/,return)', 'tvshows'),
+    ('$LOCALIZE[2]', 'ActivateWindow(Music,musicdb://,return)', 'music'),
+    ('$LOCALIZE[20389]', 'ActivateWindow(Videos,videodb://musicvideos/titles/,return)', 'musicvideos'),
+    ('$LOCALIZE[1036]', 'ActivateWindow(favourites)', 'favourites'),
+    ('$LOCALIZE[24001]', 'ActivateWindow(1120)', 'addons'),
 ]
 menu_btns = ''.join(f'''<control type="button" id="{9001 + k}"><width>auto</width><height>70</height><font>f_menu</font><label>{lab}</label><textoffsetx>18</textoffsetx><textcolor>muted</textcolor><focusedcolor>white</focusedcolor>
-<texturefocus border="8,0,8,10" colordiffuse="accent">common/underline.png</texturefocus><texturenofocus/><onclick>{oc}</onclick></control>''' for k, (lab, oc) in enumerate(MENU))
+<texturefocus border="8,0,8,10" colordiffuse="accent">common/underline.png</texturefocus><texturenofocus/><onclick>{oc}</onclick><visible>!Skin.HasSetting(hidemenu_{hid})</visible></control>''' for k, (lab, oc, hid) in enumerate(MENU))
 icon_btn = lambda cid, ic, oc, tip: f'''<control type="button" id="{cid}"><width>64</width><height>64</height><label>{tip}</label><textcolor>invisible</textcolor><focusedcolor>invisible</focusedcolor>
 <texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onclick>{oc}</onclick></control>
 <control type="image"><width>64</width><height>64</height><left>-64</left></control>'''
@@ -395,7 +408,9 @@ put('Home.xml', window(f'''
 <include content="Backdrop"><param name="art" value="$VAR[HomeFanart]"/><param name="ph" value="460"/><param name="show" value="$EXP[HasHomeFanart]"/></include>
 
 <!-- hero info -->
-<control type="group"><left>96</left><top>-30</top>
+<control type="group"><left>96</left><top>-30</top><visible>!$EXP[EmptyLibrary]</visible>
+ <control type="label"><left>0</left><top>214</top><width>1100</width><height>50</height><font>f_title</font><textcolor>muted</textcolor><label>$VAR[Greeting]$INFO[Skin.String(greetname),$COMMA ,].</label>
+  <visible>!Skin.HasSetting(nogreeting) + [{ROW_UP_HERO}]</visible><animation effect="fade" time="300">VisibleChange</animation></control>
  <animation effect="slide" start="0,0" end="0,-160" time="500" tween="cubic" easing="out" condition="![{ROW_UP_HERO}]">Conditional</animation>
  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="700" delay="200"/><effect type="slide" start="-60,0" end="0,0" time="800" delay="200" tween="cubic" easing="out"/></animation>
  <visible>!String.IsEmpty($VAR[HomeTitle])</visible>
@@ -430,7 +445,7 @@ put('Home.xml', window(f'''
  <animation effect="fade" end="0" time="300" condition="![{ROW_UP_HERO}]">Conditional</animation>
  <itemlayout width="44" height="30">{img('common/white.png', l=6, t=14, w=34, h=3, color='40FFFFFF')}</itemlayout>
  <focusedlayout width="44" height="30">{img('common/white.png', l=6, t=13, w=34, h=5, color='accent', vis=f'Control.HasFocus({SPOT})')}{img('common/white.png', l=6, t=14, w=34, h=3, color='text', vis=f'!Control.HasFocus({SPOT})')}</focusedlayout>
- <content target="videos" limit="8">special://skin/playlists/spotlight.xsp</content>
+ <content target="videos" limit="8">$VAR[SpotlightPath]</content>
 </control>
 
 <!-- rows -->
@@ -439,31 +454,29 @@ put('Home.xml', window(f'''
  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="600" delay="500"/><effect type="slide" start="0,120" end="0,0" time="800" delay="400" tween="cubic" easing="out"/></animation>
  <onup condition="Integer.IsGreater(Container({SPOT}).NumItems,0)">{SPOT}</onup><onup condition="!Integer.IsGreater(Container({SPOT}).NumItems,0)">9000</onup>
  {home_rows}
- <control type="label"><width>1700</width><height>200</height><left>96</left><font>f_body</font><textcolor>muted</textcolor><label>Your library is empty. Open Movies, TV Shows or Music to add your disk as a source.</label><visible>!Library.HasContent(movies) + !Library.HasContent(tvshows) + !Library.HasContent(music)</visible></control>
 </control>
 
+{SETUP_HOME}
 <!-- top bar -->
 <control type="group"><animation effect="slide" start="0,-80" end="0,0" time="600" tween="cubic" easing="out">WindowOpen</animation>
  {img('common/grad-up.png', h=150, color='990A0A0A')}
  {LOGO(70, 37)}
  <control type="grouplist" id="9000"><left>290</left><top>26</top><width>1100</width><height>70</height><orientation>horizontal</orientation><itemgap>8</itemgap>
-  <onright>9100</onright><ondown condition="Integer.IsGreater(Container({SPOT}).NumItems,0)">{SPOT}</ondown><ondown condition="!Integer.IsGreater(Container({SPOT}).NumItems,0)">5900</ondown>
+  <onright>9100</onright><ondown condition="$EXP[EmptyLibrary]">7001</ondown><ondown condition="!$EXP[EmptyLibrary] + Integer.IsGreater(Container({SPOT}).NumItems,0)">{SPOT}</ondown><ondown condition="!$EXP[EmptyLibrary] + !Integer.IsGreater(Container({SPOT}).NumItems,0)">5900</ondown>
   {menu_btns}
  </control>
- <control type="grouplist" id="9100"><right>230</right><top>30</top><width>230</width><height>64</height><orientation>horizontal</orientation><itemgap>10</itemgap><align>right</align>
-  <onleft>9000</onleft><ondown>{SPOT}</ondown>
-  <control type="button" id="9101"><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onclick>VideoLibrary.Search</onclick></control>
-  <control type="button" id="9102"><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onclick>ActivateWindow(Settings)</onclick></control>
-  <control type="button" id="9103"><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onclick>ActivateWindow(ShutdownMenu)</onclick></control>
+ <control type="group" id="9100"><left>1468</left><top>30</top><width>212</width><height>64</height><defaultcontrol always="true">9101</defaultcontrol>
+  <control type="button" id="9101"><left>0</left><top>0</top><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onleft>9000</onleft><onright>9102</onright><ondown condition="$EXP[EmptyLibrary]">7001</ondown><ondown condition="!$EXP[EmptyLibrary] + Integer.IsGreater(Container(5000).NumItems,0)">5000</ondown><ondown condition="!$EXP[EmptyLibrary] + !Integer.IsGreater(Container(5000).NumItems,0)">5900</ondown><onclick>VideoLibrary.Search</onclick></control><control type="image"><left>16</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="text">icons/search.png</texture><visible>!Control.HasFocus(9101)</visible></control><control type="image"><left>16</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="onfocus">icons/search.png</texture><visible>Control.HasFocus(9101)</visible></control>
+  <control type="button" id="9102"><left>74</left><top>0</top><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onleft>9101</onleft><onright>9103</onright><ondown condition="$EXP[EmptyLibrary]">7001</ondown><ondown condition="!$EXP[EmptyLibrary] + Integer.IsGreater(Container(5000).NumItems,0)">5000</ondown><ondown condition="!$EXP[EmptyLibrary] + !Integer.IsGreater(Container(5000).NumItems,0)">5900</ondown><onclick>ActivateWindow(Settings)</onclick></control><control type="image"><left>90</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="text">icons/settings.png</texture><visible>!Control.HasFocus(9102)</visible></control><control type="image"><left>90</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="onfocus">icons/settings.png</texture><visible>Control.HasFocus(9102)</visible></control>
+  <control type="button" id="9103"><left>148</left><top>0</top><width>64</width><height>64</height><label/><texturefocus colordiffuse="accent">common/circle.png</texturefocus><texturenofocus/><onleft>9102</onleft><ondown condition="$EXP[EmptyLibrary]">7001</ondown><ondown condition="!$EXP[EmptyLibrary] + Integer.IsGreater(Container(5000).NumItems,0)">5000</ondown><ondown condition="!$EXP[EmptyLibrary] + !Integer.IsGreater(Container(5000).NumItems,0)">5900</ondown><onclick>ActivateWindow(ShutdownMenu)</onclick></control><control type="image"><left>164</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="text">icons/power.png</texture><visible>!Control.HasFocus(9103)</visible></control><control type="image"><left>164</left><top>16</top><width>32</width><height>32</height><texture colordiffuse="onfocus">icons/power.png</texture><visible>Control.HasFocus(9103)</visible></control>
  </control>
- {img('icons/search.png', r=None, l=1468, t=46, w=32, h=32) if False else ''}
- <control type="group"><right>230</right><top>30</top><width>222</width><height>64</height>
-  {img('icons/search.png', l=16, t=16, w=32, h=32)}{img('icons/settings.png', l=90, t=16, w=32, h=32)}{img('icons/power.png', l=164, t=16, w=32, h=32)}
+ <control type="group"><right>70</right><top>34</top><width>420</width><height>60</height>
+  {lbl('$INFO[System.Time]', l=0, t=4, w=420, h=40, font='f_clock', align='right')}
+  {lbl('$INFO[System.Date(DDD d MMM)]', l=0, t=42, w=420, h=30, font='f_tiny', color='muted', align='right')}
  </control>
- <include>Clock</include>
 </control>
 <include>NowPlayingPill</include>
-''', extra=f'<defaultcontrol always="true">9000</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><onload condition="Integer.IsGreater(Container({SPOT}).NumItems,0)">SetFocus({SPOT})</onload>'))
+''', extra=f'<defaultcontrol always="true">9000</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor><onload condition="Integer.IsGreater(Container({SPOT}).NumItems,0)">SetFocus({SPOT})</onload>' + FIRSTRUN))
 
 # --------------------------------------------------------------------------------------------
 # library views
@@ -1154,21 +1167,7 @@ put('Settings.xml', window(f'''
  <content>{sitems}</content>
 </control>''', extra='<defaultcontrol always="true">9000</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor>' + anim_fade()))
 
-SKIN_OPTS = [
-    ('Hide music visualiser behind Now Playing', 'Skin.ToggleSetting(hideviz)', 'Skin.HasSetting(hideviz)'),
-]
-put('SkinSettings.xml', window(f'''
-<include content="Backdrop"><param name="art" value=""/></include>
-<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings"/></include>
-<control type="group"><left>110</left><top>180</top>{RISE(100)}
- {img('home/logo-big.png', l=0, t=0, w=760, h=120, aspect='keep')}{img('home/logo-big-dot.png', l=0, t=0, w=760, h=120, aspect='keep', color='accent')}
- {tbox('Accent colour: Settings → Interface → Skin → Colours (Ember, Signal, Sodium, Mint, Rose).[CR]Home rows fill themselves from your library — add your disk under Movies / TV Shows / Music, set the content type, and scan.', 0, 150, 1000, 200, font='f_body')}
-</control>
-<control type="grouplist" id="9000"><left>110</left><top>580</top><width>1100</width><height>420</height><itemgap>12</itemgap>
- <control type="radiobutton" id="901"><width>1100</width><height>80</height><label>Hide music visualiser behind Now Playing</label><selected>Skin.HasSetting(hideviz)</selected><onclick>Skin.ToggleSetting(hideviz)</onclick></control>
- <control type="button" id="902"><width>1100</width><height>80</height><label>Change colour theme…</label><onclick>ActivateWindow(InterfaceSettings)</onclick></control>
- <control type="button" id="903"><width>1100</width><height>80</height><label>Reset skin settings</label><onclick>Skin.ResetSettings</onclick></control>
-</control>''', extra='<defaultcontrol always="true">9000</defaultcontrol><backgroundcolor>FF0A0A0A</backgroundcolor>' + anim_fade()))
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin_v12.py')).read())
 
 sysbtn = lambda cid, label: f'<control type="button" id="{cid}"><width>380</width><height>76</height><label>{label}</label></control>'
 put('SettingsSystemInfo.xml', window(f'''

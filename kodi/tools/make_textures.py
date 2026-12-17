@@ -254,3 +254,71 @@ save(rec.resize((1024, 1024), Image.LANCZOS), 'osd/record.png')
 svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600"><circle cx="360" cy="40" r="30" fill="#232220"/><circle cx="360" cy="40" r="10" fill="#3A3835"/><path d="M360 40 L176 222 L124 258" stroke="#CFCBC4" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="100" y="246" width="40" height="24" rx="4" fill="#F2F0EC" transform="rotate(-35 120 258)"/><rect x="368" y="74" width="10" height="44" rx="3" fill="#3A3835" transform="rotate(-45 373 96)"/></svg>"""
 cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(MEDIA, 'osd', 'arm.png'), output_width=800, output_height=600)
 print('controls done')
+
+# ---------- 1.2: tickets, perforation, marquee bulbs ----------
+def ticket_mask(W, H, r=18, stub=110, notch=17, holes=True, ss=4):
+    m = Image.new('L', (W * ss, H * ss), 0); d = ImageDraw.Draw(m)
+    d.rounded_rectangle([0, 0, W * ss - 1, H * ss - 1], radius=r * ss, fill=255)
+    px = (W - stub) * ss
+    d.ellipse([px - notch * ss, -notch * ss, px + notch * ss, notch * ss], fill=0)
+    d.ellipse([px - notch * ss, (H - notch) * ss, px + notch * ss, (H + notch) * ss], fill=0)
+    if holes:
+        y = (notch + 12) * ss
+        while y < (H - notch - 12) * ss:
+            d.ellipse([px - 3 * ss, y - 3 * ss, px + 3 * ss, y + 3 * ss], fill=0); y += 14 * ss
+    return m
+def ticket(W, H, stroke=0, **kw):
+    ss = 4
+    m = ticket_mask(W, H, **kw)
+    if stroke:
+        pad = stroke * ss * 2
+        big = Image.new('L', (m.width + pad * 2, m.height + pad * 2), 0); big.paste(m, (pad, pad))
+        inner = big.filter(ImageFilter.MinFilter(stroke * ss * 2 + 1)).crop((pad, pad, pad + m.width, pad + m.height))
+        m = Image.composite(Image.new('L', m.size, 0), m, inner)
+    img = Image.new('RGBA', m.size, (255, 255, 255, 255)); img.putalpha(m)
+    return img.resize((W, H), Image.LANCZOS)
+save(ticket(470, 260), 'common/ticket.png')
+save(ticket(470, 260, stroke=1), 'common/ticket-stroke.png')
+save(ticket(780, 212, stub=180, notch=20), 'common/ticket-wide.png')
+# marquee bulb: hot core + soft halo
+bl = Image.new('RGBA', (64, 64), (0, 0, 0, 0)); ImageDraw.Draw(bl).ellipse([16, 16, 47, 47], fill=(255, 255, 255, 140))
+bl = bl.filter(ImageFilter.GaussianBlur(7)); ImageDraw.Draw(bl).ellipse([24, 24, 39, 39], fill=(255, 255, 255, 255))
+save(bl, 'common/bulb.png')
+print('1.2 textures done')
+
+# ---------- screensaver + repository assets ----------
+KODI = os.path.join(os.path.dirname(__file__), '..')
+SS = os.path.join(KODI, 'screensaver.afterglow')
+SSM = os.path.join(SS, 'resources', 'skins', 'default', 'media')
+os.makedirs(SSM, exist_ok=True)
+for src, dst in [('osd/record.png', 'ss_record.png'), ('osd/arm.png', 'ss_arm.png'), ('common/grain.png', 'ss_grain.png'), ('masks/circle.png', 'ss_circle.png'),
+                 ('common/white.png', 'ss_white.png'), ('common/grad-left.png', 'ss_grad-left.png'), ('common/grad-up.png', 'ss_grad-up.png'), ('common/grad-down.png', 'ss_grad-down.png'),
+                 ('home/logo.png', 'ss_logo.png'), ('home/logo-dot.png', 'ss_logo-dot.png'), ('home/logo-big.png', 'ss_logo-big.png'), ('home/logo-big-dot.png', 'ss_logo-big-dot.png'),
+                 ('common/tag.png', 'ss_tag.png'), ('common/ticket-wide.png', 'ss_ticket.png'), ('common/bulb.png', 'ss_bulb.png'), ('icons/star.png', 'ss_star.png'), ('common/ambient.jpg', 'ss_ambient.jpg')]:
+    shutil.copy(os.path.join(MEDIA, src), os.path.join(SSM, dst))
+
+def brand_icon(kind, size=512):
+    """kind: 'screensaver' (record + clock tick) or 'repository' (stack of tickets)"""
+    s = 4; S2 = size * s
+    im = Image.new('RGBA', (S2, S2), (10, 10, 10, 255)); d = ImageDraw.Draw(im)
+    ember = (255, 106, 61, 255)
+    if kind == 'screensaver':
+        rec = Image.open(os.path.join(MEDIA, 'osd/record.png')).resize((int(S2 * 1.1), int(S2 * 1.1)), Image.LANCZOS)
+        im.alpha_composite(rec, (int(S2 * 0.18), int(S2 * 0.18)))
+        f = ImageFont.truetype(os.path.join(FONTS_DIR, 'JetBrainsMono-Medium.ttf'), int(S2 * 0.2))
+        d = ImageDraw.Draw(im); d.text((int(S2 * 0.08), int(S2 * 0.08)), '23:41', font=f, fill=(242, 240, 236, 255))
+        d.ellipse([int(S2 * 0.70), int(S2 * 0.70), int(S2 * 0.78), int(S2 * 0.78)], fill=ember)
+    else:
+        for k, (dx, dy, col) in enumerate([(0.14, 0.18, (40, 38, 36, 255)), (0.10, 0.34, (64, 61, 58, 255)), (0.06, 0.50, ember)]):
+            t = ticket(int(size * 0.84), int(size * 0.36), stub=int(size * 0.2), notch=int(size * 0.04), holes=True)
+            t = t.resize((int(S2 * 0.84), int(S2 * 0.36)), Image.LANCZOS)
+            tint = Image.new('RGBA', t.size, col); tint.putalpha(t.split()[3]); im.alpha_composite(tint, (int(S2 * dx), int(S2 * dy)))
+        f = ImageFont.truetype(os.path.join(FONTS_DIR, 'InterTight-ExtraBold.ttf'), int(S2 * 0.13))
+        d = ImageDraw.Draw(im); d.text((int(S2 * 0.12), int(S2 * 0.57)), 'ADMIT', font=f, fill=(10, 10, 10, 255))
+    return im.resize((size, size), Image.LANCZOS)
+os.makedirs(os.path.join(SS, 'resources'), exist_ok=True)
+brand_icon('screensaver').convert('RGB').save(os.path.join(SS, 'resources', 'icon.png'))
+RP = os.path.join(KODI, 'repository.afterglow'); os.makedirs(RP, exist_ok=True)
+brand_icon('repository').convert('RGB').save(os.path.join(RP, 'icon.png'))
+shutil.copy(os.path.join(ROOT, 'resources', 'fanart.jpg'), os.path.join(SS, 'resources', 'fanart.jpg'))
+print('screensaver/repository assets done')

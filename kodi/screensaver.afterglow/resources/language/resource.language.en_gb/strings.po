@@ -1,0 +1,52 @@
+# Afterglow Late Show screensaver
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Late Show"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Style"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Now Showing (library marquee)"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Night Clock"
+msgstr ""
+
+msgctxt "#32004"
+msgid "Turntable"
+msgstr ""
+
+msgctxt "#32005"
+msgid "Surprise me"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Now Showing needs movies or TV shows in the library; without them it falls back to the Night Clock."
+msgstr ""
+
+msgctxt "#32010"
+msgid "Seconds per title / album"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Show the clock (Now Showing, Turntable)"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Night Clock brightness (%)"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Marquee lights"
+msgstr ""
+

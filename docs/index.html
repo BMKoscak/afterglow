@@ -3,11 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>afterglow. — a quiet, cinematic media center</title>
-<meta name="description" content="Afterglow is a desktop media center (Windows, macOS) and a matching Kodi skin for the movies, TV shows and music on your own disk.">
-<meta property="og:title" content="afterglow.">
-<meta property="og:description" content="A quiet, cinematic media center for the movies, shows and music on your own disk. Desktop app + Kodi skin.">
-<meta property="og:image" content="https://bmkoscak.github.io/afterglow/screens/overview.jpg">
+<title>Afterglow — a cinematic Kodi skin for LibreELEC + a desktop media player</title>
+<meta name="description" content="Afterglow is a free, open-source Kodi skin for Kodi 20, Kodi 21 and LibreELEC, with its own screensaver, plus a matching media player for Windows and macOS. No server, no account.">
+<meta name="keywords" content="Kodi skin, LibreELEC skin, Kodi 21 Omega skin, Kodi 20 Nexus skin, Kodi screensaver, Kodi repository, media center, HTPC, home theater, Electron media player, Plex alternative, Jellyfin alternative, offline media player">
+<meta name="author" content="Benjamin Koščak">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://thebenn.me/afterglow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Afterglow">
+<meta property="og:url" content="https://thebenn.me/afterglow/">
+<meta property="og:title" content="Afterglow — the Late Show Kodi skin and desktop media player">
+<meta property="og:description" content="A quiet, cinematic Kodi skin for LibreELEC with a marquee setup screen, an add-ons hub and its own screensaver, plus a matching app for Windows and macOS.">
+<meta property="og:image" content="https://thebenn.me/afterglow/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Afterglow Kodi skin setup screen with marquee lights, ticket cards and a spinning record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Afterglow — the Late Show Kodi skin">
+<meta name="twitter:description" content="Free, open-source Kodi skin for LibreELEC with its own screensaver, plus a desktop media player for Windows and macOS.">
+<meta name="twitter:image" content="https://thebenn.me/afterglow/social-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Afterglow",
+  "alternateName": ["Afterglow Kodi skin", "skin.afterglow"],
+  "description": "A cinematic Kodi skin for Kodi 20, Kodi 21 and LibreELEC with a marquee setup screen, an add-ons hub, deep skin settings and the Late Show screensaver, plus a matching desktop media player for Windows and macOS.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Media center skin",
+  "operatingSystem": "Kodi 20, Kodi 21, LibreELEC, Windows, macOS",
+  "softwareVersion": "1.2.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://thebenn.me/afterglow/",
+  "downloadUrl": "https://github.com/BMKoscak/afterglow/releases/latest",
+  "installUrl": "https://github.com/BMKoscak/afterglow/raw/main/docs/kodi-repo/repository.afterglow-1.0.0.zip",
+  "codeRepository": "https://github.com/BMKoscak/afterglow",
+  "image": "https://thebenn.me/afterglow/social-preview.png",
+  "screenshot": ["https://thebenn.me/afterglow/screens/kodi-setup.jpg", "https://thebenn.me/afterglow/screens/kodi-ss-nowshowing.jpg", "https://thebenn.me/afterglow/screens/desktop-home.jpg"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "author": {"@type": "Person", "name": "Benjamin Koščak", "url": "https://github.com/BMKoscak"}
+}
+</script>
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -146,14 +182,14 @@ footer .word { font-size:28px; color:var(--text); font-family:'Inter Tight',sans
 
 <header class="hero" id="top">
   <div class="hero-copy">
-    <div class="kicker">Now showing · desktop app + Kodi skin</div>
+    <div class="kicker">Now showing · Kodi skin + desktop app</div>
     <h1>afterglow<i>.</i></h1>
-    <p class="lead">A quiet, cinematic media center for the movies, TV shows and music on your own disk. Huge type, one accent colour, a giant spinning record — and nothing to sign up for.</p>
+    <p class="lead">A quiet, cinematic Kodi skin for LibreELEC and a matching desktop media player, for the movies, TV shows and music on your own disk. Huge type, one accent colour, a giant spinning record — and nothing to sign up for.</p>
     <div class="ctas">
       <a class="btn pri" href="https://github.com/BMKoscak/afterglow/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>Download</a>
       <a class="btn sec" href="#screens">See the screens</a>
     </div>
-    <div class="meta"><span class="tag">MIT</span><span class="tag dark">Windows</span><span class="tag dark">macOS</span><span class="tag dark">Kodi 21 · LibreELEC 12</span></div>
+    <div class="meta"><span class="tag">MIT</span><span class="tag dark">Windows</span><span class="tag dark">macOS</span><span class="tag dark">Kodi 20 · 21</span><span class="tag dark">LibreELEC</span></div>
   </div>
   <div class="deck" aria-hidden="true">
     <div class="record" id="record"><div class="label"><b></b><b></b><b></b><b></b><i></i></div></div>
@@ -168,7 +204,7 @@ footer .word { font-size:28px; color:var(--text); font-family:'Inter Tight',sans
     <div class="feat"><small>01 / LIBRARY</small><h3>Reads your disk</h3><p>Point it at Movies, TV Shows and Music folders. It works out titles, seasons and episodes from messy file names and pulls artwork, logos and trailers from TMDB.</p></div>
     <div class="feat"><small>02 / PLAYBACK</small><h3>Plays anything</h3><p>MP4 plays directly; MKV is remuxed on the fly and AVI or HEVC is transcoded with the bundled ffmpeg. Subtitles, audio tracks, resume and up-next included.</p></div>
     <div class="feat"><small>03 / MUSIC</small><h3>A real record</h3><p>Queue, shuffle, playlists, liked songs and a Now Playing screen with a giant record, a tonearm that lifts on pause and a live spectrum around the rim.</p></div>
-    <div class="feat"><small>04 / LIVING ROOM</small><h3>Same look on Kodi</h3><p>A matching skin for Kodi 21 and LibreELEC: spotlight home, poster walls, info pages, player OSD and the record screen, all driven by a remote.</p></div>
+    <div class="feat"><small>04 / LIVING ROOM</small><h3>Same look on Kodi</h3><p>A matching skin for Kodi 20, 21 and LibreELEC: a marquee setup screen, spotlight home, an add-ons hub, poster walls, the Late Show screensaver and a Now Showing ticket when the film starts.</p></div>
   </div>
   <div style="display:flex;align-items:center;gap:22px;margin-top:56px;flex-wrap:wrap">
     <span class="mono" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Try an accent →</span>
@@ -213,13 +249,14 @@ npm start</pre>
     </div>
     <div class="card">
       <span class="tag">Kodi</span>
-      <h3>Kodi 21 / LibreELEC 12</h3>
+      <h3>Kodi 20 · 21 / LibreELEC</h3>
       <ol class="steps">
-        <li><span>Download <code>skin.afterglow-x.y.z.zip</code> from <a href="https://github.com/BMKoscak/afterglow/releases/latest">Releases</a> and copy it to the box.</span></li>
         <li><span>Settings → System → Add-ons → turn on <b>Unknown sources</b>.</span></li>
-        <li><span>Add-ons → Install from zip file → pick the zip → say <b>Yes</b> to switch skin.</span></li>
-        <li><span>Add your folders as sources. For Movies turn on <i>“Movies are in separate folders that match the movie title”</i>.</span></li>
+        <li><span>Settings → File manager → <b>Add source</b> → the address below, name it <code>afterglow</code>. (Or download the <a href="https://github.com/BMKoscak/afterglow/raw/main/docs/kodi-repo/repository.afterglow-1.0.0.zip">repository zip</a>.)</span></li>
+        <li><span>Add-ons → Install from zip file → <code>afterglow</code> → <code>repository.afterglow-1.0.0.zip</code>.</span></li>
+        <li><span>Install from repository → <b>Afterglow Repository</b> → Look and feel → Skin → Afterglow. The screensaver comes along; say <b>Yes</b> to switch skin.</span></li>
       </ol>
+      <pre><button class="copy" data-copy>Copy</button>https://thebenn.me/afterglow/kodi-repo/</pre>
     </div>
   </div>
 </section>
@@ -292,7 +329,7 @@ npm start</pre>
   // screenshot gallery
   const SETS = {
     desktop: [['desktop-home', 'Home'], ['desktop-rows', 'Rows'], ['desktop-movies', 'Movies'], ['desktop-show', 'Show page'], ['desktop-album', 'Album'], ['desktop-nowplaying', 'Now playing'], ['desktop-stats', 'Stats'], ['desktop-settings', 'Settings']],
-    kodi: [['kodi-home', 'Spotlight'], ['kodi-rows', 'Rows'], ['kodi-movies', 'Movies'], ['kodi-shows', 'TV shows'], ['kodi-info', 'Info page']],
+    kodi: [['kodi-setup', 'Setup screen'], ['kodi-home', 'Spotlight'], ['kodi-rows', 'Rows'], ['kodi-movies', 'Movies'], ['kodi-hub', 'Add-ons'], ['kodi-settings', 'Skin settings'], ['kodi-ticket', 'Now Showing ticket'], ['kodi-ss-nowshowing', 'Screensaver · Now Showing'], ['kodi-ss-turntable', 'Screensaver · Turntable'], ['kodi-info', 'Info page']],
   };
   const stage = document.getElementById('stage'), thumbs = document.getElementById('thumbs'), prog = document.getElementById('prog');
   let set = 'desktop', idx = 0, timer = null, t0 = 0;

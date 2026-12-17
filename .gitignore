@@ -5,3 +5,4 @@ desktop/dist/
 Thumbs.db
 __pycache__/
 *.zip
+!docs/kodi-repo/**/*.zip

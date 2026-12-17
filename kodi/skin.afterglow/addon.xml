@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.afterglow" version="1.1.0" name="Afterglow" provider-name="The Benn">
+<addon id="skin.afterglow" version="1.2.0" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
+    <import addon="screensaver.afterglow" version="1.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Late Show — a quiet, cinematic skin and the Kodi companion to the Afterglow desktop app</summary>
-    <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right, poster walls with crisp focus rings, ticket-stub rating tags, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD. Five accent themes.</description>
+    <summary lang="en_GB">Late Show — a cinematic Kodi skin with a marquee setup screen, an add-ons hub and its own screensaver</summary>
+    <description lang="en_GB">Near-black, huge tight type, mono timecodes and one accent colour. A spotlight home with the artwork framed on the right (or full-bleed), poster walls with crisp focus rings, ticket-stub rating tags, a Now Showing ticket when a film starts, a Now Playing screen with a giant spinning record and tonearm, and a clean player OSD.[CR][CR]An empty library gets a marquee setup screen instead of a blank page. Home → Add-ons shows the add-ons you have installed. Skin settings let you pick the accent colour, the spotlight, the menu and every home row, the greeting, grain and motion. Comes with the Late Show screensaver: Now Showing, Night Clock and Turntable.</description>
     <platform>all</platform>
-    <license>GPL-2.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
-    <source>https://github.com/BMKoscak</source>
+    <license>MIT (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>

@@ -1,7 +1,7 @@
 name: release
 
-# Push a tag like v1.2.0 to build the desktop installers and the Kodi skin zip
-# and attach them to a GitHub release.
+# Publish a release tagged like v1.2.0 to build the desktop installers and attach them,
+# together with the Kodi repository, skin and screensaver zips, to that release.
 on:
   push:
     tags: ['v*']
@@ -48,15 +48,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Zip the skin
-        working-directory: kodi
+      - name: Collect the Kodi zips (built by kodi/tools/build_repo.py, committed under docs/kodi-repo)
         run: |
-          VERSION=$(grep -oP '<addon id="skin.afterglow" version="\K[^"]+' skin.afterglow/addon.xml)
-          zip -qr "skin.afterglow-$VERSION.zip" skin.afterglow
+          mkdir out
+          R=docs/kodi-repo
+          cp $R/repository.afterglow-*.zip out/
+          cp $R/omega/screensaver.afterglow/*.zip out/
+          for f in $R/omega/skin.afterglow/*.zip; do cp "$f" out/; done
+          for f in $R/nexus/skin.afterglow/*.zip; do b=$(basename "$f" .zip); cp "$f" "out/$b-kodi20.zip"; done
+          ls -l out
       - uses: actions/upload-artifact@v4
         with:
           name: kodi
-          path: kodi/*.zip
+          path: out/*.zip
+          if-no-files-found: error
 
   release:
     needs: [desktop, kodi]

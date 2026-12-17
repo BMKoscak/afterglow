@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="screensaver.afterglow" version="1.0.0" name="Afterglow · Late Show" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.ui.screensaver" library="default.py"/>
+  <extension point="xbmc.python.script" library="helper.py">
+    <provides></provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">The Late Show screensaver for Afterglow — Now Showing marquee, Night Clock or Turntable</summary>
+    <description lang="en_GB">Three screensavers in one, made to match the Afterglow skin.[CR][CR]NOW SHOWING — your library's artwork drifts across the screen like a cinema marquee, with the title, a ticket-stub rating, chasing marquee lights and a huge mono clock.[CR]NIGHT CLOCK — almost black, a giant clock and date that slowly wander around the screen so nothing burns in.[CR]TURNTABLE — a spinning record with what's playing, or albums pulled from your shelf.[CR][CR]Pick a style (or "Surprise me") in the add-on settings. Follows the skin's accent colour.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <news>1.0.0: first release — Now Showing, Night Clock and Turntable.</news>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>

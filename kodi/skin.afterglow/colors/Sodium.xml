@@ -22,4 +22,5 @@
   <color name="focus">FFF2F0EC</color>
   <color name="onfocus">FF0A0A0A</color>
   <color name="invisible">00FFFFFF</color>
+  <color name="bulb">FFFFCF8A</color>
 </colors>
