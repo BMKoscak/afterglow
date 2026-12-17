@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afterglow — a cinematic Kodi skin for LibreELEC + a desktop media player</title>
 <meta name="description" content="Afterglow is a free, open-source Kodi skin for Kodi 20, Kodi 21 and LibreELEC, with its own screensaver, plus a matching media player for Windows and macOS. No server, no account.">
-<meta name="keywords" content="Kodi skin, LibreELEC skin, Kodi 21 Omega skin, Kodi 20 Nexus skin, Kodi screensaver, Kodi repository, media center, HTPC, home theater, Electron media player, Plex alternative, Jellyfin alternative, offline media player">
+<meta name="keywords" content="Kodi skin, Kodi UI sounds, Kodi genre icons, Kodi weather icons, LibreELEC skin, Kodi 21 Omega skin, Kodi 20 Nexus skin, Kodi screensaver, Kodi repository, media center, HTPC, home theater, Electron media player, Plex alternative, Jellyfin alternative, offline media player">
 <meta name="author" content="Benjamin Koščak">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://thebenn.me/afterglow/">
@@ -32,7 +32,7 @@
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Media center skin",
   "operatingSystem": "Kodi 20, Kodi 21, LibreELEC, Windows, macOS",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://thebenn.me/afterglow/",
   "downloadUrl": "https://github.com/BMKoscak/afterglow/releases/latest",
@@ -204,7 +204,7 @@ footer .word { font-size:28px; color:var(--text); font-family:'Inter Tight',sans
     <div class="feat"><small>01 / LIBRARY</small><h3>Reads your disk</h3><p>Point it at Movies, TV Shows and Music folders. It works out titles, seasons and episodes from messy file names and pulls artwork, logos and trailers from TMDB.</p></div>
     <div class="feat"><small>02 / PLAYBACK</small><h3>Plays anything</h3><p>MP4 plays directly; MKV is remuxed on the fly and AVI or HEVC is transcoded with the bundled ffmpeg. Subtitles, audio tracks, resume and up-next included.</p></div>
     <div class="feat"><small>03 / MUSIC</small><h3>A real record</h3><p>Queue, shuffle, playlists, liked songs and a Now Playing screen with a giant record, a tonearm that lifts on pause and a live spectrum around the rim.</p></div>
-    <div class="feat"><small>04 / LIVING ROOM</small><h3>Same look on Kodi</h3><p>A matching skin for Kodi 20, 21 and LibreELEC: a marquee setup screen, spotlight home, an add-ons hub, poster walls, the Late Show screensaver and a Now Showing ticket when the film starts.</p></div>
+    <div class="feat"><small>04 / LIVING ROOM</small><h3>Same look on Kodi</h3><p>A matching skin for Kodi 20, 21 and LibreELEC: an animated intro, cinema-and-vinyl interface sounds, a marquee setup screen, an add-ons hub, genre icons, a weather screen, the Late Show screensaver and a Now Showing ticket when the film starts.</p></div>
   </div>
   <div style="display:flex;align-items:center;gap:22px;margin-top:56px;flex-wrap:wrap">
     <span class="mono" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Try an accent →</span>
@@ -329,7 +329,7 @@ npm start</pre>
   // screenshot gallery
   const SETS = {
     desktop: [['desktop-home', 'Home'], ['desktop-rows', 'Rows'], ['desktop-movies', 'Movies'], ['desktop-show', 'Show page'], ['desktop-album', 'Album'], ['desktop-nowplaying', 'Now playing'], ['desktop-stats', 'Stats'], ['desktop-settings', 'Settings']],
-    kodi: [['kodi-setup', 'Setup screen'], ['kodi-home', 'Spotlight'], ['kodi-rows', 'Rows'], ['kodi-movies', 'Movies'], ['kodi-hub', 'Add-ons'], ['kodi-settings', 'Skin settings'], ['kodi-ticket', 'Now Showing ticket'], ['kodi-ss-nowshowing', 'Screensaver · Now Showing'], ['kodi-ss-turntable', 'Screensaver · Turntable'], ['kodi-info', 'Info page']],
+    kodi: [['kodi-intro', 'Intro'], ['kodi-setup', 'Setup screen'], ['kodi-home', 'Spotlight'], ['kodi-rows', 'Rows'], ['kodi-movies', 'Movies'], ['kodi-hub', 'Add-ons'], ['kodi-info-genres', 'Genres and studio'], ['kodi-icon-packs', 'Icon packs'], ['kodi-settings', 'Skin settings'], ['kodi-ticket', 'Now Showing ticket'], ['kodi-ss-nowshowing', 'Screensaver · Now Showing'], ['kodi-ss-turntable', 'Screensaver · Turntable'], ['kodi-info', 'Info page']],
   };
   const stage = document.getElementById('stage'), thumbs = document.getElementById('thumbs'), prog = document.getElementById('prog');
   let set = 'desktop', idx = 0, timer = null, t0 = 0;

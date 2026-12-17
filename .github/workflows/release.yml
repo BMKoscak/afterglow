@@ -53,7 +53,7 @@ jobs:
           mkdir out
           R=docs/kodi-repo
           cp $R/repository.afterglow-*.zip out/
-          cp $R/omega/screensaver.afterglow/*.zip out/
+          for a in screensaver.afterglow resource.uisounds.afterglow resource.images.moviegenreicons.afterglow resource.images.weathericons.afterglow; do cp $R/omega/$a/*.zip out/; done
           for f in $R/omega/skin.afterglow/*.zip; do cp "$f" out/; done
           for f in $R/nexus/skin.afterglow/*.zip; do b=$(basename "$f" .zip); cp "$f" "out/$b-kodi20.zip"; done
           ls -l out

@@ -80,7 +80,30 @@ The look is called *Late Show*: near-black, huge tight type, mono timecodes, a s
 <br>
 
 <a id="new-in-12"></a>
-<img src="docs/h-new.svg" alt="02 — New in 1.2: the Kodi skin grows up" width="100%">
+<img src="docs/h-new.svg" alt="02 — What's new in the Afterglow Kodi skin" width="100%">
+
+### 1.3 · Sound, intro and icon packs
+
+Everything that can be custom in Kodi now is. Install the skin from the repository and these come along on their own:
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screens/kodi-intro.jpg" alt="Afterglow animated intro when Kodi starts: marquee lights, spinning record and wordmark"><br>
+<b>An intro, a splash and a startup sound</b><br><sub>When Kodi starts, the marquee lights come on, a record spins up and the wordmark lands with its accent dot, in time with a projector-and-needle-drop startup sound. Any key skips it. A matching splash shows while Kodi loads.</sub></td>
+<td width="50%" valign="top"><a href="docs/afterglow-sounds-preview.mp3"><img src="docs/screens/kodi-sound-settings.jpg" alt="Afterglow Kodi skin Sound and intro settings"></a><br>
+<b>Late Show interface sounds</b> · <a href="docs/afterglow-sounds-preview.mp3">▶ listen to the reel</a><br><sub>Projector ticks when you move, a needle drop when you select, a velvet swish on back, an intermission chime for notifications and a projector spin-up when a film starts. All 13 sounds are synthesized from scratch by <code>kodi/tools/build_sounds.py</code>.</sub></td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/screens/kodi-info-genres.jpg" alt="Afterglow Kodi info page with genre icon chips and a studio stamp"><br>
+<b>Genre chips and studio stamps</b><br><sub>Info pages show each genre as a chip with its own icon, and the studio as a printed stamp. The stamp is drawn from the name, so it works for every studio without copying anyone's logo.</sub></td>
+<td valign="top"><img src="docs/screens/kodi-icon-packs.jpg" alt="Afterglow genre icon pack and weather icon pack"><br>
+<b>Two icon packs and a Weather screen</b><br><sub>32 genre icons and all 49 Kodi weather codes, drawn as thin lines so they take the accent colour. With a weather provider set, the current conditions sit in the top bar and open a new Weather screen with the week ahead.</sub></td>
+</tr>
+</table>
+
+All of it can be switched off in **Skin settings → Sound &amp; intro**.
+
+### 1.2 · The Kodi skin grows up
 
 Version 1.2 is all about the Kodi side. Install it from the **Afterglow Kodi repository** and you get the skin, its own screensaver and automatic updates.
 
@@ -189,14 +212,14 @@ npm start
 
 ### Kodi / LibreELEC
 
-Afterglow installs from its own **Kodi repository**, which brings the Late Show screensaver along and keeps both up to date. It works on Kodi 20 Nexus and Kodi 21 Omega, on LibreELEC, CoreELEC, OSMC, Android TV boxes, Windows, macOS and Linux.
+Afterglow installs from its own **Kodi repository**, which brings the Late Show screensaver, interface sounds and icon packs along and keeps everything up to date. It works on Kodi 20 Nexus and Kodi 21 Omega, on LibreELEC, CoreELEC, OSMC, Android TV boxes, Windows, macOS and Linux.
 
 1. **Settings → System → Add-ons** → turn on **Unknown sources**.
 2. Get the repository zip, one of two ways:
    - **No USB stick:** **Settings → File manager → Add source**, type `https://thebenn.me/afterglow/kodi-repo/` and name it `afterglow`.
    - **Download:** [`repository.afterglow-1.0.0.zip`](https://github.com/BMKoscak/afterglow/raw/main/docs/kodi-repo/repository.afterglow-1.0.0.zip) (also attached to every [release](https://github.com/BMKoscak/afterglow/releases/latest)) and copy it to the box, for example to the LibreELEC Samba share `\\LIBREELEC\Downloads`.
 3. **Add-ons → Install from zip file** → `afterglow` (or wherever you put it) → `repository.afterglow-1.0.0.zip`.
-4. **Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin → Afterglow → Install.** Kodi installs the screensaver with it and asks whether to switch skin: say **Yes**.
+4. **Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin → Afterglow → Install.** Kodi installs the screensaver, sounds and icon packs with it and asks whether to switch skin: say **Yes**.
 5. Home now shows the setup screen. Pick **Movies**, **TV Shows** or **Music**, add your folder, set its content type, and Kodi scans it in.
 
 > [!TIP]
@@ -278,8 +301,9 @@ The Kodi skin is **generated**: the XML, textures and fonts come from Python scr
 
 ```bash
 pip install pillow cairosvg
+pip install numpy cairocffi
 python3 kodi/tools/make_textures.py     # icons, frames, tickets, record, tonearm, logo, add-on icons
-python3 kodi/tools/build_repo.py        # skin (Kodi 20 + 21), screensaver, repository → docs/kodi-repo/
+python3 kodi/tools/build_repo.py        # sounds, icon packs, splash, skin (Kodi 20 + 21), screensaver, repository → docs/kodi-repo/
 ```
 
 `docs/kodi-repo/` is what Kodi reads (`omega/` for Kodi 21, `nexus/` for Kodi 20), served straight from this repository.
@@ -311,8 +335,11 @@ desktop/              Electron app
 kodi/
   skin.afterglow/          the Kodi skin (generated)
   screensaver.afterglow/   Late Show screensaver + skin helper script
+  resource.uisounds.afterglow/                 Late Show interface sounds (generated)
+  resource.images.moviegenreicons.afterglow/   genre icon pack (generated)
+  resource.images.weathericons.afterglow/      weather icon pack (generated)
   repository.afterglow/    the Kodi repository add-on
-  tools/                   make_textures.py, build_skin.py, build_screensaver.py, build_repo.py
+  tools/                   make_textures.py, build_skin.py, build_screensaver.py, build_sounds.py, build_packs.py, build_repo.py
 docs/                      README art, the GitHub Pages showcase and the Kodi repository (docs/kodi-repo)
 ```
 
@@ -366,6 +393,14 @@ Add `https://thebenn.me/afterglow/kodi-repo/` as a source in **Settings → File
 <br>
 
 **Settings → Skin settings → Screensaver**. Pick Now Showing, Night Clock, Turntable or Surprise me, set how long each title stays up, the clock and the Night Clock brightness. The screensaver follows the skin's accent colour.
+
+</details>
+
+<details>
+<summary><b>How do I turn the sounds or the intro off?</b></summary>
+<br>
+
+**Settings → Skin settings → Sound & intro.** Switch between the Late Show sounds, Kodi's default sounds or none, turn the intro off, or remove the splash. Kodi's own **Settings → System → Audio → Play GUI sounds** controls the volume and whether sounds play during playback.
 
 </details>
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="resource.images.moviegenreicons.afterglow" name="Afterglow · Genre icons" version="1.0.0" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.images" compile="false" type="moviegenreicons"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Line-drawn genre icons in the Afterglow Late Show style</summary>
+    <description lang="en_GB">32 white line icons for film and TV genres (TMDB names), drawn for the Afterglow skin. White so any skin can tint them.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

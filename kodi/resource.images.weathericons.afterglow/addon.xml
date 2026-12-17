@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="resource.images.weathericons.afterglow" name="Afterglow · Weather icons" version="1.0.0" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.images" compile="false" type="weather"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Line-drawn weather icons in the Afterglow Late Show style</summary>
+    <description lang="en_GB">A full set of Kodi weather icons (codes 0-47 and n/a), drawn as thin white lines to match the Afterglow skin.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>

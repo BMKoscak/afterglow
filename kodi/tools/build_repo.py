@@ -16,6 +16,8 @@ REPO_ROOT = os.path.dirname(KODI)
 OUT = os.path.join(REPO_ROOT, 'docs', 'kodi-repo')
 RAW = 'https://raw.githubusercontent.com/BMKoscak/afterglow/main/docs/kodi-repo'
 REPO_VERSION = '1.0.0'
+ADDONS = ('skin.afterglow', 'screensaver.afterglow', 'resource.uisounds.afterglow', 'resource.images.moviegenreicons.afterglow',
+          'resource.images.weathericons.afterglow', 'repository.afterglow')
 TARGETS = [('nexus', '5.16.0', '20.0.0', '20.9.9'), ('omega', '5.17.0', '21.0.0', None)]
 
 REPO_XML = f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -30,7 +32,7 @@ REPO_XML = f'''<?xml version="1.0" encoding="UTF-8"?>
 ''' for name, _gui, mn, mx in TARGETS) + '''  </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Afterglow for Kodi — the Late Show skin and screensaver, with automatic updates</summary>
-    <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver comes along automatically, and both update themselves.</description>
+    <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver, interface sounds, genre icons and weather icons come along automatically, and everything updates itself.</description>
     <platform>all</platform>
     <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
@@ -84,13 +86,14 @@ def main():
     os.makedirs(OUT)
     with open(os.path.join(KODI, 'repository.afterglow', 'addon.xml'), 'w', encoding='utf-8') as f:
         f.write(REPO_XML)
-    subprocess.check_call([sys.executable, os.path.join(TOOLS, 'build_screensaver.py')])
+    for step in ('build_sounds.py', 'build_packs.py', 'build_screensaver.py'):
+        subprocess.check_call([sys.executable, os.path.join(TOOLS, step)])
     built = {}
     for name, gui, *_ in TARGETS:
         subprocess.check_call([sys.executable, os.path.join(TOOLS, 'build_skin.py'), '--gui', gui])
         tdir = os.path.join(OUT, name)
         bodies = []
-        for aid in ('skin.afterglow', 'screensaver.afterglow', 'repository.afterglow'):
+        for aid in ADDONS:
             adir = os.path.join(KODI, aid)
             path, ver = zip_addon(adir, os.path.join(tdir, aid))
             bodies.append(addon_xml_body(adir))

@@ -3,7 +3,7 @@ import os, sys, textwrap
 from xml.dom import minidom
 
 GUI = sys.argv[sys.argv.index('--gui') + 1] if '--gui' in sys.argv else '5.17.0'
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'skin.afterglow')
 XML = os.path.join(ROOT, 'xml')
 os.makedirs(XML, exist_ok=True)
@@ -78,7 +78,10 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
 <addon id="skin.afterglow" version="{VERSION}" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="{GUI}"/>
-    <import addon="screensaver.afterglow" version="1.0.0"/>
+    <import addon="screensaver.afterglow" version="1.1.0"/>
+    <import addon="resource.uisounds.afterglow" version="1.0.0"/>
+    <import addon="resource.images.moviegenreicons.afterglow" version="1.0.0"/>
+    <import addon="resource.images.weathericons.afterglow" version="1.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
@@ -90,7 +93,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -1334,6 +1337,8 @@ put('EventLog.xml', window(f'''
 
 put('Pointer.xml', window(''.join(f'<control type="image" id="{i}"><left>-6</left><top>-4</top><width>40</width><height>40</height><texture>icons/pointer.png</texture></control>' for i in (1, 2, 3, 4))))
 put('Startup.xml', window('', extra='<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>'))
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skin_v13.py')).read())
 
 # includes file
 put('Includes.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<includes>\n<include file="Defaults.xml"/>\n' + '\n'.join(VARS) + '\n' + '\n'.join(INCLUDES) + '\n</includes>\n')

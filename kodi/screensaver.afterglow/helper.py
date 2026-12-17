@@ -1,31 +1,91 @@
 """Afterglow skin helper: RunScript(screensaver.afterglow,<command>)
-  firstrun        switch on the Afterglow screensaver once, after the skin is installed
+  firstrun        one-time setup after install or update (screensaver, sounds, splash)
   screensaver     make Afterglow the active screensaver (offers to install it if missing)
   preview         start the screensaver now
+  sounds=on|kodi|off   Late Show interface sounds, Kodi's defaults, or none
+  splash=on|off   show or remove the Afterglow splash while Kodi loads
   theme=<Name>    switch accent colour: Ember, Signal, Sodium, Mint, Rose
 """
-import sys, json
-import xbmc
+import hashlib, json, os, shutil, sys
+import xbmc, xbmcvfs
 
 ICON = 'special://home/addons/screensaver.afterglow/resources/icon.png'
+SPLASH_SRC = 'special://home/addons/screensaver.afterglow/resources/splash.jpg'
+SPLASH_DST = 'special://home/media/splash.jpg'
+SOUNDS = {'on': 'resource.uisounds.afterglow', 'kodi': 'resource.uisounds.kodi', 'off': ''}
+
 
 def rpc(method, **params):
     return json.loads(xbmc.executeJSONRPC(json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params})))
 
+
 def note(msg, ms=4000):
     xbmc.executebuiltin('Notification(Afterglow,%s,%d,%s)' % (msg, ms, ICON))
 
+
+def has(cond):
+    return xbmc.getCondVisibility(cond)
+
+
 def use_screensaver():
-    if not xbmc.getCondVisibility('System.HasAddon(screensaver.afterglow)'):
+    if not has('System.HasAddon(screensaver.afterglow)'):
         return False
     rpc('Settings.SetSettingValue', setting='screensaver.mode', value='screensaver.afterglow')
     return True
 
+
+def use_sounds(which):
+    addon = SOUNDS.get(which, '')
+    if addon and not has('System.HasAddon(%s)' % addon):
+        xbmc.executebuiltin('InstallAddon(%s)' % addon)
+        return False
+    rpc('Settings.SetSettingValue', setting='lookandfeel.soundskin', value=addon)
+    return True
+
+
+def md5(path):
+    with open(path, 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()
+
+
+def use_splash(on, quiet=False):
+    src, dst = xbmcvfs.translatePath(SPLASH_SRC), xbmcvfs.translatePath(SPLASH_DST)
+    ours = os.path.exists(dst) and os.path.exists(src) and md5(dst) == md5(src)
+    if on:
+        if os.path.exists(dst) and not ours:
+            if not quiet:
+                note('You already have your own splash, so it was kept')
+            return False
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+        if not quiet:
+            note('Splash on: you will see it next time Kodi starts')
+        return True
+    if ours:
+        os.remove(dst)
+    if not quiet:
+        note('Afterglow splash removed')
+    return True
+
+
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'firstrun':
-    xbmc.executebuiltin('Skin.SetBool(firstrun_ss)')
-    if use_screensaver():
-        note('Late Show screensaver on', 5000)
+    done = []
+    if not has('Skin.HasSetting(firstrun_ss)'):
+        xbmc.executebuiltin('Skin.SetBool(firstrun_ss)')
+        if use_screensaver():
+            done.append('screensaver')
+    if not has('Skin.HasSetting(firstrun_13)'):
+        xbmc.executebuiltin('Skin.SetBool(firstrun_13)')
+        if has('System.HasAddon(resource.uisounds.afterglow)') and use_sounds('on'):
+            done.append('sounds')
+        try:
+            if use_splash(True, quiet=True):
+                done.append('splash')
+        except Exception as exc:
+            xbmc.log('[afterglow] splash: %r' % exc, xbmc.LOGWARNING)
+    if done:
+        note('Late Show ' + ', '.join(done) + ' on', 5000)
 elif cmd == 'screensaver':
     if use_screensaver():
         note('Afterglow screensaver selected')
@@ -33,6 +93,12 @@ elif cmd == 'screensaver':
         xbmc.executebuiltin('InstallAddon(screensaver.afterglow)')
 elif cmd == 'preview':
     xbmc.executebuiltin('ActivateScreensaver')
+elif cmd.startswith('sounds='):
+    which = cmd.split('=', 1)[1]
+    if use_sounds(which):
+        note({'on': 'Late Show sounds on', 'kodi': "Kodi's default sounds", 'off': 'Interface sounds off'}.get(which, 'Sounds changed'))
+elif cmd.startswith('splash='):
+    use_splash(cmd.split('=', 1)[1] == 'on')
 elif cmd.startswith('theme='):
     name = cmd.split('=', 1)[1].strip()
     rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value='SKINDEFAULT' if name in ('', 'Ember') else name)

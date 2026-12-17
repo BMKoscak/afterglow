@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.afterglow" version="1.2.0" name="Afterglow" provider-name="Benjamin Koščak">
+<addon id="skin.afterglow" version="1.3.0" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="5.17.0"/>
-    <import addon="screensaver.afterglow" version="1.0.0"/>
+    <import addon="screensaver.afterglow" version="1.1.0"/>
+    <import addon="resource.uisounds.afterglow" version="1.0.0"/>
+    <import addon="resource.images.moviegenreicons.afterglow" version="1.0.0"/>
+    <import addon="resource.images.weathericons.afterglow" version="1.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
@@ -14,7 +17,7 @@
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>

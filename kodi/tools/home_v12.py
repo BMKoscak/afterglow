@@ -30,7 +30,8 @@ VARS.append('<variable name="SpotlightName">' + ''.join(
 EXPS['EmptyLibrary'] = '!Library.HasContent(movies) + !Library.HasContent(tvshows) + !Library.HasContent(music) + !Library.HasContent(musicvideos)'
 
 HELPER = 'screensaver.afterglow'
-FIRSTRUN = f'<onload condition="!Skin.HasSetting(firstrun_done) + System.HasAddon(screensaver.afterglow)">Skin.SetBool(firstrun_done)</onload><onload condition="!Skin.HasSetting(firstrun_ss) + System.HasAddon(screensaver.afterglow)">RunScript({HELPER},firstrun)</onload>'
+# one helper run per new version of the setup (1.2: screensaver, 1.3: sounds + splash)
+FIRSTRUN = f'<onload condition="[!Skin.HasSetting(firstrun_ss) | !Skin.HasSetting(firstrun_13)] + System.HasAddon(screensaver.afterglow)">RunScript({HELPER},firstrun)</onload>'
 
 # ------------------------------------------------------------------ setup screen (empty library)
 def _bulbs(y, n=23, x0=96, step=44, delay0=0):

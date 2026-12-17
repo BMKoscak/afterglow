@@ -119,7 +119,19 @@ CATS = [  # id, label, blurb, icon, controls
      + toggle(9181, 'Up Next card near the end of an episode', 'noupnext', invert=True)
      + toggle(9182, "\"You're watching\" screen when paused", 'nopausescreen', invert=True)
      + head('Music') + toggle(9183, 'Hide music visualiser behind Now Playing', 'hideviz')),
-    ('about', 'About', 'Afterglow 1.2 · Late Show · by Benjamin Koščak', 'info', 9105,
+    ('sound', 'Sound &amp; intro', 'Late Show interface sounds, the intro when Kodi starts, info pages and weather.', 'audio', 9106,
+     head('Interface sounds')
+     + sbtn(9300, 'Late Show sounds — projector and vinyl', f'RunScript({HELPER},sounds=on)', vis='System.HasAddon(resource.uisounds.afterglow)')
+     + sbtn(9301, "Kodi's default sounds", f'RunScript({HELPER},sounds=kodi)')
+     + sbtn(9302, 'No interface sounds', f'RunScript({HELPER},sounds=off)')
+     + sbtn(9303, 'Sound volume and when to play (Kodi audio settings)…', 'ActivateWindow(SystemSettings)')
+     + head('Intro') + toggle(9310, 'Animated intro when Kodi starts', 'nointro', invert=True)
+     + sbtn(9311, 'Show the Afterglow splash while Kodi loads', f'RunScript({HELPER},splash=on)')
+     + sbtn(9312, 'Remove the Afterglow splash', f'RunScript({HELPER},splash=off)')
+     + head('Info pages') + toggle(9320, 'Genre icons', 'nogenreicons', invert=True) + toggle(9321, 'Studio stamp', 'nostudiostamp', invert=True)
+     + head('Weather') + toggle(9330, 'Weather in the top bar', 'noweather', invert=True)
+     + sbtn(9331, 'Choose a weather provider (Kodi service settings)…', 'ActivateWindow(ServiceSettings)')),
+    ('about', 'About', 'Afterglow 1.3 · Late Show · by Benjamin Koščak', 'info', 9105,
      head('Afterglow')
      + tbox('A quiet, cinematic skin and the Kodi companion to the Afterglow desktop app. Installed from the Afterglow repository, it updates itself and brings the Late Show screensaver along.[CR][CR]Free and open source (GPL-3.0) · github.com/BMKoscak/afterglow', 0, 0, 1100, 250, font='f_body', idattr='', extra='')
      + sbtn(9190, 'Check for updates', 'UpdateAddonRepos')
@@ -133,7 +145,7 @@ _groups = ''.join(f'''<control type="grouplist" id="{g}"><left>640</left><top>36
 
 put('SkinSettings.xml', window(f'''
 <include content="Backdrop"><param name="art" value=""/></include>
-<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings  ·  v1.2"/></include>
+<include content="TopBar"><param name="title" value="Afterglow"/><param name="sub" value="Skin settings  ·  v1.3"/></include>
 <control type="list" id="9000"><left>80</left><top>190</top><width>460</width><height>760</height>{_catright}{RISE(100)}
  <itemlayout width="460" height="96">{img('$INFO[ListItem.Icon]', l=36, t=30, w=36, h=36, color='muted')}{lbl('$INFO[ListItem.Label]', l=96, t=0, w=340, h=96, font='f_title', color='muted')}</itemlayout>
  <focusedlayout width="460" height="96">

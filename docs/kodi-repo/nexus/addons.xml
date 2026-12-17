@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.afterglow" version="1.2.0" name="Afterglow" provider-name="Benjamin Koščak">
+<addon id="skin.afterglow" version="1.3.0" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="5.16.0"/>
-    <import addon="screensaver.afterglow" version="1.0.0"/>
+    <import addon="screensaver.afterglow" version="1.1.0"/>
+    <import addon="resource.uisounds.afterglow" version="1.0.0"/>
+    <import addon="resource.images.moviegenreicons.afterglow" version="1.0.0"/>
+    <import addon="resource.images.weathericons.afterglow" version="1.0.0"/>
   </requires>
   <extension point="xbmc.gui.skin" debugging="false">
     <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
@@ -15,14 +18,14 @@
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
     </assets>
   </extension>
 </addon>
-<addon id="screensaver.afterglow" version="1.0.0" name="Afterglow · Late Show" provider-name="Benjamin Koščak">
+<addon id="screensaver.afterglow" version="1.1.0" name="Afterglow · Late Show" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -37,10 +40,61 @@
     <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.0.0: first release — Now Showing, Night Clock and Turntable.</news>
+    <news>1.1.0: helper for Late Show sounds, splash and first-run setup. 1.0.0: first release — Now Showing, Night Clock and Turntable.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
+<addon id="resource.uisounds.afterglow" name="Afterglow · Late Show sounds" version="1.0.0" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.uisounds"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Cinema and vinyl UI sounds for Kodi, made for the Afterglow skin</summary>
+    <description lang="en_GB">Projector ticks when you move, a needle drop when you select, a velvet swish on back, an intermission chime for notifications and a projector spin-up when Kodi starts. Every sound is synthesized from scratch.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+<addon id="resource.images.moviegenreicons.afterglow" name="Afterglow · Genre icons" version="1.0.0" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.images" compile="false" type="moviegenreicons"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Line-drawn genre icons in the Afterglow Late Show style</summary>
+    <description lang="en_GB">32 white line icons for film and TV genres (TMDB names), drawn for the Afterglow skin. White so any skin can tint them.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
+<addon id="resource.images.weathericons.afterglow" name="Afterglow · Weather icons" version="1.0.0" provider-name="Benjamin Koščak">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.images" compile="false" type="weather"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Line-drawn weather icons in the Afterglow Late Show style</summary>
+    <description lang="en_GB">A full set of Kodi weather icons (codes 0-47 and n/a), drawn as thin white lines to match the Afterglow skin.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <website>https://thebenn.me/afterglow/</website>
+    <source>https://github.com/BMKoscak/afterglow</source>
+    <assets>
+      <icon>icon.png</icon>
     </assets>
   </extension>
 </addon>
@@ -61,7 +115,7 @@
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Afterglow for Kodi — the Late Show skin and screensaver, with automatic updates</summary>
-    <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver comes along automatically, and both update themselves.</description>
+    <description lang="en_GB">Install this once, then install the Afterglow skin from it (Add-ons → Install from repository → Afterglow Repository → Look and feel → Skin). The Late Show screensaver, interface sounds, genre icons and weather icons come along automatically, and everything updates itself.</description>
     <platform>all</platform>
     <license>GPL-3.0-or-later</license>
     <website>https://thebenn.me/afterglow/</website>
