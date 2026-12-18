@@ -82,6 +82,20 @@ The look is called *Late Show*: near-black, huge tight type, mono timecodes, a s
 <a id="new-in-12"></a>
 <img src="docs/h-new.svg" alt="02 — What's new in the Afterglow Kodi skin" width="100%">
 
+### 1.5 · The visualiser
+
+Music gets its own light show. Afterglow ships three original visualisations that run in Kodi's Shadertoy visualiser, so they work on LibreELEC boxes like the Raspberry Pi 5 as well as on desktop Kodi.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/screens/kodi-visualiser-vinyl.jpg" alt="Afterglow Kodi visualiser Vinyl: a spinning record with the spectrum blooming around its rim"><br><b>Vinyl</b><br><sub>A record turns under a warm lamp while the spectrum blooms around its rim.</sub></td>
+<td width="33%" valign="top"><img src="docs/screens/kodi-visualiser-marquee.jpg" alt="Afterglow Kodi visualiser Marquee: a wall of cinema bulbs lit by the music"><br><b>Marquee</b><br><sub>A wall of cinema bulbs: bass in the middle, highs at the edges, a chase light around the frame.</sub></td>
+<td width="33%" valign="top"><img src="docs/screens/kodi-visualiser-projector.jpg" alt="Afterglow Kodi visualiser Projector: a projector beam and a glowing waveform on a cinema screen"><br><b>Projector</b><br><sub>A beam cuts through a dark room and the waveform glows on the screen.</sub></td>
+</tr>
+</table>
+
+Turn it on in **Skin settings → Playback → Afterglow visualiser**. Afterglow enables Shadertoy (or installs it from the Kodi repository), loads the three styles and picks it as your visualiser. While music plays, open the controls with OK: **Visualiser full screen** hides the record for a slim caption, and **Visualiser style** switches between the three. Up and down still skip tracks.
+
 ### 1.4 · Made for the remote
 
 Afterglow now plays nicely with whatever is in your hand: a TV remote over HDMI-CEC, a small Bluetooth or IR remote, a keyboard, a gamepad, or Kore and Yatse on your phone.
@@ -408,6 +422,14 @@ Add `https://thebenn.me/afterglow/kodi-repo/` as a source in **Settings → File
 <br>
 
 **Settings → Skin settings → Screensaver**. Pick Now Showing, Night Clock, Turntable or Surprise me, set how long each title stays up, the clock and the Night Clock brightness. The screensaver follows the skin's accent colour.
+
+</details>
+
+<details>
+<summary><b>The visualiser switch says Shadertoy is not available. What now?</b></summary>
+<br>
+
+The Afterglow visualiser runs inside Kodi's Shadertoy visualiser, a small add-on Kodi needs to have for your device. On LibreELEC and on Windows, macOS and most Linux builds it comes from the official repository: install it from **Add-ons → Install from repository → Visualisations → Shadertoy**, then flip the switch again. The shaders are written for OpenGL ES 2, so they run on a Raspberry Pi.
 
 </details>
 

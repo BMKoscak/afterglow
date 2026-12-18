@@ -1,0 +1,5 @@
+{ "presets":[
+["Afterglow · Vinyl", "./vinyl.frag.glsl", "audio", "", "", ""],
+["Afterglow · Marquee", "./marquee.frag.glsl", "audio", "", "", ""],
+["Afterglow · Projector", "./projector.frag.glsl", "audio", "", "", ""]
+]}

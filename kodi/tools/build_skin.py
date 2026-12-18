@@ -3,7 +3,7 @@ import os, sys, textwrap
 from xml.dom import minidom
 
 GUI = sys.argv[sys.argv.index('--gui') + 1] if '--gui' in sys.argv else '5.17.0'
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'skin.afterglow')
 XML = os.path.join(ROOT, 'xml')
 os.makedirs(XML, exist_ok=True)
@@ -80,7 +80,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
 <addon id="skin.afterglow" version="{VERSION}" name="Afterglow" provider-name="Benjamin Koščak">
   <requires>
     <import addon="xbmc.gui" version="{GUI}"/>
-    <import addon="screensaver.afterglow" version="1.2.0"/>
+    <import addon="screensaver.afterglow" version="1.3.0"/>
     <import addon="resource.uisounds.afterglow" version="1.0.0"/>
     <import addon="resource.images.moviegenreicons.afterglow" version="1.0.0"/>
     <import addon="resource.images.weathericons.afterglow" version="1.0.0"/>
@@ -95,7 +95,7 @@ with open(os.path.join(ROOT, 'addon.xml'), 'w') as f:
     <license>GPL-3.0-or-later (code), OFL-1.1 (Inter Tight, JetBrains Mono)</license>
     <website>https://thebenn.me/afterglow/</website>
     <source>https://github.com/BMKoscak/afterglow</source>
-    <news>1.4.0: remote shortcuts (CEC colour buttons, hold OK for options, up/down in the player), Now playing in the menus, focus ready the moment a screen opens, rows on Home and Add-ons work with up/down. 1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
+    <news>1.5.0: Afterglow music visualiser (Vinyl, Marquee, Projector) through Kodi's Shadertoy, full-screen visualiser view with a slim caption, visualiser style picker in the music controls; up/down skip tracks again on the music screen. 1.4.0: remote shortcuts (CEC colour buttons, hold OK for options, up/down in the player), Now playing in the menus, focus ready the moment a screen opens, rows on Home and Add-ons work with up/down. 1.3.1: Skin settings pages scroll with the arrow keys and mouse wheel; toggles follow the accent colour; richer Late Show sounds. 1.3.0: Late Show interface sounds (projector + vinyl), animated intro and splash, genre icons and studio stamps on info pages, weather in the top bar and a Weather screen, matching icon packs. 1.2.0: marquee setup screen for empty libraries, add-ons hub, Late Show screensaver (3 styles), much deeper skin settings, Now Showing ticket, greeting, full-bleed artwork, top-bar focus fix.</news>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -888,6 +888,10 @@ put('VideoOSD.xml', window(f'''
 put('MusicVisualisation.xml', window(f'''
 {img('common/white.png', color='bg')}
 <control type="visualisation" id="2"><left>0</left><top>0</top><width>1920</width><height>1080</height><visible>!Skin.HasSetting(hideviz)</visible></control>
+<!-- record view: the visualiser glows behind, dimmed so the type stays readable -->
+<control type="group"><visible>!Skin.HasSetting(vizfull) | !Visualisation.Enabled</visible>
+<animation effect="fade" time="400">VisibleChange</animation>
+{img('common/white.png', color='A60A0A0A', vis='!Skin.HasSetting(hideviz)')}
 <!-- giant record, cropped off the right edge -->
 <control type="group"><left>1060</left><top>-70</top><width>1220</width><height>1220</height>
  <animation type="WindowOpen"><effect type="fade" start="0" end="100" time="600"/><effect type="slide" start="360,0" end="0,0" time="1100" tween="cubic" easing="out"/></animation>
@@ -931,6 +935,20 @@ put('MusicVisualisation.xml', window(f'''
 {LOGO(96, 46)}
 {lbl('Now playing', l=300, t=50, w=400, h=40, font='f_tag', color='muted')}
 {img('common/grain.png', color='4DFFFFFF')}
+</control>
+<!-- full-screen visualiser: a slim caption, the rest is the show -->
+<control type="group"><visible>Skin.HasSetting(vizfull) + Visualisation.Enabled</visible>
+<animation effect="fade" time="400">VisibleChange</animation>
+{img('common/grad-down.png', t=760, h=320, color='D9000000')}
+<control type="group"><left>96</left><top>904</top>
+ <control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture diffuse="masks/thumb.png" background="true">$INFO[Player.Art(thumb)]</texture><aspectratio>scale</aspectratio></control>
+ {lbl('$INFO[MusicPlayer.Title]', l=124, t=2, w=1300, h=52, font='f_title', color='white')}
+ {lbl('$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album,  ·  ]', l=124, t=54, w=1100, h=40, font='f_bodyM', color='FFCFCBC4')}
+ {lbl('$INFO[MusicPlayer.Time]  /  $INFO[MusicPlayer.Duration]', l=1300, t=54, w=428, h=40, font='f_tag', color='muted', align='right')}
+ <control type="progress"><left>124</left><top>104</top><width>1604</width><height>3</height><info>Player.Progress</info></control>
+</control>
+{lbl('$INFO[Visualisation.Preset]', l=1300, t=40, w=524, h=40, font='f_tag', color='muted', align='right')}
+</control>
 ''', extra='' + anim_fade(600, 300)))
 
 MOSD = [
@@ -941,7 +959,9 @@ MOSD = [
     (705, 'next', 'Next', 'PlayerControl(Next)', None, False),
     (706, 'repeat', 'Repeat', 'PlayerControl(Repeat)', None, False),
     (707, 'list', 'Playlist', 'ActivateWindow(musicplaylist)', None, False),
-    (708, 'eye', 'Toggle visualiser', 'Skin.ToggleSetting(hideviz)', None, False),
+    (708, 'full', 'Visualiser full screen', 'Skin.ToggleSetting(vizfull)', 'Visualisation.Enabled + !Skin.HasSetting(vizfull)', False),
+    (710, 'list', 'Back to the record', 'Skin.ToggleSetting(vizfull)', 'Visualisation.Enabled + Skin.HasSetting(vizfull)', False),
+    (711, 'av-prism', 'Visualiser style', 'ActivateWindow(visualisationpresetlist)', 'Visualisation.HasPresets', False),
     (709, 'stop', 'Stop', 'PlayerControl(Stop)', None, False),
 ]
 put('MusicOSD.xml', window(f'''

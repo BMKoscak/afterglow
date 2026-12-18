@@ -119,7 +119,10 @@ CATS = [  # id, label, blurb, icon, controls
      head('Video') + toggle(9180, 'Now Showing ticket when a film starts', 'noticket', invert=True)
      + toggle(9181, 'Up Next card near the end of an episode', 'noupnext', invert=True)
      + toggle(9182, "\"You're watching\" screen when paused", 'nopausescreen', invert=True)
-     + head('Music') + toggle(9183, 'Hide music visualiser behind Now Playing', 'hideviz')),
+     + head('Music')
+     + radio(9184, 'Afterglow visualiser: Vinyl, Marquee, Projector', 'Skin.HasSetting(viz_on)', f'RunScript({HELPER},visualiser=toggle)')
+     + toggle(9185, 'Open music in the full-screen visualiser', 'vizfull')
+     + toggle(9183, 'Hide the visualiser behind Now Playing', 'hideviz')),
     ('sound', 'Sound &amp; intro', 'Late Show interface sounds, the intro when Kodi starts, info pages and weather.', 'audio', 9106,
      head('Interface sounds')
      + sbtn(9300, 'Late Show sounds — projector and vinyl', f'RunScript({HELPER},sounds=on)', vis='System.HasAddon(resource.uisounds.afterglow)')
@@ -139,7 +142,7 @@ CATS = [  # id, label, blurb, icon, controls
      + head('What the buttons do')
      + tbox('[COLOR accent]Hold OK[/COLOR] or [COLOR accent]Menu / Options[/COLOR] — options for what is selected[CR]'
             '[COLOR FFFF5A5A]Red[/COLOR] Movies   [COLOR FF3DDC97]Green[/COLOR] TV shows   [COLOR FFFFD23D]Yellow[/COLOR] Music   [COLOR FF5B8CFF]Blue[/COLOR] back to what is playing[CR]'
-            '[COLOR accent]While watching[/COLOR] — up: player controls · down: info · OK: player controls[CR]'
+            '[COLOR accent]While watching[/COLOR] — up: player controls · down: info · OK: player controls · [COLOR accent]music[/COLOR]: up/down skip tracks[CR]'
             '[COLOR accent]Anywhere[/COLOR] — Back closes menus and steps out · Left opens Options in Movies, TV shows and Music[CR]'
             '[COLOR accent]Keyboard[/COLOR] — F1 Movies · F2 TV shows · F3 Music · F4 back to what is playing[CR]'
             '[COLOR accent]Phone (Kore, Yatse)[/COLOR] — works as is; use their OSD and Context buttons', 0, 0, 1100, 300, font='f_body', color='FFCFCBC4')),

@@ -5,6 +5,10 @@
 
 <control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="bg">common/white.png</texture></control>
 <control type="visualisation" id="2"><left>0</left><top>0</top><width>1920</width><height>1080</height><visible>!Skin.HasSetting(hideviz)</visible></control>
+<!-- record view: the visualiser glows behind, dimmed so the type stays readable -->
+<control type="group"><visible>!Skin.HasSetting(vizfull) | !Visualisation.Enabled</visible>
+<animation effect="fade" time="400">VisibleChange</animation>
+<control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="A60A0A0A">common/white.png</texture><visible>!Skin.HasSetting(hideviz)</visible></control>
 <!-- giant record, cropped off the right edge -->
 <control type="group"><left>1060</left><top>-70</top><width>1220</width><height>1220</height>
  <animation type="WindowOpen"><effect type="fade" start="0" end="100" time="600"/><effect type="slide" start="360,0" end="0,0" time="1100" tween="cubic" easing="out"/></animation>
@@ -48,6 +52,20 @@
 <control type="image"><left>96</left><top>46</top><width>183</width><height>46</height><texture>home/logo.png</texture></control><control type="image"><left>96</left><top>46</top><width>183</width><height>46</height><texture colordiffuse="accent">home/logo-dot.png</texture></control>
 <control type="label"><left>300</left><top>50</top><width>400</width><height>40</height><font>f_tag</font><textcolor>muted</textcolor><align>left</align><aligny>center</aligny><label>Now playing</label></control>
 <control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture colordiffuse="4DFFFFFF">common/grain.png</texture></control>
+</control>
+<!-- full-screen visualiser: a slim caption, the rest is the show -->
+<control type="group"><visible>Skin.HasSetting(vizfull) + Visualisation.Enabled</visible>
+<animation effect="fade" time="400">VisibleChange</animation>
+<control type="image"><left>0</left><top>760</top><width>100%</width><height>320</height><texture colordiffuse="D9000000">common/grad-down.png</texture></control>
+<control type="group"><left>96</left><top>904</top>
+ <control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture diffuse="masks/thumb.png" background="true">$INFO[Player.Art(thumb)]</texture><aspectratio>scale</aspectratio></control>
+ <control type="label"><left>124</left><top>2</top><width>1300</width><height>52</height><font>f_title</font><textcolor>white</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Title]</label></control>
+ <control type="label"><left>124</left><top>54</top><width>1100</width><height>40</height><font>f_bodyM</font><textcolor>FFCFCBC4</textcolor><align>left</align><aligny>center</aligny><label>$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album,  ·  ]</label></control>
+ <control type="label"><left>1300</left><top>54</top><width>428</width><height>40</height><font>f_tag</font><textcolor>muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[MusicPlayer.Time]  /  $INFO[MusicPlayer.Duration]</label></control>
+ <control type="progress"><left>124</left><top>104</top><width>1604</width><height>3</height><info>Player.Progress</info></control>
+</control>
+<control type="label"><left>1300</left><top>40</top><width>524</width><height>40</height><font>f_tag</font><textcolor>muted</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Visualisation.Preset]</label></control>
+</control>
 
 </controls>
 </window>

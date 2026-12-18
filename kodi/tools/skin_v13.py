@@ -11,6 +11,7 @@ open(os.path.join(ROOT, '..', 'screensaver.afterglow', 'helper.py'), 'w').write(
   preview         start the screensaver now
   sounds=on|kodi|off   Late Show interface sounds, Kodi's defaults, or none
   splash=on|off   show or remove the Afterglow splash while Kodi loads
+  visualiser=on|off|toggle  Afterglow shaders in Kodi's Shadertoy visualiser
   remote=on|off|toggle  install or remove the Afterglow remote keymap
   theme=<Name>    switch accent colour: Ember, Signal, Sodium, Mint, Rose
 """
@@ -51,10 +52,6 @@ KEYMAP_XML = """<?xml version="1.0" encoding="UTF-8"?>
     <remote><up>OSD</up><down>Info</down><select>OSD</select><title>ContextMenu</title><menu>OSD</menu></remote>
     <keyboard><up>OSD</up><down>Info</down></keyboard>
   </FullscreenVideo>
-  <Visualisation>
-    <remote><up>OSD</up><down>Info</down><select>OSD</select></remote>
-    <keyboard><up>OSD</up><down>Info</down></keyboard>
-  </Visualisation>
 </keymap>
 """ % _SHORTCUTS
 
@@ -99,6 +96,38 @@ def use_remote(on, quiet=False):
     xbmc.executebuiltin('Skin.%s(remote_keys)' % ('SetBool' if on else 'Reset'))
     if not quiet:
         note('Remote shortcuts on' if on else 'Remote shortcuts off')
+
+
+SHADERTOY = 'visualization.shadertoy'
+
+
+def use_visualiser(on):
+    """Afterglow visualiser = Kodi's Shadertoy visualiser running the Afterglow shaders."""
+    if not on:
+        rpc('Settings.SetSettingValue', setting='musicplayer.visualisation', value='')
+        xbmc.executebuiltin('Skin.Reset(viz_on)')
+        note('Visualiser off')
+        return True
+    # installed but disabled (common for system add-ons): switch it on
+    rpc('Addons.SetAddonEnabled', addonid=SHADERTOY, enabled=True)
+    if not has('System.HasAddon(%s)' % SHADERTOY):
+        xbmc.executebuiltin('InstallAddon(%s)' % SHADERTOY, True)
+        for _ in range(240):                                  # up to 2 minutes for the download
+            if has('System.HasAddon(%s)' % SHADERTOY):
+                break
+            xbmc.sleep(500)
+    if not has('System.HasAddon(%s)' % SHADERTOY):
+        note('Shadertoy is not available here, so the visualiser stays off', 6000)
+        return False
+    import xbmcaddon
+    presets = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon().getAddonInfo('path')), 'resources', 'visualiser', 'presets.json')
+    toy = xbmcaddon.Addon(SHADERTOY)
+    toy.setSetting('presetfile', presets)
+    toy.setSetting('ownshader', 'false')
+    rpc('Settings.SetSettingValue', setting='musicplayer.visualisation', value=SHADERTOY)
+    xbmc.executebuiltin('Skin.SetBool(viz_on)')
+    note('Visualiser on: Vinyl, Marquee and Projector')
+    return True
 
 
 def md5(path):
@@ -164,6 +193,9 @@ elif cmd.startswith('sounds='):
 elif cmd.startswith('remote='):
     arg = cmd.split('=', 1)[1]
     use_remote(not has('Skin.HasSetting(remote_keys)') if arg == 'toggle' else arg == 'on')
+elif cmd.startswith('visualiser='):
+    arg = cmd.split('=', 1)[1]
+    use_visualiser(not has('Skin.HasSetting(viz_on)') if arg == 'toggle' else arg == 'on')
 elif cmd.startswith('splash='):
     use_splash(cmd.split('=', 1)[1] == 'on')
 elif cmd.startswith('theme='):

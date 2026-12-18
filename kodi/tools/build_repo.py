@@ -86,7 +86,7 @@ def main():
     os.makedirs(OUT)
     with open(os.path.join(KODI, 'repository.afterglow', 'addon.xml'), 'w', encoding='utf-8') as f:
         f.write(REPO_XML)
-    for step in ('build_sounds.py', 'build_packs.py', 'build_screensaver.py'):
+    for step in ('build_sounds.py', 'build_packs.py', 'build_screensaver.py', 'build_visualiser.py'):
         subprocess.check_call([sys.executable, os.path.join(TOOLS, step)])
     built = {}
     for name, gui, *_ in TARGETS:
